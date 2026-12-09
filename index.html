@@ -8,35 +8,64 @@
     <link rel="stylesheet" href="./assets/css/marketplace.css">
 </head>
 <body>
-    <header class="navbar">
-        <div class="container navbar-inner">
+    <header class="topbar" id="topbar">
+        <div class="topbar-inner">
             <a href="./index.html" class="brand">Lago Azul <span>Legal</span></a>
-            <nav class="nav-links">
-                <a href="#especialidades" class="nav-link">Especialidades</a>
-                <a href="#abogados" class="nav-link">Abogados</a>
-                <a href="#espacios" class="nav-link">Espacios</a>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-inline">
+                <a href="#clientes" class="link-infinite" data-open-window="clientes">Clientes</a>
+                <a href="#abogados" class="link-infinite" data-open-window="abogados">Especialistas</a>
+                <a href="#divisiones" class="link-infinite" data-open-window="divisiones">Divisiones</a>
             </nav>
-            <nav class="nav-actions">
-                <button type="button" id="openGeneralCaseBtn" class="btn btn-outline">Enviar caso general</button>
-                <a href="./login.html" class="btn btn-gold">Acceso Abogados</a>
-            </nav>
+
+            <div class="topbar-actions">
+                <button type="button" id="openGeneralCaseBtn" class="btn btn-outline">Enviar consulta</button>
+                <a href="./login.html" class="btn btn-primary">Acceso abogados</a>
+            </div>
         </div>
     </header>
 
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <span class="hero-eyebrow">Red Jurídica · Respaldo y Claridad</span>
-                <h1>Encuentra el abogado adecuado para <span>tu caso</span></h1>
-                <p>Compara especialistas verificados por materia y ciudad, revisa su trayectoria y solicita atención directa con un seguimiento claro de principio a fin.</p>
-                <div class="hero-cta-row">
-                    <a href="#abogados" class="btn btn-gold">Explorar abogados</a>
-                    <a href="#espacios" class="btn btn-outline">Ir a los portales</a>
-                </div>
+    <main>
+        <section class="editorial-hero">
+            <span class="hero-eyebrow">Despacho y Red Jurídica</span>
+            <h1>Respaldo legal claro para <em>cada caso</em></h1>
+            <p class="editorial-lead">Conecta directamente con especialistas verificados por materia y ciudad, o presenta tu consulta para recibir orientación inmediata.</p>
+            <div class="hero-links">
+                <a href="#abogados" class="link-infinite btn-primary" data-open-window="abogados">Explorar especialistas</a>
+                <a href="#clientes" class="link-infinite" data-open-window="clientes">Cómo funciona</a>
+                <a href="./login.html" class="link-infinite">Portal profesional</a>
             </div>
-            <form id="filterForm" class="filter-bar">
+        </section>
+
+        <div class="view-switcher">
+            <div class="view-tabs" role="tablist" aria-label="Vistas de la página">
+                <button type="button" class="view-tab is-active" data-open-window="abogados">Ventana · Especialistas</button>
+                <button type="button" class="view-tab" data-open-window="clientes">Ventana · Clientes</button>
+                <button type="button" class="view-tab" data-open-window="divisiones">Ventana · Divisiones</button>
+            </div>
+            <span class="section-note" id="activeWindowLabel">Vista activa · Especialistas</span>
+        </div>
+
+        <section class="visual-strip strip-despacho-1">
+            <a href="#abogados" class="strip-label" data-open-window="abogados">Directorio de abogados</a>
+        </section>
+
+        <section id="abogados" class="editorial-section window-sheet is-focused" data-window-sheet="abogados">
+            <div class="section-heading">
+                <h2>Especialistas disponibles</h2>
+                <span id="resultsCount" class="section-note">Cargando...</span>
+            </div>
+
+            <form id="filterForm" class="minimal-filter">
                 <div class="form-group">
-                    <select id="filterSpecialty" class="form-control" aria-label="Filtrar por especialidad">
+                    <label for="filterSpecialty">Especialidad</label>
+                    <select id="filterSpecialty" class="form-control">
                         <option value="">Todas las especialidades</option>
                         <option value="Civil">Derecho Civil</option>
                         <option value="Penal">Derecho Penal</option>
@@ -47,7 +76,8 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <select id="filterCity" class="form-control" aria-label="Filtrar por ciudad">
+                    <label for="filterCity">Ciudad</label>
+                    <select id="filterCity" class="form-control">
                         <option value="">Todas las ciudades</option>
                         <option value="La Paz">La Paz</option>
                         <option value="El Alto">El Alto</option>
@@ -57,121 +87,107 @@
                 </div>
                 <button type="submit" class="btn btn-primary">Filtrar</button>
             </form>
-        </div>
-    </section>
 
-    <main>
-        <section id="abogados" class="feed-section container">
-            <div class="section-header">
-                <div>
-                    <h2>Abogados disponibles</h2>
-                    <p class="section-subtitle">Profesionales habilitados listos para evaluar tu consulta.</p>
-                </div>
-                <span id="resultsCount" class="lawyer-meta">Cargando...</span>
-            </div>
             <div id="lawyersGrid" class="lawyers-grid"></div>
         </section>
 
-        <section id="especialidades" class="feed-section feed-section-alt">
-            <div class="container">
-                <div class="section-header">
+        <section id="clientes" class="editorial-section window-sheet" data-window-sheet="clientes">
+            <div class="section-heading">
+                <h2>Atención al cliente</h2>
+                <span class="section-note">Proceso directo</span>
+            </div>
+            <div class="editorial-columns">
+                <article class="editorial-item">
                     <div>
-                        <h2>En qué te podemos ayudar</h2>
-                        <p class="section-subtitle">Áreas jurídicas clave para resolver trámites, defensas y acuerdos con respaldo.</p>
+                        <span class="item-index">01 · Consulta</span>
+                        <h3>Describe tu situación</h3>
+                        <p>Selecciona un especialista según tu ciudad y materia o envía un resumen breve de tu caso.</p>
                     </div>
-                </div>
-                <div class="info-grid">
-                    <article class="feature-card">
-                        <div>
-                            <span class="feature-tag">Civil y Comercial</span>
-                            <h3>Contratos, propiedades y acuerdos</h3>
-                            <p>Redacción y revisión de contratos, saneamiento, obligaciones y respaldo legal para personas y negocios.</p>
-                        </div>
-                        <div class="card-actions">
-                            <a href="#abogados" class="btn btn-outline">Ver especialistas</a>
-                        </div>
-                    </article>
+                    <div>
+                        <a href="#abogados" class="link-infinite" data-open-window="abogados">Buscar especialista</a>
+                    </div>
+                </article>
 
-                    <article class="feature-card">
-                        <div>
-                            <span class="feature-tag">Familiar y Laboral</span>
-                            <h3>Protección de derechos y vínculos</h3>
-                            <p>Orientación y representación en procesos familiares, asistencia, beneficios laborales y desvinculaciones.</p>
-                        </div>
-                        <div class="card-actions">
-                            <a href="#abogados" class="btn btn-outline">Ver especialistas</a>
-                        </div>
-                    </article>
+                <article class="editorial-item">
+                    <div>
+                        <span class="item-index">02 · Evaluación</span>
+                        <h3>Revisión jurídica</h3>
+                        <p>Un abogado habilitado analiza los antecedentes y define la ruta legal adecuada.</p>
+                    </div>
+                    <div>
+                        <a href="#divisiones" class="link-infinite" data-open-window="divisiones">Ver áreas</a>
+                    </div>
+                </article>
 
-                    <article class="feature-card">
-                        <div>
-                            <span class="feature-tag">Penal y Migratorio</span>
-                            <h3>Defensa oportuna y movilidad</h3>
-                            <p>Acompañamiento legal en procesos penales, trámites migratorios, residencias y documentación internacional.</p>
-                        </div>
-                        <div class="card-actions">
-                            <a href="#abogados" class="btn btn-outline">Ver especialistas</a>
-                        </div>
-                    </article>
-                </div>
+                <article class="editorial-item">
+                    <div>
+                        <span class="item-index">03 · Seguimiento</span>
+                        <h3>Contacto y respaldo</h3>
+                        <p>Coordina atención directa por WhatsApp con trazabilidad clara en cada etapa.</p>
+                    </div>
+                    <div>
+                        <a href="./login.html" class="link-infinite">Portal abogados</a>
+                    </div>
+                </article>
             </div>
         </section>
 
-        <section id="espacios" class="feed-section container">
-            <div class="section-header">
-                <div>
-                    <h2>Espacios de la plataforma</h2>
-                    <p class="section-subtitle">Cada perfil cuenta con su acceso y flujo ordenado.</p>
-                </div>
+        <section class="visual-strip strip-despacho-2">
+            <a href="./login.html" class="strip-label">Espacio de abogados</a>
+        </section>
+
+        <section id="divisiones" class="editorial-section window-sheet" data-window-sheet="divisiones">
+            <div class="section-heading">
+                <h2>Divisiones y accesos</h2>
+                <span class="section-note">Plataforma integral</span>
             </div>
-            <div class="info-grid">
-                <article class="portal-card">
+            <div class="editorial-columns">
+                <article class="editorial-item">
                     <div>
-                        <span class="feature-tag">Clientes</span>
-                        <h3>Consulta y envía tu caso</h3>
-                        <p>Filtra especialistas por ciudad o materia y envía tu consulta directa o general sin vueltas.</p>
+                        <span class="item-index">Clientes</span>
+                        <h3>Orientación y trámites</h3>
+                        <p>Derecho civil, familiar, laboral, penal, comercial y migratorio en un solo entorno.</p>
                     </div>
-                    <div class="card-actions">
-                        <a href="#abogados" class="btn btn-primary">Buscar abogado</a>
+                    <div>
+                        <a href="#abogados" class="link-infinite" data-open-window="abogados">Consultar ahora</a>
                     </div>
                 </article>
 
-                <article class="portal-card">
+                <article class="editorial-item">
                     <div>
-                        <span class="feature-tag">Abogados</span>
-                        <h3>Panel de abogados</h3>
-                        <p>Ingresa con tu cuenta para revisar casos asignados y gestionar tu actividad profesional.</p>
+                        <span class="item-index">Abogados</span>
+                        <h3>Gestión profesional</h3>
+                        <p>Ingresa con tu cuenta para revisar consultas asignadas y administrar tu perfil.</p>
                     </div>
-                    <div class="card-actions">
-                        <a href="./login.html" class="btn btn-gold">Entrar como abogado</a>
+                    <div>
+                        <a href="./login.html" class="link-infinite">Entrar al portal</a>
                     </div>
                 </article>
 
-                <article class="portal-card">
+                <article class="editorial-item">
                     <div>
-                        <span class="feature-tag">Administración</span>
+                        <span class="item-index">Administración</span>
                         <h3>Control y supervisión</h3>
-                        <p>Gestión de abogados aprobados, monitoreo de casos en curso y control de comisiones.</p>
+                        <p>Aprobación de especialistas, seguimiento de casos y control operativo.</p>
                     </div>
-                    <div class="card-actions">
-                        <a href="./dashboard/admin.html" class="btn btn-outline">Abrir panel admin</a>
+                    <div>
+                        <a href="./dashboard/admin.html" class="link-infinite">Abrir panel</a>
                     </div>
                 </article>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <div>
-                <strong style="color:#ffffff;">Lago Azul Legal</strong> · Red de Especialistas Jurídicos
-            </div>
-            <div>
-                <a href="./index.html" class="nav-link" style="display:inline-block;">Inicio</a>
-                <a href="./login.html" class="nav-link" style="display:inline-block;">Acceso Abogados</a>
-                <a href="./dashboard/admin.html" class="nav-link" style="display:inline-block;">Administración</a>
-            </div>
-        </div>
+    <footer class="editorial-footer">
+        <nav class="footer-links">
+            <a href="./index.html">Inicio</a>
+            <a href="#clientes" data-open-window="clientes">Clientes</a>
+            <a href="#abogados" data-open-window="abogados">Abogados</a>
+            <a href="./login.html">Portal</a>
+            <a href="./dashboard/admin.html">Administración</a>
+        </nav>
+        <p class="footer-contact">Lago Azul Legal · Red de Especialistas Jurídicos</p>
+        <p class="footer-copy">La Paz · El Alto · Santa Cruz · Cochabamba</p>
     </footer>
 
     <div id="caseModal" class="modal-backdrop">
@@ -219,11 +235,71 @@
                     <label for="caseDescription">Resumen breve del caso</label>
                     <textarea id="caseDescription" rows="3" class="form-control" required></textarea>
                 </div>
-                <button type="submit" id="submitCaseBtn" class="btn btn-primary" style="width: 100%;">Enviar solicitud</button>
+                <button type="submit" id="submitCaseBtn" class="btn btn-primary" style="width: 100%; justify-content: center;">Enviar solicitud</button>
             </form>
         </div>
     </div>
 
+    <script>
+        const topbar = document.getElementById('topbar');
+        const menuToggle = document.getElementById('menuToggle');
+        if (menuToggle && topbar) {
+            menuToggle.addEventListener('click', () => {
+                topbar.classList.toggle('menu-open');
+            });
+        }
+
+        const windowLabels = {
+            abogados: 'Vista activa · Especialistas',
+            clientes: 'Vista activa · Clientes',
+            divisiones: 'Vista activa · Divisiones'
+        };
+
+        function focusWindowSheet(key) {
+            const sheets = document.querySelectorAll('[data-window-sheet]');
+            const tabs = document.querySelectorAll('.view-tab[data-open-window]');
+            const label = document.getElementById('activeWindowLabel');
+            let target = null;
+
+            sheets.forEach((sheet) => {
+                const match = sheet.getAttribute('data-window-sheet') === key;
+                sheet.classList.toggle('is-focused', match);
+                sheet.classList.remove('is-entering');
+                if (match) {
+                    target = sheet;
+                }
+            });
+
+            tabs.forEach((tab) => {
+                tab.classList.toggle('is-active', tab.getAttribute('data-open-window') === key);
+            });
+
+            if (label && windowLabels[key]) {
+                label.textContent = windowLabels[key];
+            }
+
+            if (target) {
+                void target.offsetWidth;
+                target.classList.add('is-entering');
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            if (topbar) {
+                topbar.classList.remove('menu-open');
+            }
+        }
+
+        document.querySelectorAll('[data-open-window]').forEach((el) => {
+            el.addEventListener('click', (e) => {
+                const key = el.getAttribute('data-open-window');
+                if (!key) return;
+                if (el.tagName === 'A') {
+                    e.preventDefault();
+                }
+                focusWindowSheet(key);
+            });
+        });
+    </script>
     <script type="module" src="./assets/js/controllers/marketplaceController.js"></script>
 </body>
 </html>

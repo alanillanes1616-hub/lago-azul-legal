@@ -1,328 +1,425 @@
-/* Portada principal con azul profundo y contraste alto */
-.hero {
-    position: relative;
-    background:
-        radial-gradient(circle at 82% 22%, rgba(59, 130, 246, 0.28), transparent 44%),
-        radial-gradient(circle at 15% 85%, rgba(221, 184, 102, 0.16), transparent 42%),
-        linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
-    color: var(--text-inverse);
-    padding: 3.75rem 0 3.25rem;
-    border-bottom: 3px solid var(--gold-500);
+.editorial-hero {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 5.5rem 2.25rem 4.2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .hero-eyebrow {
-    display: inline-block;
-    padding: 0.3rem 0.85rem;
-    border-radius: var(--radius-pill);
-    background: var(--gold-soft);
-    border: 1px solid rgba(221, 184, 102, 0.45);
-    color: var(--gold-400);
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     font-weight: 700;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    margin-bottom: 0.9rem;
+    color: var(--olive);
+    margin-bottom: 1.5rem;
 }
 
-.hero-content h1 {
-    margin: 0 0 0.85rem;
-    font-size: clamp(1.95rem, 4vw, 3.1rem);
-    line-height: 1.14;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: #ffffff;
-    max-width: 24ch;
+.editorial-hero h1 {
+    margin: 0;
+    max-width: 18ch;
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 6.2vw, 5.2rem);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--ink);
 }
 
-.hero-content h1 span {
-    color: var(--gold-400);
+.editorial-hero h1 em {
+    font-style: italic;
+    color: var(--terra);
 }
 
-.hero-content p {
-    margin: 0 0 1.6rem;
-    font-size: 1.05rem;
-    color: rgba(248, 250, 252, 0.86);
-    max-width: 62ch;
+.editorial-lead {
+    margin: 1.75rem 0 2.4rem;
+    max-width: 54ch;
+    font-size: 1.06rem;
+    color: var(--ink-soft);
 }
 
-.hero-cta-row {
+.hero-links {
     display: flex;
     align-items: center;
-    gap: 0.8rem;
+    justify-content: center;
+    gap: 2.5rem;
     flex-wrap: wrap;
-    margin-bottom: 1.75rem;
 }
 
-/* Barra de filtros flotante enmarcada */
-.filter-bar {
-    background: rgba(255, 255, 255, 0.98);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-left: 5px solid var(--gold-500);
-    border-radius: var(--radius-md);
-    padding: 1rem;
-    box-shadow: var(--shadow-lg);
+.view-switcher {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 2.25rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.view-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.view-tab {
+    position: relative;
+    background: transparent;
+    border: none;
+    padding: 0.45rem 0;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    color: var(--ink-faint);
+    cursor: pointer;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.view-tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background: var(--terra);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.view-tab:hover,
+.view-tab.is-active {
+    color: var(--ink);
+}
+
+.view-tab.is-active::after,
+.view-tab:hover::after {
+    transform: scaleX(1);
+}
+
+.view-tab.is-active {
+    color: var(--terra-deep);
+}
+
+.visual-strip {
+    position: relative;
+    width: 100%;
+    min-height: 290px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 2.25rem 3rem;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.strip-despacho-1 {
+    background-image:
+        linear-gradient(180deg, rgba(24, 22, 20, 0.08), rgba(24, 22, 20, 0.42)),
+        url("../img/despacho.jpg");
+}
+
+.strip-despacho-2 {
+    background-image:
+        linear-gradient(180deg, rgba(31, 45, 22, 0.12), rgba(31, 45, 22, 0.48)),
+        url("../img/despacho-2.png");
+}
+
+.strip-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.72rem 1.45rem;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    letter-spacing: 0.02em;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease;
+}
+
+.strip-label:hover {
+    background: var(--terra);
+    color: var(--canvas);
+    transform: translateY(-3px);
+}
+
+.editorial-section {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 4.2rem 2.25rem;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.window-sheet {
+    position: relative;
+    transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.window-sheet.is-focused {
+    background: linear-gradient(180deg, rgba(181, 81, 25, 0.045), transparent 65%);
+}
+
+@keyframes sheetReveal {
+    from {
+        opacity: 0.35;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.window-sheet.is-entering {
+    animation: sheetReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+}
+
+.section-note {
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.minimal-filter {
     display: grid;
     grid-template-columns: 1fr 1fr auto;
-    gap: 0.85rem;
-    align-items: center;
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: 3rem;
 }
 
-.filter-bar .form-group {
+.minimal-filter .form-group {
     margin-bottom: 0;
 }
 
-/* Secciones del feed principal */
-.feed-section {
-    padding: 3rem 0;
-}
-
-.feed-section-alt {
-    background: var(--bg-tint);
-    border-top: 1px solid var(--border-subtle);
-    border-bottom: 1px solid var(--border-subtle);
-}
-
-.section-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 1.65rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 2px solid var(--border-subtle);
-}
-
-.section-header h2 {
-    margin: 0;
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: var(--navy-900);
-}
-
-.section-header h2::after {
-    content: "";
-    display: block;
-    width: 48px;
-    height: 3px;
-    background: var(--gold-500);
-    margin-top: 0.4rem;
-    border-radius: 2px;
-}
-
-.section-subtitle {
-    margin: 0.35rem 0 0;
-    color: var(--text-secondary);
-    font-size: 0.96rem;
-}
-
-.lawyer-meta {
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-}
-
-/* Grid de tarjetas con marco y jerarquía */
-.lawyers-grid {
+.editorial-columns {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.35rem;
+    gap: 2.75rem;
 }
 
-.info-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.35rem;
-}
-
-.feature-card,
-.portal-card,
-.lawyer-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-top: 4px solid var(--navy-800);
-    border-radius: var(--radius-md);
-    padding: 1.4rem;
-    box-shadow: var(--shadow-sm);
-    transition: transform var(--transition-base), box-shadow var(--transition-base), border-top-color var(--transition-base);
+.editorial-item {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--hairline-strong);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 0.85rem;
+    gap: 1.1rem;
+    transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
-.feature-card:hover,
-.portal-card:hover,
-.lawyer-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
-    border-top-color: var(--gold-500);
+.editorial-item:hover {
+    border-top-color: var(--terra);
 }
 
-.feature-tag {
-    display: inline-block;
-    align-self: flex-start;
-    padding: 0.22rem 0.65rem;
-    border-radius: var(--radius-pill);
-    background: var(--bg-tint);
-    color: var(--navy-800);
-    font-size: 0.76rem;
+.item-index {
+    font-size: 0.72rem;
     font-weight: 700;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
+    color: var(--terra);
+}
+
+.editorial-item h3 {
+    margin: 0.45rem 0 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-weight: 400;
+}
+
+.editorial-item p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--ink-soft);
+}
+
+.lawyers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2.5rem 2.25rem;
+}
+
+.lawyers-grid > p {
+    grid-column: 1 / -1;
+    padding: 2rem 0;
+    color: var(--ink-soft);
+}
+
+.lawyer-card {
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--hairline-strong);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.35rem;
+    transition: border-color 0.28s ease;
+}
+
+.lawyer-card:hover {
+    border-top-color: var(--terra);
+}
+
+.lawyer-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.65rem;
+}
+
+.lawyer-card .lawyer-name {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.lawyer-meta {
+    margin: 0.25rem 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+}
+
+.rating-badge {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--terra-deep);
     letter-spacing: 0.04em;
 }
 
-.feature-card h3,
-.portal-card h3,
-.lawyer-card h3 {
-    margin: 0;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--navy-900);
+.rating-badge::before {
+    content: "\2605 ";
 }
 
-.feature-card p,
-.portal-card p,
-.lawyer-card p {
+.tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 0.85rem;
+}
+
+.tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--olive);
+}
+
+.tag:not(:last-child)::after {
+    content: " /";
+    color: var(--ink-faint);
+    margin-left: 0.45rem;
+}
+
+.lawyer-bio {
     margin: 0;
-    font-size: 0.92rem;
-    color: var(--text-secondary);
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .card-actions {
     display: flex;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-    margin-top: 0.35rem;
+    align-items: center;
+    gap: 1.75rem;
 }
 
-.card-actions .btn {
-    flex: 1 1 auto;
+.editorial-footer {
+    background: var(--ink);
+    color: var(--canvas);
+    padding: 3.5rem 2.25rem;
+    text-align: center;
 }
 
-/* Modal */
-.modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(6, 16, 31, 0.72);
-    backdrop-filter: blur(4px);
-    display: none;
+.footer-links {
+    display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
-}
-
-.modal-backdrop.open,
-.modal-backdrop.active,
-.modal-backdrop[style*="display: block"],
-.modal-backdrop[style*="display: flex"] {
-    display: flex;
-}
-
-.modal-panel {
-    width: 100%;
-    max-width: 520px;
-    max-height: 90vh;
-    overflow-y: auto;
-    background: var(--bg-surface);
-    border-radius: var(--radius-lg);
-    border-top: 5px solid var(--gold-500);
-    padding: 1.5rem;
-    box-shadow: var(--shadow-lg);
-}
-
-.modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1rem;
-    padding-bottom: 0.65rem;
-    border-bottom: 1px solid var(--border-subtle);
-}
-
-.modal-header h3 {
-    margin: 0;
-    font-size: 1.25rem;
-    color: var(--navy-900);
-}
-
-.close-btn {
-    background: var(--bg-tint);
-    border: 1px solid var(--border-subtle);
-    color: var(--navy-900);
-    width: 34px;
-    height: 34px;
-    border-radius: var(--radius-sm);
-    font-size: 1.25rem;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.close-btn:hover {
-    background: var(--navy-800);
-    color: #ffffff;
-}
-
-.alert {
-    padding: 0.7rem 0.9rem;
-    border-radius: var(--radius-sm);
-    margin-bottom: 0.9rem;
-    font-size: 0.88rem;
-    display: none;
-}
-
-.alert:not(:empty) {
-    display: block;
-}
-
-/* Pie de página */
-.site-footer {
-    background: var(--navy-950);
-    color: rgba(248, 250, 252, 0.78);
-    padding: 2rem 0;
-    border-top: 3px solid var(--gold-500);
-    font-size: 0.9rem;
-}
-
-.footer-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+    gap: 2rem;
     flex-wrap: wrap;
+    margin-bottom: 1.5rem;
 }
 
-/* Responsive */
-@media (max-width: 960px) {
-    .lawyers-grid,
-    .info-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+.footer-links a {
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--canvas);
+    opacity: 0.82;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.footer-links a:hover {
+    opacity: 1;
+    color: var(--terra);
+}
+
+.footer-contact {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(246, 242, 235, 0.65);
+    margin: 0 0 0.45rem;
+}
+
+.footer-copy {
+    font-size: 0.75rem;
+    color: rgba(246, 242, 235, 0.45);
+    margin: 0;
+}
+
+@media (max-width: 860px) {
+    .editorial-hero {
+        padding: 3.5rem 1.25rem 3rem;
     }
-}
 
-@media (max-width: 720px) {
-    .filter-bar {
+    .view-switcher {
+        padding: 0 1.25rem 1.8rem;
+    }
+
+    .visual-strip {
+        min-height: 220px;
+        padding: 1.25rem;
+        justify-content: center;
+    }
+
+    .editorial-section {
+        padding: 3rem 1.25rem;
+    }
+
+    .minimal-filter,
+    .editorial-columns {
         grid-template-columns: 1fr;
-    }
-
-    .filter-bar .btn {
-        width: 100%;
-    }
-}
-
-@media (max-width: 640px) {
-    .hero {
-        padding: 2.6rem 0 2.2rem;
-    }
-
-    .lawyers-grid,
-    .info-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .card-actions .btn {
-        width: 100%;
+        gap: 1.75rem;
     }
 }
