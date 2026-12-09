@@ -3,115 +3,940 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de Administración | Lago Azul Legal</title>
+    <title>Administración | Lago Azul Legal</title>
     <link rel="stylesheet" href="../assets/css/global.css">
-    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/marketplace.css">
+    <style>
+        .admin-shell {
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+
+        .admin-tabs {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .admin-tab {
+            background: transparent;
+            border: none;
+            padding: 0.35rem 0;
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            color: var(--ink-faint);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .admin-tab.is-active {
+            color: var(--terra-deep);
+        }
+
+        .admin-tab.is-active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1.05rem;
+            height: 2px;
+            background: var(--terra);
+        }
+
+        .admin-pane {
+            display: none;
+        }
+
+        .admin-pane.is-visible {
+            display: block;
+            animation: facetOpen 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .metrics-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .metric-card {
+            padding: 1.15rem 1.25rem;
+            border-top: 2px solid var(--hairline-strong);
+            background: var(--canvas);
+        }
+
+        .metric-value {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            line-height: 1.1;
+            color: var(--ink);
+            margin-top: 0.3rem;
+        }
+
+        .filter-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.25rem;
+            align-items: end;
+            margin-bottom: 2rem;
+        }
+
+        .filter-strip .form-group {
+            margin-bottom: 0;
+        }
+
+        .review-workspace {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .queue-list {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--hairline-strong);
+        }
+
+        .queue-item {
+            width: 100%;
+            text-align: left;
+            background: var(--canvas);
+            border: none;
+            border-bottom: 1px solid var(--hairline);
+            border-left: 3px solid transparent;
+            padding: 1rem 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .queue-item:hover {
+            background: rgba(181, 81, 25, 0.04);
+        }
+
+        .queue-item.is-selected {
+            border-left-color: var(--terra);
+            background: rgba(181, 81, 25, 0.06);
+        }
+
+        .queue-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .queue-name {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--ink);
+            margin: 0.2rem 0;
+        }
+
+        .queue-meta {
+            font-size: 0.82rem;
+            color: var(--ink-faint);
+            margin: 0;
+        }
+
+        .detail-panel {
+            padding: 1.75rem;
+            border: 1px solid var(--hairline-strong);
+            background: var(--canvas);
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem 1.75rem;
+            padding: 1.25rem 0;
+            border-top: 1px solid var(--hairline);
+            border-bottom: 1px solid var(--hairline);
+            margin: 1.25rem 0;
+            font-size: 0.92rem;
+        }
+
+        .detail-label {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            margin-bottom: 0.2rem;
+        }
+
+        .docs-viewer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .doc-tile {
+            padding: 0.9rem 1rem;
+            border: 1px solid var(--hairline-strong);
+            background: var(--canvas-warm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.65rem;
+        }
+
+        .doc-tile h4 {
+            margin: 0;
+            font-family: var(--font-serif);
+            font-size: 0.98rem;
+            font-weight: 400;
+        }
+
+        .doc-tile p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: var(--ink-faint);
+            word-break: break-word;
+        }
+
+        .checklist-box {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem 1.5rem;
+            padding: 1.15rem;
+            border: 1px solid var(--hairline);
+            background: var(--canvas-warm);
+            margin-bottom: 1.5rem;
+        }
+
+        .verify-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+            cursor: pointer;
+        }
+
+        .verify-item input {
+            margin-top: 0.2rem;
+            accent-color: var(--olive);
+        }
+
+        .decision-buttons {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+            margin-top: 1.25rem;
+        }
+
+        .btn-danger-outline {
+            border: 1px solid var(--terra-deep);
+            color: var(--terra-deep);
+            background: transparent;
+            padding: 0.68rem 1.2rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .btn-danger-outline:hover {
+            background: var(--terra-deep);
+            color: var(--canvas);
+        }
+
+        .audit-row {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--hairline);
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .role-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+
+        .role-table th,
+        .role-table td {
+            text-align: left;
+            padding: 0.95rem 0.75rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .role-table th {
+            font-size: 0.74rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+        }
+
+        .doc-modal-body {
+            padding: 1rem;
+            border: 1px solid var(--hairline);
+            background: var(--canvas-warm);
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 0.75rem;
+        }
+
+        .doc-modal-body img {
+            max-width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+        }
+
+        @media (max-width: 980px) {
+            .metrics-strip,
+            .filter-strip,
+            .review-workspace,
+            .detail-grid,
+            .docs-viewer-grid,
+            .checklist-box {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-    <header class="navbar">
-        <div class="container navbar-inner">
-            <a href="../index.html" class="brand">Lago Azul <span>Admin</span></a>
-            <nav class="nav-actions">
-                <span id="adminNameHeader" class="lawyer-meta"></span>
-                <button type="button" id="logoutBtn" class="btn btn-outline">Cerrar sesión</button>
+    <header class="topbar" id="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="brand">Lago Azul <span>Legal</span></a>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-inline">
+                <a href="../index.html" class="link-infinite">Inicio</a>
+                <a href="../especialistas.html" class="link-infinite">Directorio</a>
+                <a href="../estado-solicitud.html" class="link-infinite">Vista postulante</a>
+                <a href="./admin.html" class="link-infinite btn-primary">Administración</a>
             </nav>
+
+            <div class="topbar-actions">
+                <span class="section-note">Rol: Administrador</span>
+                <a href="../login.html" class="btn btn-outline">Salir</a>
+            </div>
         </div>
     </header>
 
-    <div class="dashboard-layout">
-        <aside class="sidebar">
-            <nav class="sidebar-nav">
-                <a href="#lawyersPanel" class="nav-item active">Abogados</a>
-                <a href="#casesPanel" class="nav-item">Monitoreo de casos</a>
-                <a href="#commissionsPanel" class="nav-item">Comisiones</a>
-            </nav>
-            <a href="../index.html" class="nav-item">Ver vitrina pública</a>
-        </aside>
+    <main>
+        <section class="editorial-hero" style="padding-bottom: 2.25rem;">
+            <span class="hero-eyebrow">Zona Privada · Supervisión y Verificación</span>
+            <h1>Panel de <em>administración</em></h1>
+            <p class="editorial-lead">Verifica postulaciones de abogados, revisa documentación privada, asigna casos y audita cada cambio operativo.</p>
+        </section>
 
-        <main class="dashboard-main">
-            <section class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-label">Abogados aprobados</div>
-                    <div id="approvedLawyersStat" class="stat-value">0</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label">Casos registrados</div>
-                    <div id="totalCasesStat" class="stat-value">0</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label">Comisión pendiente</div>
-                    <div id="pendingCommissionStat" class="stat-value">Bs. 0.00</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label">Comisión cobrada</div>
-                    <div id="paidCommissionStat" class="stat-value">Bs. 0.00</div>
-                </div>
-            </section>
+        <div class="stage-deck">
+            <section class="editorial-section window-sheet is-open admin-shell">
+                <div class="metrics-strip" id="adminMetrics"></div>
 
-            <section id="lawyersPanel" class="panel-card">
-                <h2 class="panel-title">Gestión de abogados</h2>
-                <div class="table-wrap">
-                    <table>
+                <div class="admin-tabs" role="tablist">
+                    <button type="button" class="admin-tab is-active" data-admin-tab="solicitudes">Solicitudes de abogados</button>
+                    <button type="button" class="admin-tab" data-admin-tab="roles">Roles y permisos internos</button>
+                    <button type="button" class="admin-tab" data-admin-tab="auditoria">Registro de auditoría</button>
+                </div>
+
+                <div id="adminAlert" class="alert"></div>
+
+                <div id="tab-solicitudes" class="admin-pane is-visible">
+                    <div class="filter-strip">
+                        <div class="form-group">
+                            <label for="filterAppStatus">Estado</label>
+                            <select id="filterAppStatus" class="form-control">
+                                <option value="">Todos los estados</option>
+                                <option value="pending_review">Pendiente de revisión</option>
+                                <option value="observed">Observada</option>
+                                <option value="approved">Aprobada</option>
+                                <option value="published">Activa / Publicada</option>
+                                <option value="rejected">Rechazada</option>
+                                <option value="suspended">Suspendida</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="filterAppCity">Ciudad</label>
+                            <select id="filterAppCity" class="form-control">
+                                <option value="">Todas las ciudades</option>
+                                <option value="La Paz">La Paz</option>
+                                <option value="El Alto">El Alto</option>
+                                <option value="Santa Cruz">Santa Cruz</option>
+                                <option value="Cochabamba">Cochabamba</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="filterAppSpecialty">Especialidad</label>
+                            <select id="filterAppSpecialty" class="form-control">
+                                <option value="">Todas las especialidades</option>
+                                <option value="Civil">Civil</option>
+                                <option value="Penal">Penal</option>
+                                <option value="Familiar">Familiar</option>
+                                <option value="Laboral">Laboral</option>
+                                <option value="Migratorio">Migratorio</option>
+                                <option value="Comercial">Comercial</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="sortAppOrder">Ordenar por</label>
+                            <select id="sortAppOrder" class="form-control">
+                                <option value="oldest">Más antiguas primero</option>
+                                <option value="newest">Más recientes primero</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="review-workspace">
+                        <div class="queue-list" id="applicationsQueueList"></div>
+                        <div class="detail-panel" id="applicationDetailPanel"></div>
+                    </div>
+                </div>
+
+                <div id="tab-roles" class="admin-pane">
+                    <div class="section-heading">
+                        <h2>Jerarquía de castas y permisos</h2>
+                        <span class="section-note">Solo un administrador puede otorgar rol admin</span>
+                    </div>
+
+                    <table class="role-table">
                         <thead>
                             <tr>
-                                <th>Abogado / CI</th>
-                                <th>Ciudad / Matrícula</th>
-                                <th>Especialidades</th>
+                                <th>Usuario</th>
+                                <th>Correo</th>
+                                <th>Rol actual</th>
                                 <th>Estado</th>
-                                <th>Acción</th>
+                                <th>Acción de permiso</th>
                             </tr>
                         </thead>
-                        <tbody id="adminLawyersBody">
-                            <tr><td colspan="5">Cargando abogados...</td></tr>
-                        </tbody>
+                        <tbody id="rolesTableBody"></tbody>
                     </table>
                 </div>
-            </section>
 
-            <section id="casesPanel" class="panel-card">
-                <h2 class="panel-title">Monitoreo de casos</h2>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Cliente (CI)</th>
-                                <th>WhatsApp</th>
-                                <th>Especialidad / Ciudad</th>
-                                <th>Abogado asignado</th>
-                                <th>Estado</th>
-                                <th>Registrar comisión</th>
-                            </tr>
-                        </thead>
-                        <tbody id="adminCasesBody">
-                            <tr><td colspan="6">Cargando casos...</td></tr>
-                        </tbody>
-                    </table>
+                <div id="tab-auditoria" class="admin-pane">
+                    <div class="section-heading">
+                        <h2>Registro de auditoría</h2>
+                        <span class="section-note">Trazabilidad inmutable de decisiones</span>
+                    </div>
+                    <div id="auditLogContainer"></div>
                 </div>
             </section>
+        </div>
+    </main>
 
-            <section id="commissionsPanel" class="panel-card">
-                <h2 class="panel-title">Control de comisiones</h2>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Abogado</th>
-                                <th>Cliente</th>
-                                <th>Monto acordado</th>
-                                <th>Comisión</th>
-                                <th>Estado pago</th>
-                                <th>Acción</th>
-                            </tr>
-                        </thead>
-                        <tbody id="adminCommissionsBody">
-                            <tr><td colspan="6">Cargando comisiones...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-        </main>
+    <footer class="editorial-footer">
+        <nav class="footer-links">
+            <a href="../index.html">Inicio</a>
+            <a href="../clientes.html">Clientes</a>
+            <a href="../especialistas.html">Especialistas</a>
+            <a href="../para-abogados.html">Para abogados</a>
+            <a href="./admin.html">Administración</a>
+        </nav>
+        <p class="footer-contact">Lago Azul Legal · Control Operativo y Auditoría</p>
+        <p class="footer-copy">La Paz · El Alto · Santa Cruz · Cochabamba</p>
+    </footer>
+
+    <div id="docViewerModal" class="modal-backdrop">
+        <div class="modal-panel" style="max-width: 640px;">
+            <div class="modal-header">
+                <h3 id="docModalTitle">Visor privado de documento</h3>
+                <button type="button" id="closeDocModalBtn" class="close-btn">&times;</button>
+            </div>
+            <div class="doc-modal-body" id="docModalContent"></div>
+        </div>
     </div>
 
-    <script type="module" src="../assets/js/controllers/adminDashboardController.js"></script>
+    <script>
+        const topbar = document.getElementById('topbar');
+        const menuToggle = document.getElementById('menuToggle');
+        if (menuToggle && topbar) {
+            menuToggle.addEventListener('click', () => topbar.classList.toggle('menu-open'));
+        }
+
+        const DRAFT_KEY = 'lagoAzulLawyerAffiliationDraft';
+        const ADMIN_STORE_KEY = 'lagoAzulAdminApplicationsStore';
+        const AUDIT_STORE_KEY = 'lagoAzulAdminAuditLog';
+        const ROLES_STORE_KEY = 'lagoAzulInternalRolesStore';
+
+        function readJson(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function writeJson(key, value) {
+            localStorage.setItem(key, JSON.stringify(value));
+        }
+
+        const seedApplications = [
+            {
+                id: 'SOL-202604',
+                fullName: 'Dra. Mariana Valdivia Mendoza',
+                email: 'm.valdivia@estudiojuridico.bo',
+                phone: '+59171548920',
+                ciNumber: '6129480 LP',
+                residenceCity: 'La Paz',
+                licenseNumber: 'RPA-2017-08914',
+                graduationYear: '2016',
+                universityName: 'Universidad Mayor de San Andrés',
+                experienceYears: '9',
+                specialties: ['Civil', 'Familiar'],
+                cities: ['La Paz', 'El Alto'],
+                modality: 'Presencial y virtual',
+                languages: ['Español', 'Aymara'],
+                bio: 'Especialista en derecho civil patrimonial, sucesiones y procesos familiares con nueve años de litigio en juzgados de La Paz y El Alto.',
+                referenceFee: 'Bs. 150 consulta inicial',
+                attentionHours: 'Lunes a viernes 09:00 - 18:00',
+                status: 'pending_review',
+                submittedAt: '2026-12-07T10:15:00.000Z',
+                internalNote: '',
+                documents: {
+                    ciCopy: { name: 'CI_Valdivia_AnversoReverso.pdf', type: 'application/pdf' },
+                    degreeTitle: { name: 'Titulo_Provision_Nacional_UMSA.pdf', type: 'application/pdf' },
+                    licenseDoc: { name: 'Credencial_RPA_2026.jpg', type: 'image/jpeg' },
+                    backgroundCert: { name: 'REJAP_Vigente.pdf', type: 'application/pdf' }
+                }
+            },
+            {
+                id: 'SOL-202605',
+                fullName: 'Dr. Rodrigo Alejandro Torrico',
+                email: 'rtorrico.legal@gmail.com',
+                phone: '+59176421098',
+                ciNumber: '7890341 SC',
+                residenceCity: 'Santa Cruz',
+                licenseNumber: 'RPA-2020-19204',
+                graduationYear: '2019',
+                universityName: 'Universidad Autónoma Gabriel René Moreno',
+                experienceYears: '6',
+                specialties: ['Comercial', 'Laboral'],
+                cities: ['Santa Cruz'],
+                modality: 'Presencial y virtual',
+                languages: ['Español', 'Inglés'],
+                bio: 'Asesoría empresarial, contratos mercantiles y defensa laboral preventiva para pequeñas y medianas empresas en Santa Cruz.',
+                referenceFee: 'Bs. 200 consulta empresarial',
+                attentionHours: 'Lunes a viernes 08:30 - 17:30',
+                status: 'observed',
+                submittedAt: '2026-12-06T16:40:00.000Z',
+                internalNote: 'El reverso de la matrícula RPA aparece cortado; se pidió reenvío legible.',
+                documents: {
+                    ciCopy: { name: 'CI_Torrico.jpg', type: 'image/jpeg' },
+                    degreeTitle: { name: 'Titulo_UAGRM.pdf', type: 'application/pdf' },
+                    licenseDoc: { name: 'Matricula_RPA_recortada.jpg', type: 'image/jpeg' }
+                }
+            }
+        ];
+
+        const seedRoles = [
+            { id: 'usr-admin-1', name: 'Patricia del Carmen Illanes', email: 'direccion@lagoazul.grp.bo', role: 'admin', status: 'Activo' },
+            { id: 'usr-law-1', name: 'Dra. Mariana Valdivia Mendoza', email: 'm.valdivia@estudiojuridico.bo', role: 'lawyer', status: 'En verificación' },
+            { id: 'usr-cli-1', name: 'Carlos Eduardo Mamani', email: 'cmamani@correo.bo', role: 'client', status: 'Activo' }
+        ];
+
+        function syncUserDraftIntoQueue() {
+            const store = readJson(ADMIN_STORE_KEY, seedApplications);
+            const draft = readJson(DRAFT_KEY, null);
+            if (draft && draft.solicitudNumber) {
+                const fullName = draft.fullName || [draft.personal?.firstNames, draft.personal?.lastNames].filter(Boolean).join(' ') || 'Postulante Registrado';
+                const mapped = {
+                    id: draft.solicitudNumber,
+                    fullName,
+                    email: draft.email || 'postulante@correo.bo',
+                    phone: draft.phone || '+59170000000',
+                    ciNumber: draft.personal?.ciNumber || 'Sin CI',
+                    residenceCity: draft.personal?.residenceCity || 'La Paz',
+                    licenseNumber: draft.professional?.licenseNumber || 'Sin matrícula',
+                    graduationYear: draft.professional?.graduationYear || '—',
+                    universityName: draft.professional?.universityName || '—',
+                    experienceYears: draft.professional?.experienceYears || '0',
+                    specialties: draft.coverage?.specialties || ['Civil'],
+                    cities: draft.coverage?.cities || ['La Paz'],
+                    modality: draft.coverage?.modality || 'Presencial y virtual',
+                    languages: draft.coverage?.languages || ['Español'],
+                    bio: draft.publicProfile?.bio || 'Sin biografía cargada.',
+                    referenceFee: draft.publicProfile?.referenceFee || 'Por definir',
+                    attentionHours: draft.publicProfile?.attentionHours || 'Por definir',
+                    status: draft.applicationState || 'pending_review',
+                    submittedAt: draft.submittedAt || new Date().toISOString(),
+                    internalNote: draft.internalNote || '',
+                    profilePhotoPreview: draft.personal?.profilePhotoPreview || '',
+                    documents: draft.documents || {}
+                };
+
+                const idx = store.findIndex((item) => item.id === mapped.id);
+                if (idx >= 0) {
+                    store[idx] = { ...store[idx], ...mapped };
+                } else {
+                    store.unshift(mapped);
+                }
+            }
+            writeJson(ADMIN_STORE_KEY, store);
+            return store;
+        }
+
+        function appendAudit(action, target, detail) {
+            const log = readJson(AUDIT_STORE_KEY, [
+                {
+                    at: '2026-12-06 17:05',
+                    actor: 'admin@lagoazul.grp.bo',
+                    action: 'Observación de solicitud',
+                    target: 'SOL-202605',
+                    detail: 'Se solicitó imagen completa del reverso de matrícula RPA.'
+                }
+            ]);
+            const now = new Date();
+            const stamp = `${now.toLocaleDateString('es-BO')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            log.unshift({
+                at: stamp,
+                actor: 'admin@lagoazul.grp.bo',
+                action,
+                target,
+                detail
+            });
+            writeJson(AUDIT_STORE_KEY, log);
+        }
+
+        let applications = syncUserDraftIntoQueue();
+        let selectedAppId = applications[0]?.id || null;
+
+        const statusLabels = {
+            pending_review: 'Pendiente de revisión',
+            observed: 'Observada',
+            approved: 'Aprobada',
+            published: 'Activa / Publicada',
+            rejected: 'Rechazada',
+            suspended: 'Suspendida'
+        };
+
+        function showAdminAlert(msg, type = 'success') {
+            const box = document.getElementById('adminAlert');
+            box.className = `alert alert-${type}`;
+            box.textContent = msg;
+        }
+
+        function renderMetrics() {
+            const pending = applications.filter((a) => a.status === 'pending_review').length;
+            const observed = applications.filter((a) => a.status === 'observed').length;
+            const active = applications.filter((a) => a.status === 'approved' || a.status === 'published').length;
+            const rejected = applications.filter((a) => a.status === 'rejected' || a.status === 'suspended').length;
+
+            document.getElementById('adminMetrics').innerHTML = `
+                <div class="metric-card">
+                    <span class="detail-label">Pendientes</span>
+                    <span class="metric-value">${pending}</span>
+                </div>
+                <div class="metric-card">
+                    <span class="detail-label">Observadas</span>
+                    <span class="metric-value">${observed}</span>
+                </div>
+                <div class="metric-card">
+                    <span class="detail-label">Aprobadas / Activas</span>
+                    <span class="metric-value">${active}</span>
+                </div>
+                <div class="metric-card">
+                    <span class="detail-label">Rechazadas / Suspendidas</span>
+                    <span class="metric-value">${rejected}</span>
+                </div>
+            `;
+        }
+
+        function getFilteredApplications() {
+            const statusFilter = document.getElementById('filterAppStatus').value;
+            const cityFilter = document.getElementById('filterAppCity').value;
+            const specFilter = document.getElementById('filterAppSpecialty').value;
+            const sortOrder = document.getElementById('sortAppOrder').value;
+
+            return applications
+                .filter((app) => {
+                    if (statusFilter && app.status !== statusFilter) return false;
+                    if (cityFilter && !(app.cities || []).includes(cityFilter) && app.residenceCity !== cityFilter) return false;
+                    if (specFilter && !(app.specialties || []).includes(specFilter)) return false;
+                    return true;
+                })
+                .sort((a, b) => {
+                    const da = new Date(a.submittedAt).getTime();
+                    const db = new Date(b.submittedAt).getTime();
+                    return sortOrder === 'oldest' ? da - db : db - da;
+                });
+        }
+
+        function renderQueue() {
+            const list = getFilteredApplications();
+            const container = document.getElementById('applicationsQueueList');
+
+            if (list.length === 0) {
+                container.innerHTML = `<div style="padding: 1.5rem; color: var(--ink-soft);">No hay solicitudes con esos filtros.</div>`;
+                document.getElementById('applicationDetailPanel').innerHTML = `<p style="margin: 0; color: var(--ink-soft);">Selecciona otra combinación de filtros para revisar postulaciones.</p>`;
+                return;
+            }
+
+            if (!list.some((item) => item.id === selectedAppId)) {
+                selectedAppId = list[0].id;
+            }
+
+            container.innerHTML = list.map((app) => {
+                const isSelected = app.id === selectedAppId;
+                return `
+                    <button type="button" class="queue-item ${isSelected ? 'is-selected' : ''}" data-select-app="${app.id}">
+                        <div class="queue-item-top">
+                            <span class="item-index">${app.id}</span>
+                            <span class="section-note" style="font-size: 0.72rem;">${statusLabels[app.status] || app.status}</span>
+                        </div>
+                        <div class="queue-name">${app.fullName}</div>
+                        <p class="queue-meta">${(app.specialties || []).join(' / ')} · ${app.residenceCity}</p>
+                    </button>
+                `;
+            }).join('');
+
+            container.querySelectorAll('[data-select-app]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    selectedAppId = btn.getAttribute('data-select-app');
+                    renderQueue();
+                    renderDetail();
+                });
+            });
+        }
+
+        function renderDetail() {
+            const app = applications.find((item) => item.id === selectedAppId);
+            const panel = document.getElementById('applicationDetailPanel');
+            if (!app) return;
+
+            const docs = app.documents || {};
+            const docEntries = [
+                { key: 'ciCopy', title: 'Copia de CI (ambos lados)', data: docs.ciCopy },
+                { key: 'degreeTitle', title: 'Título profesional', data: docs.degreeTitle },
+                { key: 'licenseDoc', title: 'Matrícula vigente', data: docs.licenseDoc },
+                { key: 'backgroundCert', title: 'Antecedentes', data: docs.backgroundCert },
+                { key: 'selfieWithCi', title: 'Foto con CI', data: docs.selfieWithCi }
+            ];
+
+            panel.innerHTML = `
+                <div class="status-header-box" style="margin-bottom: 1rem; padding-bottom: 1rem;">
+                    <div>
+                        <span class="facet-badge">Expediente ${app.id}</span>
+                        <h3 style="font-family: var(--font-serif); font-size: 1.65rem; font-weight: 400; margin: 0.25rem 0;">${app.fullName}</h3>
+                        <p style="margin: 0; font-size: 0.9rem; color: var(--ink-soft);">${app.email} · ${app.phone}</p>
+                    </div>
+                    <span class="status-pill">${statusLabels[app.status] || app.status}</span>
+                </div>
+
+                <div class="detail-grid">
+                    <div><span class="detail-label">CI</span>${app.ciNumber}</div>
+                    <div><span class="detail-label">Matrícula profesional</span>${app.licenseNumber}</div>
+                    <div><span class="detail-label">Universidad y titulación</span>${app.universityName} (${app.graduationYear})</div>
+                    <div><span class="detail-label">Experiencia</span>${app.experienceYears} años</div>
+                    <div><span class="detail-label">Especialidades</span>${(app.specialties || []).join(', ')}</div>
+                    <div><span class="detail-label">Ciudades y modalidad</span>${(app.cities || []).join(', ')} · ${app.modality}</div>
+                    <div style="grid-column: 1 / -1;"><span class="detail-label">Biografía pública</span>${app.bio}</div>
+                </div>
+
+                <span class="detail-label">Visor de documentos privados</span>
+                <div class="docs-viewer-grid">
+                    ${docEntries.map((d) => `
+                        <div class="doc-tile">
+                            <div>
+                                <h4>${d.title}</h4>
+                                <p>${d.data?.name || 'No adjunto'}</p>
+                            </div>
+                            ${d.data?.name ? `<button type="button" class="link-infinite" data-preview-doc="${d.key}">Inspeccionar archivo</button>` : `<span class="section-note" style="font-size: 0.72rem;">Sin archivo</span>`}
+                        </div>
+                    `).join('')}
+                </div>
+
+                <span class="detail-label">Lista de verificación obligatoria</span>
+                <div class="checklist-box">
+                    <label class="verify-item"><input type="checkbox" class="admin-verify-check"> <span>La identidad coincide con los documentos.</span></label>
+                    <label class="verify-item"><input type="checkbox" class="admin-verify-check"> <span>La matrícula es válida y está vigente.</span></label>
+                    <label class="verify-item"><input type="checkbox" class="admin-verify-check"> <span>El título profesional es auténtico.</span></label>
+                    <label class="verify-item"><input type="checkbox" class="admin-verify-check"> <span>La fotografía es adecuada y profesional.</span></label>
+                    <label class="verify-item"><input type="checkbox" class="admin-verify-check"> <span>La biografía no contiene promesas indebidas.</span></label>
+                    <label class="verify-item"><input type="checkbox" class="admin-verify-check"> <span>No existe una cuenta duplicada.</span></label>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminDecisionComment">Comentario de observación, motivo de rechazo o nota interna</label>
+                    <textarea id="adminDecisionComment" rows="2" class="form-control" placeholder="Escribe aquí las correcciones solicitadas, el motivo de rechazo o una nota interna de auditoría...">${app.internalNote || ''}</textarea>
+                </div>
+
+                <div class="decision-buttons">
+                    <button type="button" class="btn btn-primary" data-decision="approved">Aprobar solicitud</button>
+                    <button type="button" class="btn btn-outline" data-decision="observed">Pedir correcciones</button>
+                    <button type="button" class="btn-danger-outline" data-decision="rejected">Rechazar</button>
+                    <button type="button" class="btn-danger-outline" data-decision="suspended">Suspender</button>
+                    <button type="button" class="link-infinite" id="saveInternalNoteBtn">Agregar nota interna</button>
+                </div>
+            `;
+
+            panel.querySelectorAll('[data-preview-doc]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const key = btn.getAttribute('data-preview-doc');
+                    const docObj = app.documents?.[key];
+                    document.getElementById('docModalTitle').textContent = `Documento privado · ${docObj?.name || key}`;
+                    const body = document.getElementById('docModalContent');
+                    if (key === 'profilePhoto' && app.profilePhotoPreview) {
+                        body.innerHTML = `<img src="${app.profilePhotoPreview}" alt="Vista previa">`;
+                    } else {
+                        body.innerHTML = `
+                            <span class="item-index">Almacenamiento privado verificado</span>
+                            <p style="margin: 0; font-family: var(--font-serif); font-size: 1.2rem;">${docObj?.name || 'Archivo adjunto'}</p>
+                            <p style="margin: 0; font-size: 0.88rem; color: var(--ink-soft);">Tipo: ${docObj?.type || 'Documento'} · Acceso restringido exclusivamente a Administración y titular.</p>
+                        `;
+                    }
+                    document.getElementById('docViewerModal').classList.add('active');
+                });
+            });
+
+            panel.querySelectorAll('[data-decision]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const nextStatus = btn.getAttribute('data-decision');
+                    const comment = document.getElementById('adminDecisionComment').value.trim();
+
+                    if (nextStatus === 'approved') {
+                        const checks = Array.from(panel.querySelectorAll('.admin-verify-check'));
+                        const allChecked = checks.every((c) => c.checked);
+                        if (!allChecked) {
+                            showAdminAlert('Marca los 6 puntos de la lista de verificación antes de aprobar la solicitud.', 'error');
+                            return;
+                        }
+                    }
+
+                    if ((nextStatus === 'observed' || nextStatus === 'rejected') && comment.length < 8) {
+                        showAdminAlert('Escribe un comentario o motivo claro antes de observar o rechazar la postulación.', 'error');
+                        return;
+                    }
+
+                    app.status = nextStatus;
+                    app.internalNote = comment;
+                    writeJson(ADMIN_STORE_KEY, applications);
+
+                    const draft = readJson(DRAFT_KEY, null);
+                    if (draft && draft.solicitudNumber === app.id) {
+                        draft.applicationState = nextStatus;
+                        if (nextStatus === 'observed') draft.observationNote = comment;
+                        if (nextStatus === 'rejected') draft.rejectionReason = comment;
+                        writeJson(DRAFT_KEY, draft);
+                    }
+
+                    appendAudit(`Cambio de estado a ${statusLabels[nextStatus]}`, app.id, comment || 'Verificación completada por administración.');
+                    showAdminAlert(`Expediente ${app.id} actualizado a "${statusLabels[nextStatus]}".`, 'success');
+                    renderMetrics();
+                    renderQueue();
+                    renderDetail();
+                    renderAuditLog();
+                });
+            });
+
+            document.getElementById('saveInternalNoteBtn')?.addEventListener('click', () => {
+                const comment = document.getElementById('adminDecisionComment').value.trim();
+                if (!comment) {
+                    showAdminAlert('Escribe una nota interna antes de guardar.', 'error');
+                    return;
+                }
+                app.internalNote = comment;
+                writeJson(ADMIN_STORE_KEY, applications);
+                appendAudit('Nota interna agregada', app.id, comment);
+                showAdminAlert(`Nota interna guardada en el expediente ${app.id}.`, 'success');
+                renderAuditLog();
+            });
+        }
+
+        function renderRolesTable() {
+            const roles = readJson(ROLES_STORE_KEY, seedRoles);
+            const body = document.getElementById('rolesTableBody');
+            body.innerHTML = roles.map((u) => `
+                <tr>
+                    <td><strong>${u.name}</strong></td>
+                    <td>${u.email}</td>
+                    <td style="text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.1em;">${u.role}</td>
+                    <td>${u.status}</td>
+                    <td>
+                        ${u.role === 'admin'
+                            ? `<button type="button" class="link-infinite" data-role-toggle="${u.id}" data-next-role="lawyer">Revocar admin</button>`
+                            : `<button type="button" class="link-infinite" data-role-toggle="${u.id}" data-next-role="admin">Otorgar rol admin</button>`
+                        }
+                    </td>
+                </tr>
+            `).join('');
+
+            body.querySelectorAll('[data-role-toggle]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const uid = btn.getAttribute('data-role-toggle');
+                    const nextRole = btn.getAttribute('data-next-role');
+                    const updated = roles.map((item) => item.id === uid ? { ...item, role: nextRole } : item);
+                    writeJson(ROLES_STORE_KEY, updated);
+                    const targetUser = updated.find((item) => item.id === uid);
+                    appendAudit(`Cambio de rol a ${nextRole}`, targetUser?.email || uid, 'Modificación ejecutada desde panel de administración.');
+                    showAdminAlert(`Permisos actualizados para ${targetUser?.name}.`, 'success');
+                    renderRolesTable();
+                    renderAuditLog();
+                });
+            });
+        }
+
+        function renderAuditLog() {
+            const log = readJson(AUDIT_STORE_KEY, []);
+            const container = document.getElementById('auditLogContainer');
+            if (log.length === 0) {
+                container.innerHTML = `<p style="color: var(--ink-soft);">Aún no existen eventos registrados.</p>`;
+                return;
+            }
+            container.innerHTML = log.map((entry) => `
+                <div class="audit-row">
+                    <div>
+                        <span class="item-index">${entry.action} · ${entry.target}</span>
+                        <p style="margin: 0.25rem 0 0; font-size: 0.92rem; color: var(--ink);">${entry.detail}</p>
+                    </div>
+                    <span class="section-note" style="font-size: 0.74rem;">${entry.actor} · ${entry.at}</span>
+                </div>
+            `).join('');
+        }
+
+        document.querySelectorAll('[data-admin-tab]').forEach((tab) => {
+            tab.addEventListener('click', () => {
+                const key = tab.getAttribute('data-admin-tab');
+                document.querySelectorAll('.admin-tab').forEach((t) => t.classList.toggle('is-active', t === tab));
+                document.querySelectorAll('.admin-pane').forEach((pane) => pane.classList.toggle('is-visible', pane.id === `tab-${key}`));
+            });
+        });
+
+        ['filterAppStatus', 'filterAppCity', 'filterAppSpecialty', 'sortAppOrder'].forEach((id) => {
+            document.getElementById(id)?.addEventListener('change', () => {
+                renderQueue();
+                renderDetail();
+            });
+        });
+
+        document.getElementById('closeDocModalBtn')?.addEventListener('click', () => {
+            document.getElementById('docViewerModal').classList.remove('active');
+        });
+
+        document.getElementById('docViewerModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'docViewerModal') {
+                e.currentTarget.classList.remove('active');
+            }
+        });
+
+        renderMetrics();
+        renderQueue();
+        renderDetail();
+        renderRolesTable();
+        renderAuditLog();
+    </script>
 </body>
 </html>

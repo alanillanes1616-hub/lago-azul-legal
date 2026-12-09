@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estado de Solicitud | Lago Azul Legal</title>
+    <link rel="stylesheet" href="./assets/css/global.css">
+    <link rel="stylesheet" href="./assets/css/marketplace.css">
+    <style>
+        .status-shell {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .status-header-box {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 0.35rem 0.85rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            border: 1px solid var(--hairline-strong);
+            background: var(--canvas);
+            color: var(--terra-deep);
+        }
+
+        .status-pill.is-approved {
+            border-color: var(--olive);
+            color: var(--forest);
+            background: rgba(84, 94, 69, 0.1);
+        }
+
+        .status-pill.is-rejected {
+            border-color: var(--terra-deep);
+            color: var(--terra-deep);
+            background: rgba(141, 43, 0, 0.08);
+        }
+
+        .timeline-list {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-node {
+            padding-top: 1rem;
+            border-top: 2px solid var(--hairline-strong);
+        }
+
+        .timeline-node.is-done {
+            border-top-color: var(--olive);
+        }
+
+        .timeline-node.is-current {
+            border-top-color: var(--terra);
+        }
+
+        .timeline-step-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            display: block;
+        }
+
+        .timeline-node.is-done .timeline-step-tag {
+            color: var(--olive);
+        }
+
+        .timeline-node.is-current .timeline-step-tag {
+            color: var(--terra-deep);
+        }
+
+        .timeline-node h3 {
+            margin: 0.4rem 0 0.25rem;
+            font-family: var(--font-serif);
+            font-size: 1.12rem;
+            font-weight: 400;
+        }
+
+        .timeline-node p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--ink-soft);
+        }
+
+        .state-banner {
+            padding: 1.5rem 1.75rem;
+            border: 1px solid var(--hairline-strong);
+            border-left: 4px solid var(--terra);
+            background: var(--canvas);
+            margin-bottom: 2rem;
+        }
+
+        .state-banner.is-observed {
+            border-left-color: var(--terra);
+        }
+
+        .state-banner.is-rejected {
+            border-left-color: var(--terra-deep);
+        }
+
+        .state-banner.is-approved {
+            border-left-color: var(--olive);
+        }
+
+        .checklist-items {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem 2rem;
+            margin: 1.25rem 0 1.75rem;
+        }
+
+        .activation-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            font-size: 0.92rem;
+            color: var(--ink-soft);
+            cursor: pointer;
+        }
+
+        .activation-check input {
+            margin-top: 0.25rem;
+            accent-color: var(--olive);
+        }
+
+        .summary-readonly {
+            display: none;
+            padding: 1.5rem;
+            border: 1px solid var(--hairline);
+            background: var(--canvas);
+            margin-top: 1.5rem;
+        }
+
+        .summary-readonly.is-open {
+            display: block;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem 2rem;
+            font-size: 0.92rem;
+        }
+
+        .demo-switcher {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+            padding-top: 1.25rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--hairline);
+        }
+
+        @media (max-width: 860px) {
+            .timeline-list,
+            .checklist-items,
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar" id="topbar">
+        <div class="topbar-inner">
+            <a href="./index.html" class="brand">Lago Azul <span>Legal</span></a>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-inline">
+                <a href="./index.html" class="link-infinite">Inicio</a>
+                <a href="./para-abogados.html" class="link-infinite">Para abogados</a>
+                <a href="./estado-solicitud.html" class="link-infinite btn-primary">Estado de solicitud</a>
+            </nav>
+
+            <div class="topbar-actions">
+                <button type="button" id="toggleApplicationViewBtn" class="btn btn-outline">Ver mi solicitud</button>
+                <button type="button" id="logoutSessionBtn" class="btn btn-primary">Cerrar sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="editorial-hero" style="padding-bottom: 2.5rem;">
+            <span class="hero-eyebrow">Panel Reducido · Postulación de Abogado</span>
+            <h1>Seguimiento de tu <em>solicitud</em></h1>
+            <p class="editorial-lead">Revisa el avance de tu verificación, atiende observaciones si correspondieran y activa tu perfil cuando sea aprobado.</p>
+        </section>
+
+        <div class="stage-deck">
+            <section class="editorial-section window-sheet is-open status-shell">
+                <div class="status-header-box">
+                    <div>
+                        <span class="facet-badge">Expediente <span id="solicitudCode">SOL-000000</span></span>
+                        <h2 id="applicantHeading" style="font-family: var(--font-serif); font-weight: 400; margin: 0.35rem 0 0.25rem;">Postulante</h2>
+                        <p id="applicantSubline" style="margin: 0; font-size: 0.9rem; color: var(--ink-soft);">Correo y matrícula en revisión</p>
+                    </div>
+                    <span class="status-pill" id="statusBadge">Pendiente de revisión</span>
+                </div>
+
+                <div id="statusAlert" class="alert"></div>
+
+                <div class="timeline-list" id="timelineContainer"></div>
+
+                <div id="statePanelContainer"></div>
+
+                <div class="summary-readonly" id="readonlySummaryBox">
+                    <div class="section-heading" style="margin-bottom: 1.25rem;">
+                        <h3 style="font-family: var(--font-serif); font-weight: 400; margin: 0;">Resumen registrado de tu solicitud</h3>
+                        <span class="section-note">Solo lectura</span>
+                    </div>
+                    <div class="summary-grid" id="readonlySummaryGrid"></div>
+                </div>
+
+                <div class="demo-switcher">
+                    <span class="section-note">Simular estado para revisar flujos:</span>
+                    <button type="button" class="btn btn-outline" data-sim-state="pending_review">Pendiente</button>
+                    <button type="button" class="btn btn-outline" data-sim-state="observed">Observada</button>
+                    <button type="button" class="btn btn-outline" data-sim-state="rejected">Rechazada</button>
+                    <button type="button" class="btn btn-outline" data-sim-state="approved">Aprobada / Activación</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="editorial-footer">
+        <nav class="footer-links">
+            <a href="./index.html">Inicio</a>
+            <a href="./para-abogados.html">Para abogados</a>
+            <a href="./afiliacion-abogado.html">Formulario</a>
+            <a href="./especialistas.html">Especialistas</a>
+            <a href="./login.html">Portal</a>
+        </nav>
+        <p class="footer-contact">Lago Azul Legal · Seguimiento de Afiliación</p>
+        <p class="footer-copy">La Paz · El Alto · Santa Cruz · Cochabamba</p>
+    </footer>
+
+    <script>
+        const topbar = document.getElementById('topbar');
+        const menuToggle = document.getElementById('menuToggle');
+        if (menuToggle && topbar) {
+            menuToggle.addEventListener('click', () => topbar.classList.toggle('menu-open'));
+        }
+
+        const DRAFT_KEY = 'lagoAzulLawyerAffiliationDraft';
+
+        function readDraft() {
+            try {
+                return JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+            } catch {
+                return {};
+            }
+        }
+
+        function saveDraft(partial) {
+            const current = readDraft();
+            const next = { ...current, ...partial, updatedAt: new Date().toISOString() };
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(next));
+            return next;
+        }
+
+        function showStatusMessage(msg, type = 'success') {
+            const box = document.getElementById('statusAlert');
+            box.className = `alert alert-${type}`;
+            box.textContent = msg;
+        }
+
+        function renderView() {
+            const draft = readDraft();
+            const code = draft.solicitudNumber || 'SOL-202601';
+            const fullName = draft.fullName || [draft.personal?.firstNames, draft.personal?.lastNames].filter(Boolean).join(' ') || 'Abogado Postulante';
+            const email = draft.email || 'correo@estudio.bo';
+            const license = draft.professional?.licenseNumber || 'Matrícula por verificar';
+            const state = draft.applicationState || 'pending_review';
+
+            document.getElementById('solicitudCode').textContent = code;
+            document.getElementById('applicantHeading').textContent = fullName;
+            document.getElementById('applicantSubline').textContent = `${email} · ${license}`;
+
+            const badge = document.getElementById('statusBadge');
+            badge.className = 'status-pill';
+
+            const labelMap = {
+                pending_review: 'Pendiente de revisión',
+                observed: 'Observada · Correcciones requeridas',
+                rejected: 'Rechazada',
+                approved: 'Aprobada · Lista para activar',
+                published: 'Activa · Perfil publicado'
+            };
+            badge.textContent = labelMap[state] || 'Pendiente de revisión';
+            if (state === 'approved' || state === 'published') badge.classList.add('is-approved');
+            if (state === 'rejected') badge.classList.add('is-rejected');
+
+            const steps = [
+                { title: 'Cuenta y correo', desc: 'Registro inicial verificado', done: true, current: false },
+                { title: 'Solicitud enviada', desc: `Expediente ${code}`, done: true, current: state === 'pending_review' },
+                { title: 'Revisión admin', desc: 'Identidad, matrícula y perfil', done: state === 'approved' || state === 'published', current: state === 'observed' },
+                { title: 'Activación', desc: 'Contrato, cobros y publicación', done: state === 'published', current: state === 'approved' }
+            ];
+
+            document.getElementById('timelineContainer').innerHTML = steps.map((s, idx) => {
+                const cls = s.done ? 'timeline-node is-done' : (s.current ? 'timeline-node is-current' : 'timeline-node');
+                return `
+                    <div class="${cls}">
+                        <span class="timeline-step-tag">Etapa 0${idx + 1}</span>
+                        <h3>${s.title}</h3>
+                        <p>${s.desc}</p>
+                    </div>
+                `;
+            }).join('');
+
+            const container = document.getElementById('statePanelContainer');
+
+            if (state === 'pending_review') {
+                container.innerHTML = `
+                    <div class="state-banner">
+                        <span class="item-index">Estado · Pendiente de revisión</span>
+                        <h3 style="font-family: var(--font-serif); font-weight: 400; margin: 0.35rem 0 0.5rem;">Tu solicitud está en cola de verificación</h3>
+                        <p style="margin: 0; color: var(--ink-soft);">Tiempo estimado de respuesta: <strong>48 a 72 horas hábiles</strong>. Mientras se revisa tu expediente, los datos enviados permanecen bloqueados salvo que administración solicite correcciones.</p>
+                        <div class="verify-actions-row">
+                            <a href="./login.html#soporte" class="btn btn-outline">Contactar soporte</a>
+                        </div>
+                    </div>
+                `;
+            } else if (state === 'observed') {
+                const obsNote = draft.observationNote || 'Revisa la nitidez de tu matrícula profesional vigente y asegúrate de que tu biografía no incluya promesas de resultados.';
+                container.innerHTML = `
+                    <div class="state-banner is-observed">
+                        <span class="item-index">Estado · Observada</span>
+                        <h3 style="font-family: var(--font-serif); font-weight: 400; margin: 0.35rem 0 0.5rem;">Administración solicitó correcciones</h3>
+                        <p style="margin: 0; color: var(--ink-soft);"><strong>Observaciones:</strong> ${obsNote}</p>
+                        <div class="verify-actions-row">
+                            <a href="./afiliacion-abogado.html" class="btn btn-primary">Corregir y reenviar</a>
+                            <a href="./login.html#soporte" class="btn btn-outline">Contactar soporte</a>
+                        </div>
+                    </div>
+                `;
+            } else if (state === 'rejected') {
+                const rejectReason = draft.rejectionReason || 'La documentación presentada no cumple con los requisitos vigentes de verificación profesional.';
+                const cooldownMsg = draft.rejectionCooldown || 'Podrás presentar una nueva postulación una vez cumplido el plazo de espera indicado por administración.';
+                container.innerHTML = `
+                    <div class="state-banner is-rejected">
+                        <span class="item-index">Estado · Rechazada</span>
+                        <h3 style="font-family: var(--font-serif); font-weight: 400; margin: 0.35rem 0 0.5rem;">Postulación no aprobada</h3>
+                        <p style="margin: 0 0 0.4rem; color: var(--ink-soft);"><strong>Motivo:</strong> ${rejectReason}</p>
+                        <p style="margin: 0; font-size: 0.88rem; color: var(--ink-faint);">${cooldownMsg}</p>
+                    </div>
+                `;
+            } else {
+                const isPublished = state === 'published';
+                container.innerHTML = `
+                    <div class="state-banner is-approved">
+                        <span class="item-index">Estado · ${isPublished ? 'Perfil publicado' : 'Aprobada · Activación inicial'}</span>
+                        <h3 style="font-family: var(--font-serif); font-weight: 400; margin: 0.35rem 0 0.5rem;">${isPublished ? 'Tu perfil ya está activo en la red' : 'Tu solicitud fue aprobada. Completa tu activación'}</h3>
+                        <p style="margin: 0; color: var(--ink-soft);">Revisa los pasos de bienvenida y acepta el contrato de servicio y la comisión vigente (versión 2026.1) para publicar tu perfil en el directorio.</p>
+
+                        <div class="checklist-items">
+                            <label class="activation-check"><input type="checkbox" id="actProfile100" checked> <span>Perfil profesional completo al 100 %</span></label>
+                            <label class="activation-check"><input type="checkbox" id="actAvailability" checked> <span>Disponibilidad y horarios definidos</span></label>
+                            <label class="activation-check"><input type="checkbox" id="actPayout" checked> <span>Datos de cobro configurados</span></label>
+                            <label class="activation-check"><input type="checkbox" id="actContract"> <span>Acepto el contrato de servicio y comisión vigente (registro de fecha y versión)</span></label>
+                        </div>
+
+                        <div class="verify-actions-row">
+                            <button type="button" id="publishProfileBtn" class="btn btn-primary">${isPublished ? 'Perfil publicado (Actualizar estado)' : 'Publicar mi perfil'}</button>
+                            <a href="./especialistas.html" class="btn btn-outline">Ver directorio público</a>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('publishProfileBtn')?.addEventListener('click', () => {
+                    if (!document.getElementById('actContract').checked) {
+                        showStatusMessage('Debes aceptar el contrato de servicio y la comisión vigente antes de publicar tu perfil.', 'error');
+                        return;
+                    }
+                    saveDraft({
+                        applicationState: 'published',
+                        contractAcceptedAt: new Date().toISOString(),
+                        contractVersion: '2026.1'
+                    });
+                    showStatusMessage('Tu perfil ha sido marcado como publicado y habilitado para recibir solicitudes.', 'success');
+                    renderView();
+                });
+            }
+
+            const specs = draft.coverage?.specialties?.join(', ') || 'No registradas';
+            const cities = draft.coverage?.cities?.join(', ') || 'No registradas';
+            document.getElementById('readonlySummaryGrid').innerHTML = `
+                <div><span class="review-label">Nombre</span>${fullName}</div>
+                <div><span class="review-label">CI</span>${draft.personal?.ciNumber || 'No registrado'}</div>
+                <div><span class="review-label">Matrícula</span>${license}</div>
+                <div><span class="review-label">Especialidades</span>${specs}</div>
+                <div><span class="review-label">Ciudades</span>${cities}</div>
+                <div><span class="review-label">Tarifa referencial</span>${draft.publicProfile?.referenceFee || 'No especificada'}</div>
+            `;
+        }
+
+        document.getElementById('toggleApplicationViewBtn')?.addEventListener('click', () => {
+            document.getElementById('readonlySummaryBox').classList.toggle('is-open');
+        });
+
+        document.getElementById('logoutSessionBtn')?.addEventListener('click', () => {
+            window.location.href = './login.html';
+        });
+
+        document.querySelectorAll('[data-sim-state]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const nextState = btn.getAttribute('data-sim-state');
+                saveDraft({ applicationState: nextState });
+                showStatusMessage(`Estado cambiado a "${nextState}" para inspección visual.`, 'success');
+                renderView();
+            });
+        });
+
+        renderView();
+    </script>
+</body>
+</html>
