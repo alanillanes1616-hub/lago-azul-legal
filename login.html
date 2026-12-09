@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso | Lago Azul Legal</title>
+    <link rel="stylesheet" href="./assets/css/global.css">
+    <style>
+        .auth-wrapper {
+            min-height: calc(100vh - 64px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-md);
+        }
+        .auth-card h1 {
+            font-size: 1.25rem;
+            margin-bottom: 0.35rem;
+        }
+        .auth-card p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        .alert {
+            padding: 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8125rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        .alert-error {
+            background-color: #fee2e2;
+            color: var(--status-danger);
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="./index.html" class="brand">Lago Azul <span>Legal</span></a>
+            <nav class="nav-actions">
+                <a href="./index.html" class="btn btn-outline">Volver a la vitrina</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <h1>Iniciar sesión</h1>
+            <p>Ingresa con tu cuenta de abogado o administrador.</p>
+            <div id="loginAlert" class="alert"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" class="form-control" required>
+                </div>
+                <button type="submit" id="loginBtn" class="btn btn-primary" style="width: 100%;">Ingresar</button>
+            </form>
+        </div>
+    </main>
+
+    <script type="module">
+        import { authService } from './assets/js/core/auth.js';
+
+        const loginForm = document.getElementById('loginForm');
+        const loginAlert = document.getElementById('loginAlert');
+        const loginBtn = document.getElementById('loginBtn');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Verificando...';
+            loginAlert.className = 'alert';
+
+            try {
+                await authService.signIn(
+                    document.getElementById('email').value.trim(),
+                    document.getElementById('password').value
+                );
+                const profile = await authService.getCurrentProfile();
+
+                if (profile.role === 'admin') {
+                    window.location.href = './dashboard/admin.html';
+                } else {
+                    window.location.href = './dashboard/lawyer.html';
+                }
+            } catch (error) {
+                loginAlert.className = 'alert alert-error';
+                loginAlert.textContent = 'Credenciales inválidas o usuario sin perfil habilitado.';
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Ingresar';
+            }
+        });
+    </script>
+</body>
+</html>

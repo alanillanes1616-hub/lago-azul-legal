@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil del Especialista | Lago Azul Legal</title>
+    <link rel="stylesheet" href="./assets/css/global.css">
+    <link rel="stylesheet" href="./assets/css/marketplace.css">
+    <style>
+        .profile-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            margin: 2.5rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+        .profile-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .profile-details {
+            margin: 1.5rem 0;
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="./index.html" class="brand">Lago Azul <span>Legal</span></a>
+            <nav class="nav-actions">
+                <a href="./index.html" class="btn btn-outline">Volver a la vitrina</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="profileContainer" class="profile-card">
+            <p class="lawyer-meta">Cargando perfil...</p>
+        </div>
+    </main>
+
+    <script type="module">
+        import { lawyerService } from './assets/js/services/lawyerService.js';
+
+        const params = new URLSearchParams(window.location.search);
+        const lawyerId = params.get('id');
+        const container = document.getElementById('profileContainer');
+
+        async function init() {
+            if (!lawyerId) {
+                container.innerHTML = '<p class="lawyer-meta">Especialista no especificado.</p>';
+                return;
+            }
+
+            try {
+                const lawyer = await lawyerService.getLawyerById(lawyerId);
+                document.title = `${lawyer.full_name} | Lago Azul Legal`;
+                container.innerHTML = `
+                    <div class="profile-top">
+                        <div>
+                            <h1>${lawyer.full_name}</h1>
+                            <p class="lawyer-meta">${lawyer.city} &middot; ${lawyer.years_experience} años de experiencia &middot; Matrícula: ${lawyer.bar_registration}</p>
+                        </div>
+                        <span class="rating-badge">${Number(lawyer.rating).toFixed(1)}</span>
+                    </div>
+                    <div class="tags-list">
+                        ${lawyer.specialties.map((s) => `<span class="tag">${s}</span>`).join('')}
+                        <span class="tag">Modalidad: ${lawyer.consultation_mode}</span>
+                    </div>
+                    <div class="profile-details">${lawyer.bio || 'Especialista jurídico disponible para asesoría y representación.'}</div>
+                    <a href="./index.html" class="btn btn-primary">Solicitar consulta en la vitrina</a>
+                `;
+            } catch (error) {
+                container.innerHTML = '<p class="lawyer-meta">No se pudo cargar el perfil solicitado.</p>';
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>
