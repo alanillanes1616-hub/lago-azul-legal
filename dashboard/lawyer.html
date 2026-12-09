@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del Abogado | Lago Azul Legal</title>
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="../index.html" class="brand">Lago Azul <span>Legal</span></a>
+            <nav class="nav-actions">
+                <span id="lawyerNameHeader" class="lawyer-meta"></span>
+                <button type="button" id="logoutBtn" class="btn btn-outline">Cerrar sesión</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#casesSection" class="nav-item active">Mis casos</a>
+                <a href="#commissionsSection" class="nav-item">Mis comisiones</a>
+            </nav>
+            <a href="../index.html" class="nav-item">Ver vitrina pública</a>
+        </aside>
+
+        <main class="dashboard-main">
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Casos asignados</div>
+                    <div id="totalCasesStat" class="stat-value">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Casos cerrados</div>
+                    <div id="closedCasesStat" class="stat-value">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Comisión generada</div>
+                    <div id="totalCommissionStat" class="stat-value">Bs. 0.00</div>
+                </div>
+            </section>
+
+            <section id="casesSection" class="panel-card">
+                <h2 class="panel-title">Solicitudes de clientes</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cliente / CI</th>
+                                <th>WhatsApp</th>
+                                <th>Materia / Ciudad</th>
+                                <th>Resumen</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="casesTableBody">
+                            <tr><td colspan="6">Cargando casos...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="commissionsSection" class="panel-card">
+                <h2 class="panel-title">Historial de comisiones</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Materia</th>
+                                <th>Monto acordado</th>
+                                <th>Comisión</th>
+                                <th>Estado pago</th>
+                            </tr>
+                        </thead>
+                        <tbody id="commissionsTableBody">
+                            <tr><td colspan="5">Cargando comisiones...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="../assets/js/controllers/lawyerDashboardController.js"></script>
+</body>
+</html>
