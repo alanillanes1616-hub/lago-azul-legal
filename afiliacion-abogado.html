@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de Afiliación | Lago Azul Legal</title>
+    <link rel="stylesheet" href="./assets/css/global.css">
+    <link rel="stylesheet" href="./assets/css/marketplace.css">
+    <style>
+        .wizard-shell {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .progress-track {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 2.25rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .progress-step {
+            background: transparent;
+            border: none;
+            border-top: 2px solid var(--hairline-strong);
+            padding: 0.65rem 0 0;
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 0.25s ease, color 0.25s ease;
+        }
+
+        .progress-step .step-num {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+        }
+
+        .progress-step .step-title {
+            display: block;
+            margin-top: 0.2rem;
+            font-family: var(--font-serif);
+            font-size: 0.96rem;
+            color: var(--ink-soft);
+        }
+
+        .progress-step.is-done {
+            border-top-color: var(--olive);
+        }
+
+        .progress-step.is-done .step-num {
+            color: var(--olive);
+        }
+
+        .progress-step.is-active {
+            border-top-color: var(--terra);
+        }
+
+        .progress-step.is-active .step-num,
+        .progress-step.is-active .step-title {
+            color: var(--terra-deep);
+        }
+
+        .wizard-pane {
+            display: none;
+        }
+
+        .wizard-pane.is-visible {
+            display: block;
+            animation: facetOpen 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .form-grid-two {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem 2rem;
+        }
+
+        .form-grid-three {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem 2rem;
+        }
+
+        .photo-upload-layout {
+            display: grid;
+            grid-template-columns: 165px 1fr;
+            gap: 1.75rem;
+            align-items: start;
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--hairline);
+        }
+
+        .portrait-preview {
+            width: 165px;
+            height: 220px;
+            border: 1px solid var(--hairline-strong);
+            background: var(--canvas);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0.75rem;
+            font-size: 0.78rem;
+            color: var(--ink-faint);
+            overflow: hidden;
+        }
+
+        .portrait-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .chip-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.45rem;
+        }
+
+        .chip-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 0.95rem;
+            border: 1px solid var(--hairline-strong);
+            background: var(--canvas);
+            font-size: 0.9rem;
+            color: var(--ink-soft);
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .chip-option input {
+            accent-color: var(--terra);
+        }
+
+        .chip-option:has(input:checked) {
+            border-color: var(--terra);
+            background: rgba(181, 81, 25, 0.06);
+            color: var(--ink);
+        }
+
+        .field-hint {
+            display: block;
+            margin-top: 0.35rem;
+            font-size: 0.8rem;
+            color: var(--ink-faint);
+        }
+
+        .doc-row {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr auto;
+            gap: 1.25rem;
+            align-items: center;
+            padding: 1.15rem 0;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .doc-title {
+            font-family: var(--font-serif);
+            font-size: 1.08rem;
+            margin: 0 0 0.2rem;
+        }
+
+        .doc-meta {
+            font-size: 0.82rem;
+            color: var(--ink-faint);
+            margin: 0;
+        }
+
+        .doc-status {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+        }
+
+        .doc-status.is-loaded {
+            color: var(--olive);
+        }
+
+        .review-block {
+            padding: 1.35rem 0;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .review-block-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .review-block-head h3 {
+            margin: 0;
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: 400;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.65rem 2rem;
+            font-size: 0.93rem;
+        }
+
+        .review-label {
+            color: var(--ink-faint);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            display: block;
+        }
+
+        .wizard-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2.25rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--hairline-strong);
+        }
+
+        .wizard-actions-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .submitted-card {
+            padding: 2rem;
+            border: 1px solid var(--hairline-strong);
+            border-left: 4px solid var(--olive);
+            background: var(--canvas);
+        }
+
+        .solicitud-code {
+            display: inline-block;
+            margin: 0.35rem 0 1rem;
+            padding: 0.45rem 0.9rem;
+            background: rgba(84, 94, 69, 0.1);
+            color: var(--forest);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 860px) {
+            .progress-track {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .form-grid-two,
+            .form-grid-three,
+            .photo-upload-layout,
+            .doc-row,
+            .review-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar" id="topbar">
+        <div class="topbar-inner">
+            <a href="./index.html" class="brand">Lago Azul <span>Legal</span></a>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-inline">
+                <a href="./index.html" class="link-infinite">Inicio</a>
+                <a href="./para-abogados.html" class="link-infinite">Para abogados</a>
+                <a href="./afiliacion-abogado.html" class="link-infinite btn-primary">Formulario de afiliación</a>
+            </nav>
+
+            <div class="topbar-actions">
+                <button type="button" id="topSaveExitBtn" class="btn btn-outline">Guardar borrador y salir</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="editorial-hero" style="padding-bottom: 2.5rem;">
+            <span class="hero-eyebrow">Paso 3 · Expediente de Postulación</span>
+            <h1>Formulario de <em>afiliación</em></h1>
+            <p class="editorial-lead">Completa los cinco bloques de verificación. Tu avance se guarda automáticamente para que puedas retomarlo en cualquier momento.</p>
+        </section>
+
+        <div class="stage-deck">
+            <section class="editorial-section window-sheet is-open wizard-shell">
+                <div class="facet-bar">
+                    <span class="facet-badge" id="wizardStepBadge">Paso 1 de 5 · Datos personales</span>
+                    <span class="section-note" id="autosaveIndicator">Borrador sincronizado</span>
+                </div>
+
+                <div class="progress-track" id="progressTrack">
+                    <button type="button" class="progress-step is-active" data-goto-step="1">
+                        <span class="step-num">Paso 01</span>
+                        <span class="step-title">Datos personales</span>
+                    </button>
+                    <button type="button" class="progress-step" data-goto-step="2">
+                        <span class="step-num">Paso 02</span>
+                        <span class="step-title">Profesionales</span>
+                    </button>
+                    <button type="button" class="progress-step" data-goto-step="3">
+                        <span class="step-num">Paso 03</span>
+                        <span class="step-title">Cobertura</span>
+                    </button>
+                    <button type="button" class="progress-step" data-goto-step="4">
+                        <span class="step-num">Paso 04</span>
+                        <span class="step-title">Perfil público</span>
+                    </button>
+                    <button type="button" class="progress-step" data-goto-step="5">
+                        <span class="step-num">Paso 05</span>
+                        <span class="step-title">Documentos</span>
+                    </button>
+                    <button type="button" class="progress-step" data-goto-step="6">
+                        <span class="step-num">Final</span>
+                        <span class="step-title">Revisar y enviar</span>
+                    </button>
+                </div>
+
+                <div id="wizardAlert" class="alert"></div>
+
+                <div id="pane-1" class="wizard-pane is-visible">
+                    <div class="section-heading">
+                        <h2>Datos personales e identidad</h2>
+                        <span class="section-note">Bloque 1 de 5</span>
+                    </div>
+
+                    <div class="form-grid-two">
+                        <div class="form-group">
+                            <label for="firstNames">Nombres</label>
+                            <input type="text" id="firstNames" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastNames">Apellidos</label>
+                            <input type="text" id="lastNames" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ciNumber">Carnet de Identidad (CI)</label>
+                            <input type="text" id="ciNumber" class="form-control" placeholder="Ej. 8452190 LP" required>
+                            <span class="field-hint" id="ciHint">Ingresa número de CI y complemento si corresponde.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="birthDate">Fecha de nacimiento</label>
+                            <input type="date" id="birthDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="residenceCity">Ciudad de residencia</label>
+                            <select id="residenceCity" class="form-control" required>
+                                <option value="">Selecciona una ciudad</option>
+                                <option value="La Paz">La Paz</option>
+                                <option value="El Alto">El Alto</option>
+                                <option value="Santa Cruz">Santa Cruz</option>
+                                <option value="Cochabamba">Cochabamba</option>
+                                <option value="Oruro">Oruro</option>
+                                <option value="Potosí">Potosí</option>
+                                <option value="Sucre">Sucre</option>
+                                <option value="Tarija">Tarija</option>
+                                <option value="Trinidad">Trinidad</option>
+                                <option value="Cobija">Cobija</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="photo-upload-layout">
+                        <div class="portrait-preview" id="portraitPreview">
+                            <span>Retrato vertical 3:4<br>(800×1000 px)</span>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="profilePhotoInput">Fotografía de perfil profesional</label>
+                            <input type="file" id="profilePhotoInput" class="form-control" accept="image/jpeg,image/png">
+                            <span class="field-hint">Formato JPG o PNG, máximo 5 MB. Se recomienda retrato vertical con fondo neutro y buena iluminación.</span>
+                            <span class="field-hint" id="profilePhotoName" style="color: var(--olive); font-weight: 600;"></span>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button type="button" class="btn btn-outline" data-save-exit>Guardar borrador y salir</button>
+                        <button type="button" class="btn btn-primary" data-next-step="2">Guardar y continuar</button>
+                    </div>
+                </div>
+
+                <div id="pane-2" class="wizard-pane">
+                    <div class="section-heading">
+                        <h2>Credenciales profesionales</h2>
+                        <span class="section-note">Bloque 2 de 5</span>
+                    </div>
+
+                    <div class="form-grid-two">
+                        <div class="form-group">
+                            <label for="licenseNumber">Número de matrícula profesional (RPA / Colegio)</label>
+                            <input type="text" id="licenseNumber" class="form-control" placeholder="Ej. RPA-2019-14582" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="graduationYear">Año de titulación</label>
+                            <input type="number" id="graduationYear" class="form-control" min="1960" max="2026" placeholder="Ej. 2018" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="universityName">Universidad</label>
+                            <input type="text" id="universityName" class="form-control" placeholder="Ej. Universidad Mayor de San Andrés" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="experienceYears">Años de experiencia</label>
+                            <input type="number" id="experienceYears" class="form-control" min="0" max="60" placeholder="Ej. 6" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="barAssociation">Colegio de abogados (opcional)</label>
+                            <input type="text" id="barAssociation" class="form-control" placeholder="Ej. Ilustre Colegio de Abogados de La Paz">
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <div class="wizard-actions-group">
+                            <button type="button" class="btn btn-outline" data-prev-step="1">Atrás</button>
+                            <button type="button" class="btn btn-outline" data-save-exit>Guardar borrador y salir</button>
+                        </div>
+                        <button type="button" class="btn btn-primary" data-next-step="3">Guardar y continuar</button>
+                    </div>
+                </div>
+
+                <div id="pane-3" class="wizard-pane">
+                    <div class="section-heading">
+                        <h2>Especialidades y cobertura</h2>
+                        <span class="section-note">Bloque 3 de 5</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Especialidades jurídicas (selecciona una o más)</label>
+                        <div class="chip-group" id="specialtiesGroup">
+                            <label class="chip-option"><input type="checkbox" value="Civil"> Derecho Civil</label>
+                            <label class="chip-option"><input type="checkbox" value="Penal"> Derecho Penal</label>
+                            <label class="chip-option"><input type="checkbox" value="Familiar"> Derecho Familiar</label>
+                            <label class="chip-option"><input type="checkbox" value="Laboral"> Derecho Laboral</label>
+                            <label class="chip-option"><input type="checkbox" value="Migratorio"> Derecho Migratorio</label>
+                            <label class="chip-option"><input type="checkbox" value="Comercial"> Derecho Comercial</label>
+                            <label class="chip-option"><input type="checkbox" value="Administrativo"> Derecho Administrativo</label>
+                            <label class="chip-option"><input type="checkbox" value="Constitucional"> Derecho Constitucional</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ciudades donde atiendes</label>
+                        <div class="chip-group" id="citiesGroup">
+                            <label class="chip-option"><input type="checkbox" value="La Paz"> La Paz</label>
+                            <label class="chip-option"><input type="checkbox" value="El Alto"> El Alto</label>
+                            <label class="chip-option"><input type="checkbox" value="Santa Cruz"> Santa Cruz</label>
+                            <label class="chip-option"><input type="checkbox" value="Cochabamba"> Cochabamba</label>
+                            <label class="chip-option"><input type="checkbox" value="Oruro"> Oruro</label>
+                            <label class="chip-option"><input type="checkbox" value="Sucre"> Sucre</label>
+                            <label class="chip-option"><input type="checkbox" value="Tarija"> Tarija</label>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-two">
+                        <div class="form-group">
+                            <label for="modality">Modalidad de atención</label>
+                            <select id="modality" class="form-control" required>
+                                <option value="">Selecciona modalidad</option>
+                                <option value="Presencial y virtual">Presencial y virtual</option>
+                                <option value="Solo presencial">Solo presencial</option>
+                                <option value="Solo virtual">Solo virtual</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Idiomas de atención</label>
+                            <div class="chip-group" id="languagesGroup">
+                                <label class="chip-option"><input type="checkbox" value="Español" checked> Español</label>
+                                <label class="chip-option"><input type="checkbox" value="Aymara"> Aymara</label>
+                                <label class="chip-option"><input type="checkbox" value="Quechua"> Quechua</label>
+                                <label class="chip-option"><input type="checkbox" value="Inglés"> Inglés</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <div class="wizard-actions-group">
+                            <button type="button" class="btn btn-outline" data-prev-step="2">Atrás</button>
+                            <button type="button" class="btn btn-outline" data-save-exit>Guardar borrador y salir</button>
+                        </div>
+                        <button type="button" class="btn btn-primary" data-next-step="4">Guardar y continuar</button>
+                    </div>
+                </div>
+
+                <div id="pane-4" class="wizard-pane">
+                    <div class="section-heading">
+                        <h2>Perfil público del especialista</h2>
+                        <span class="section-note">Bloque 4 de 5</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="publicBio">Biografía profesional</label>
+                        <textarea id="publicBio" rows="4" maxlength="700" class="form-control" placeholder="Describe tu enfoque jurídico, experiencia relevante y áreas de práctica sin prometer resultados garantizados." required></textarea>
+                        <span class="field-hint" id="bioCounter">0 / 700 caracteres · Evita afirmaciones de resultado garantizado conforme a ética profesional.</span>
+                    </div>
+
+                    <div class="form-grid-two">
+                        <div class="form-group">
+                            <label for="referenceFee">Tarifa referencial o rango por consulta (Bs.)</label>
+                            <input type="text" id="referenceFee" class="form-control" placeholder="Ej. Bs. 150 consulta inicial / Desde Bs. 800 patrocinio" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="attentionHours">Horarios de atención</label>
+                            <input type="text" id="attentionHours" class="form-control" placeholder="Ej. Lunes a viernes de 08:30 a 18:30" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="externalLink">Enlace profesional opcional (LinkedIn o sitio propio)</label>
+                            <input type="url" id="externalLink" class="form-control" placeholder="https://">
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <div class="wizard-actions-group">
+                            <button type="button" class="btn btn-outline" data-prev-step="3">Atrás</button>
+                            <button type="button" class="btn btn-outline" data-save-exit>Guardar borrador y salir</button>
+                        </div>
+                        <button type="button" class="btn btn-primary" data-next-step="5">Guardar y continuar</button>
+                    </div>
+                </div>
+
+                <div id="pane-5" class="wizard-pane">
+                    <div class="section-heading">
+                        <h2>Documentos de verificación</h2>
+                        <span class="section-note">Bloque 5 de 5 · PDF, JPG o PNG (máx. 5 MB)</span>
+                    </div>
+
+                    <div class="doc-row">
+                        <div>
+                            <h3 class="doc-title">Copia de Carnet de Identidad (ambos lados)</h3>
+                            <p class="doc-meta">Obligatorio · Documento vigente y legible</p>
+                        </div>
+                        <input type="file" class="form-control" data-doc-key="ciCopy" accept=".pdf,image/jpeg,image/png">
+                        <span class="doc-status" id="status-ciCopy">Pendiente</span>
+                    </div>
+
+                    <div class="doc-row">
+                        <div>
+                            <h3 class="doc-title">Título profesional en provisión nacional</h3>
+                            <p class="doc-meta">Obligatorio · PDF o imagen nítida</p>
+                        </div>
+                        <input type="file" class="form-control" data-doc-key="degreeTitle" accept=".pdf,image/jpeg,image/png">
+                        <span class="doc-status" id="status-degreeTitle">Pendiente</span>
+                    </div>
+
+                    <div class="doc-row">
+                        <div>
+                            <h3 class="doc-title">Matrícula profesional vigente (RPA / Colegio)</h3>
+                            <p class="doc-meta">Obligatorio · Credencial o certificado vigente</p>
+                        </div>
+                        <input type="file" class="form-control" data-doc-key="licenseDoc" accept=".pdf,image/jpeg,image/png">
+                        <span class="doc-status" id="status-licenseDoc">Pendiente</span>
+                    </div>
+
+                    <div class="doc-row">
+                        <div>
+                            <h3 class="doc-title">Certificado de antecedentes (opcional)</h3>
+                            <p class="doc-meta">Opcional según especialidad</p>
+                        </div>
+                        <input type="file" class="form-control" data-doc-key="backgroundCert" accept=".pdf,image/jpeg,image/png">
+                        <span class="doc-status" id="status-backgroundCert">Opcional</span>
+                    </div>
+
+                    <div class="doc-row">
+                        <div>
+                            <h3 class="doc-title">Fotografía sosteniendo el CI (opcional)</h3>
+                            <p class="doc-meta">Opcional · Agiliza la validación de identidad</p>
+                        </div>
+                        <input type="file" class="form-control" data-doc-key="selfieWithCi" accept="image/jpeg,image/png">
+                        <span class="doc-status" id="status-selfieWithCi">Opcional</span>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <div class="wizard-actions-group">
+                            <button type="button" class="btn btn-outline" data-prev-step="4">Atrás</button>
+                            <button type="button" class="btn btn-outline" data-save-exit>Guardar borrador y salir</button>
+                        </div>
+                        <button type="button" class="btn btn-primary" data-next-step="6">Revisar solicitud</button>
+                    </div>
+                </div>
+
+                <div id="pane-6" class="wizard-pane">
+                    <div class="section-heading">
+                        <h2>Revisar y enviar solicitud</h2>
+                        <span class="section-note">Verificación final</span>
+                    </div>
+
+                    <div id="reviewSummaryContainer"></div>
+
+                    <div class="consent-list" style="margin-top: 1.5rem;">
+                        <label class="consent-check" style="display: flex; align-items: flex-start; gap: 0.7rem;">
+                            <input type="checkbox" id="swornStatementCheck" style="margin-top: 0.25rem; accent-color: var(--terra);">
+                            <span><strong>Declaración jurada de veracidad:</strong> declaro bajo juramento que los datos y documentos adjuntos son auténticos, vigentes y me pertenecen, autorizando su revisión por el equipo administrador.</span>
+                        </label>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <div class="wizard-actions-group">
+                            <button type="button" class="btn btn-outline" data-prev-step="5">Atrás</button>
+                            <button type="button" class="btn btn-outline" data-save-exit>Guardar borrador y salir</button>
+                        </div>
+                        <button type="button" id="submitApplicationBtn" class="btn btn-primary">Enviar solicitud</button>
+                    </div>
+                </div>
+
+                <div id="pane-submitted" class="wizard-pane">
+                    <div class="submitted-card">
+                        <span class="hero-eyebrow" style="margin-bottom: 0.5rem;">Paso 4 · Solicitud enviada</span>
+                        <h2 style="font-family: var(--font-serif); font-weight: 400; margin: 0;">Tu postulación está en cola de revisión</h2>
+                        <span class="solicitud-code" id="submittedCodeDisplay">SOL-000000</span>
+                        <p style="color: var(--ink-soft); max-width: 62ch;">
+                            Estado actual: <strong>Pendiente de revisión</strong>. El equipo administrador verificará tu identidad, matrícula y perfil en un plazo estimado de <strong>48 a 72 horas hábiles</strong>. Te notificaremos por correo y WhatsApp cuando exista una resolución.
+                        </p>
+                        <div class="wizard-actions-group" style="margin-top: 1.5rem;">
+                            <a href="./estado-solicitud.html" class="btn btn-primary">Ir a seguimiento de mi solicitud</a>
+                            <a href="./index.html" class="btn btn-outline">Volver al inicio</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="editorial-footer">
+        <nav class="footer-links">
+            <a href="./index.html">Inicio</a>
+            <a href="./clientes.html">Clientes</a>
+            <a href="./especialistas.html">Especialistas</a>
+            <a href="./divisiones.html">Divisiones</a>
+            <a href="./para-abogados.html">Para abogados</a>
+            <a href="./login.html">Portal</a>
+        </nav>
+        <p class="footer-contact">Lago Azul Legal · Afiliación de Especialistas</p>
+        <p class="footer-copy">La Paz · El Alto · Santa Cruz · Cochabamba</p>
+    </footer>
+
+    <script>
+        const topbar = document.getElementById('topbar');
+        const menuToggle = document.getElementById('menuToggle');
+        if (menuToggle && topbar) {
+            menuToggle.addEventListener('click', () => topbar.classList.toggle('menu-open'));
+        }
+
+        const DRAFT_KEY = 'lagoAzulLawyerAffiliationDraft';
+        const MAX_FILE_BYTES = 5 * 1024 * 1024;
+        const ALLOWED_TYPES = ['application/pdf', 'image/jpeg', 'image/png'];
+
+        const stepTitles = {
+            1: 'Paso 1 de 5 · Datos personales',
+            2: 'Paso 2 de 5 · Datos profesionales',
+            3: 'Paso 3 de 5 · Especialidades y cobertura',
+            4: 'Paso 4 de 5 · Perfil público',
+            5: 'Paso 5 de 5 · Documentos',
+            6: 'Revisión final · Declaración y envío'
+        };
+
+        function readDraft() {
+            try {
+                return JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+            } catch {
+                return {};
+            }
+        }
+
+        function saveDraft(partial) {
+            const current = readDraft();
+            const next = {
+                ...current,
+                role: 'lawyer',
+                updatedAt: new Date().toISOString(),
+                ...partial
+            };
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(next));
+            const indicator = document.getElementById('autosaveIndicator');
+            if (indicator) {
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                indicator.textContent = `Borrador guardado · ${hh}:${mm}`;
+            }
+            return next;
+        }
+
+        function showAlert(message, type = 'error') {
+            const alertBox = document.getElementById('wizardAlert');
+            alertBox.className = `alert alert-${type}`;
+            alertBox.textContent = message;
+            alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function clearAlert() {
+            const alertBox = document.getElementById('wizardAlert');
+            alertBox.className = 'alert';
+            alertBox.textContent = '';
+        }
+
+        function getCheckedValues(containerId) {
+            return Array.from(document.querySelectorAll(`#${containerId} input[type="checkbox"]:checked`))
+                .map((el) => el.value);
+        }
+
+        function setCheckedValues(containerId, values = []) {
+            document.querySelectorAll(`#${containerId} input[type="checkbox"]`).forEach((el) => {
+                el.checked = values.includes(el.value);
+            });
+        }
+
+        function collectFormValues() {
+            const draft = readDraft();
+            return {
+                personal: {
+                    firstNames: document.getElementById('firstNames').value.trim(),
+                    lastNames: document.getElementById('lastNames').value.trim(),
+                    ciNumber: document.getElementById('ciNumber').value.trim(),
+                    birthDate: document.getElementById('birthDate').value,
+                    residenceCity: document.getElementById('residenceCity').value,
+                    profilePhotoName: draft.personal?.profilePhotoName || '',
+                    profilePhotoPreview: draft.personal?.profilePhotoPreview || ''
+                },
+                professional: {
+                    licenseNumber: document.getElementById('licenseNumber').value.trim(),
+                    graduationYear: document.getElementById('graduationYear').value.trim(),
+                    universityName: document.getElementById('universityName').value.trim(),
+                    experienceYears: document.getElementById('experienceYears').value.trim(),
+                    barAssociation: document.getElementById('barAssociation').value.trim()
+                },
+                coverage: {
+                    specialties: getCheckedValues('specialtiesGroup'),
+                    cities: getCheckedValues('citiesGroup'),
+                    modality: document.getElementById('modality').value,
+                    languages: getCheckedValues('languagesGroup')
+                },
+                publicProfile: {
+                    bio: document.getElementById('publicBio').value.trim(),
+                    referenceFee: document.getElementById('referenceFee').value.trim(),
+                    attentionHours: document.getElementById('attentionHours').value.trim(),
+                    externalLink: document.getElementById('externalLink').value.trim()
+                },
+                documents: draft.documents || {}
+            };
+        }
+
+        function validateStep(step) {
+            const data = collectFormValues();
+            if (step === 1) {
+                if (!data.personal.firstNames || !data.personal.lastNames) {
+                    showAlert('Completa tus nombres y apellidos.');
+                    return false;
+                }
+                if (!/^[0-9]{5,10}(\s?[A-Za-z0-9]{1,3})?$/.test(data.personal.ciNumber)) {
+                    showAlert('Ingresa un número de Carnet de Identidad válido (entre 5 y 10 dígitos, con complemento opcional).');
+                    return false;
+                }
+                if (!data.personal.birthDate) {
+                    showAlert('Selecciona tu fecha de nacimiento.');
+                    return false;
+                }
+                if (!data.personal.residenceCity) {
+                    showAlert('Selecciona tu ciudad de residencia.');
+                    return false;
+                }
+                if (!data.personal.profilePhotoName) {
+                    showAlert('Adjunta tu fotografía de perfil profesional.');
+                    return false;
+                }
+            }
+
+            if (step === 2) {
+                if (!data.professional.licenseNumber) {
+                    showAlert('Ingresa tu número de matrícula profesional.');
+                    return false;
+                }
+                const year = Number(data.professional.graduationYear);
+                if (!year || year < 1960 || year > 2026) {
+                    showAlert('Ingresa un año de titulación válido.');
+                    return false;
+                }
+                if (!data.professional.universityName) {
+                    showAlert('Ingresa la universidad donde obtuviste tu título.');
+                    return false;
+                }
+                if (data.professional.experienceYears === '' || Number(data.professional.experienceYears) < 0) {
+                    showAlert('Indica tus años de experiencia profesional.');
+                    return false;
+                }
+            }
+
+            if (step === 3) {
+                if (data.coverage.specialties.length === 0) {
+                    showAlert('Selecciona al menos una especialidad jurídica.');
+                    return false;
+                }
+                if (data.coverage.cities.length === 0) {
+                    showAlert('Selecciona al menos una ciudad de atención.');
+                    return false;
+                }
+                if (!data.coverage.modality) {
+                    showAlert('Selecciona tu modalidad de atención.');
+                    return false;
+                }
+                if (data.coverage.languages.length === 0) {
+                    showAlert('Selecciona al menos un idioma de atención.');
+                    return false;
+                }
+            }
+
+            if (step === 4) {
+                if (data.publicProfile.bio.length < 40) {
+                    showAlert('Escribe una biografía profesional de al menos 40 caracteres.');
+                    return false;
+                }
+                const forbiddenPromise = /(gano todos|100%\s*ganado|resultado garantizado|garantizo ganar)/i;
+                if (forbiddenPromise.test(data.publicProfile.bio)) {
+                    showAlert('Ajusta tu biografía: por ética profesional no se permiten promesas de resultados garantizados.');
+                    return false;
+                }
+                if (!data.publicProfile.referenceFee || !data.publicProfile.attentionHours) {
+                    showAlert('Completa tu tarifa referencial y horarios de atención.');
+                    return false;
+                }
+            }
+
+            if (step === 5) {
+                if (!data.documents.ciCopy || !data.documents.degreeTitle || !data.documents.licenseDoc) {
+                    showAlert('Adjunta los tres documentos obligatorios: copia de CI, título profesional y matrícula vigente.');
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        function renderReviewSummary() {
+            const data = collectFormValues();
+            const container = document.getElementById('reviewSummaryContainer');
+            const docs = data.documents || {};
+
+            container.innerHTML = `
+                <div class="review-block">
+                    <div class="review-block-head">
+                        <h3>1. Datos personales</h3>
+                        <button type="button" class="link-infinite" data-goto-step="1">Editar</button>
+                    </div>
+                    <div class="review-grid">
+                        <div><span class="review-label">Nombre completo</span>${data.personal.firstNames} ${data.personal.lastNames}</div>
+                        <div><span class="review-label">Carnet de Identidad</span>${data.personal.ciNumber}</div>
+                        <div><span class="review-label">Fecha de nacimiento</span>${data.personal.birthDate}</div>
+                        <div><span class="review-label">Ciudad de residencia</span>${data.personal.residenceCity}</div>
+                        <div><span class="review-label">Fotografía profesional</span>${data.personal.profilePhotoName || 'No adjunta'}</div>
+                    </div>
+                </div>
+
+                <div class="review-block">
+                    <div class="review-block-head">
+                        <h3>2. Datos profesionales</h3>
+                        <button type="button" class="link-infinite" data-goto-step="2">Editar</button>
+                    </div>
+                    <div class="review-grid">
+                        <div><span class="review-label">Matrícula profesional</span>${data.professional.licenseNumber}</div>
+                        <div><span class="review-label">Año de titulación</span>${data.professional.graduationYear}</div>
+                        <div><span class="review-label">Universidad</span>${data.professional.universityName}</div>
+                        <div><span class="review-label">Experiencia</span>${data.professional.experienceYears} años</div>
+                        <div><span class="review-label">Colegio de abogados</span>${data.professional.barAssociation || 'No especificado'}</div>
+                    </div>
+                </div>
+
+                <div class="review-block">
+                    <div class="review-block-head">
+                        <h3>3. Especialidades y cobertura</h3>
+                        <button type="button" class="link-infinite" data-goto-step="3">Editar</button>
+                    </div>
+                    <div class="review-grid">
+                        <div><span class="review-label">Especialidades</span>${data.coverage.specialties.join(', ')}</div>
+                        <div><span class="review-label">Ciudades</span>${data.coverage.cities.join(', ')}</div>
+                        <div><span class="review-label">Modalidad</span>${data.coverage.modality}</div>
+                        <div><span class="review-label">Idiomas</span>${data.coverage.languages.join(', ')}</div>
+                    </div>
+                </div>
+
+                <div class="review-block">
+                    <div class="review-block-head">
+                        <h3>4. Perfil público</h3>
+                        <button type="button" class="link-infinite" data-goto-step="4">Editar</button>
+                    </div>
+                    <div class="review-grid">
+                        <div style="grid-column: 1 / -1;"><span class="review-label">Biografía</span>${data.publicProfile.bio}</div>
+                        <div><span class="review-label">Tarifa referencial</span>${data.publicProfile.referenceFee}</div>
+                        <div><span class="review-label">Horarios</span>${data.publicProfile.attentionHours}</div>
+                    </div>
+                </div>
+
+                <div class="review-block" style="border-bottom: none;">
+                    <div class="review-block-head">
+                        <h3>5. Documentos adjuntos</h3>
+                        <button type="button" class="link-infinite" data-goto-step="5">Editar</button>
+                    </div>
+                    <div class="review-grid">
+                        <div><span class="review-label">Copia de CI</span>${docs.ciCopy?.name || 'Pendiente'}</div>
+                        <div><span class="review-label">Título profesional</span>${docs.degreeTitle?.name || 'Pendiente'}</div>
+                        <div><span class="review-label">Matrícula vigente</span>${docs.licenseDoc?.name || 'Pendiente'}</div>
+                        <div><span class="review-label">Antecedentes</span>${docs.backgroundCert?.name || 'No adjunto (opcional)'}</div>
+                        <div><span class="review-label">Foto con CI</span>${docs.selfieWithCi?.name || 'No adjunta (opcional)'}</div>
+                    </div>
+                </div>
+            `;
+
+            container.querySelectorAll('[data-goto-step]').forEach((btn) => {
+                btn.addEventListener('click', () => goToStep(Number(btn.getAttribute('data-goto-step'))));
+            });
+        }
+
+        function goToStep(stepNumber) {
+            clearAlert();
+            const currentData = collectFormValues();
+            saveDraft({ ...currentData, currentWizardStep: stepNumber });
+
+            if (stepNumber === 6) {
+                renderReviewSummary();
+            }
+
+            document.querySelectorAll('.wizard-pane').forEach((pane) => {
+                pane.classList.toggle('is-visible', pane.id === `pane-${stepNumber}`);
+            });
+
+            document.querySelectorAll('.progress-step').forEach((btn) => {
+                const s = Number(btn.getAttribute('data-goto-step'));
+                btn.classList.toggle('is-active', s === stepNumber);
+                btn.classList.toggle('is-done', s < stepNumber);
+            });
+
+            const badge = document.getElementById('wizardStepBadge');
+            if (badge && stepTitles[stepNumber]) {
+                badge.textContent = stepTitles[stepNumber];
+            }
+
+            window.scrollTo({ top: document.querySelector('.wizard-shell').offsetTop - 90, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('[data-next-step]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const target = Number(btn.getAttribute('data-next-step'));
+                const current = target - 1;
+                if (!validateStep(current)) return;
+                goToStep(target);
+            });
+        });
+
+        document.querySelectorAll('[data-prev-step]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const target = Number(btn.getAttribute('data-prev-step'));
+                goToStep(target);
+            });
+        });
+
+        document.querySelectorAll('[data-goto-step]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const target = Number(btn.getAttribute('data-goto-step'));
+                goToStep(target);
+            });
+        });
+
+        function saveAndExit() {
+            const currentData = collectFormValues();
+            saveDraft({ ...currentData, applicationState: 'draft_saved' });
+            window.location.href = './para-abogados.html';
+        }
+
+        document.getElementById('topSaveExitBtn')?.addEventListener('click', saveAndExit);
+        document.querySelectorAll('[data-save-exit]').forEach((btn) => {
+            btn.addEventListener('click', saveAndExit);
+        });
+
+        document.getElementById('profilePhotoInput')?.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            if (!['image/jpeg', 'image/png'].includes(file.type)) {
+                showAlert('La fotografía de perfil debe estar en formato JPG o PNG.');
+                e.target.value = '';
+                return;
+            }
+            if (file.size > MAX_FILE_BYTES) {
+                showAlert('La fotografía supera el máximo permitido de 5 MB.');
+                e.target.value = '';
+                return;
+            }
+            clearAlert();
+            const reader = new FileReader();
+            reader.onload = () => {
+                const preview = document.getElementById('portraitPreview');
+                preview.innerHTML = `<img src="${reader.result}" alt="Vista previa del retrato">`;
+                document.getElementById('profilePhotoName').textContent = `Archivo cargado: ${file.name}`;
+                const current = collectFormValues();
+                current.personal.profilePhotoName = file.name;
+                current.personal.profilePhotoPreview = reader.result;
+                saveDraft(current);
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.querySelectorAll('[data-doc-key]').forEach((input) => {
+            input.addEventListener('change', (e) => {
+                const key = input.getAttribute('data-doc-key');
+                const file = e.target.files?.[0];
+                if (!file || !key) return;
+                if (!ALLOWED_TYPES.includes(file.type)) {
+                    showAlert('Formato no permitido. Usa PDF, JPG o PNG.');
+                    e.target.value = '';
+                    return;
+                }
+                if (file.size > MAX_FILE_BYTES) {
+                    showAlert('El documento supera el máximo permitido de 5 MB.');
+                    e.target.value = '';
+                    return;
+                }
+                clearAlert();
+                const draft = readDraft();
+                const documents = {
+                    ...(draft.documents || {}),
+                    [key]: {
+                        name: file.name,
+                        size: file.size,
+                        type: file.type,
+                        uploadedAt: new Date().toISOString()
+                    }
+                };
+                saveDraft({ documents });
+                const badge = document.getElementById(`status-${key}`);
+                if (badge) {
+                    badge.textContent = `Cargado · ${file.name}`;
+                    badge.classList.add('is-loaded');
+                }
+            });
+        });
+
+        const bioInput = document.getElementById('publicBio');
+        const bioCounter = document.getElementById('bioCounter');
+        bioInput?.addEventListener('input', () => {
+            bioCounter.textContent = `${bioInput.value.length} / 700 caracteres · Evita afirmaciones de resultado garantizado conforme a ética profesional.`;
+        });
+
+        document.getElementById('submitApplicationBtn')?.addEventListener('click', () => {
+            for (let s = 1; s <= 5; s++) {
+                if (!validateStep(s)) {
+                    goToStep(s);
+                    return;
+                }
+            }
+            if (!document.getElementById('swornStatementCheck').checked) {
+                showAlert('Debes aceptar la declaración jurada de veracidad antes de enviar tu solicitud.');
+                return;
+            }
+
+            const solicitudNumber = `SOL-${Date.now().toString().slice(-6)}`;
+            const currentData = collectFormValues();
+            saveDraft({
+                ...currentData,
+                solicitudNumber,
+                applicationState: 'pending_review',
+                submittedAt: new Date().toISOString(),
+                timeline: [
+                    { label: 'Cuenta creada y correo verificado', date: new Date().toLocaleDateString('es-BO'), done: true },
+                    { label: 'Solicitud enviada (Pendiente de revisión)', date: new Date().toLocaleDateString('es-BO'), done: true },
+                    { label: 'Revisión de documentos y matrícula por Administración', date: 'En curso (48 a 72 h hábiles)', done: false },
+                    { label: 'Resolución y activación de perfil público', date: 'Pendiente', done: false }
+                ]
+            });
+
+            clearAlert();
+            document.getElementById('submittedCodeDisplay').textContent = solicitudNumber;
+            document.getElementById('progressTrack').style.display = 'none';
+            document.getElementById('wizardStepBadge').textContent = 'Solicitud enviada · Pendiente de revisión';
+
+            document.querySelectorAll('.wizard-pane').forEach((pane) => pane.classList.remove('is-visible'));
+            document.getElementById('pane-submitted').classList.add('is-visible');
+        });
+
+        (function hydrateFromDraft() {
+            const draft = readDraft();
+            if (draft.fullName && !draft.personal?.firstNames) {
+                const parts = draft.fullName.split(' ');
+                document.getElementById('firstNames').value = parts.slice(0, 2).join(' ');
+                document.getElementById('lastNames').value = parts.slice(2).join(' ');
+            }
+            if (draft.personal) {
+                document.getElementById('firstNames').value = draft.personal.firstNames || document.getElementById('firstNames').value;
+                document.getElementById('lastNames').value = draft.personal.lastNames || document.getElementById('lastNames').value;
+                document.getElementById('ciNumber').value = draft.personal.ciNumber || '';
+                document.getElementById('birthDate').value = draft.personal.birthDate || '';
+                document.getElementById('residenceCity').value = draft.personal.residenceCity || '';
+                if (draft.personal.profilePhotoPreview) {
+                    document.getElementById('portraitPreview').innerHTML = `<img src="${draft.personal.profilePhotoPreview}" alt="Vista previa del retrato">`;
+                    document.getElementById('profilePhotoName').textContent = `Archivo cargado: ${draft.personal.profilePhotoName}`;
+                }
+            }
+            if (draft.professional) {
+                document.getElementById('licenseNumber').value = draft.professional.licenseNumber || '';
+                document.getElementById('graduationYear').value = draft.professional.graduationYear || '';
+                document.getElementById('universityName').value = draft.professional.universityName || '';
+                document.getElementById('experienceYears').value = draft.professional.experienceYears || '';
+                document.getElementById('barAssociation').value = draft.professional.barAssociation || '';
+            }
+            if (draft.coverage) {
+                setCheckedValues('specialtiesGroup', draft.coverage.specialties || []);
+                setCheckedValues('citiesGroup', draft.coverage.cities || []);
+                document.getElementById('modality').value = draft.coverage.modality || '';
+                if (draft.coverage.languages?.length) {
+                    setCheckedValues('languagesGroup', draft.coverage.languages);
+                }
+            }
+            if (draft.publicProfile) {
+                document.getElementById('publicBio').value = draft.publicProfile.bio || '';
+                document.getElementById('referenceFee').value = draft.publicProfile.referenceFee || '';
+                document.getElementById('attentionHours').value = draft.publicProfile.attentionHours || '';
+                document.getElementById('externalLink').value = draft.publicProfile.externalLink || '';
+                bioCounter.textContent = `${bioInput.value.length} / 700 caracteres · Evita afirmaciones de resultado garantizado conforme a ética profesional.`;
+            }
+            if (draft.documents) {
+                Object.entries(draft.documents).forEach(([key, doc]) => {
+                    const badge = document.getElementById(`status-${key}`);
+                    if (badge && doc?.name) {
+                        badge.textContent = `Cargado · ${doc.name}`;
+                        badge.classList.add('is-loaded');
+                    }
+                });
+            }
+        })();
+
+        document.querySelectorAll('#pane-1 input, #pane-1 select, #pane-2 input, #pane-3 input, #pane-3 select, #pane-4 input, #pane-4 textarea').forEach((field) => {
+            field.addEventListener('change', () => {
+                saveDraft(collectFormValues());
+            });
+        });
+    </script>
+</body>
+</html>

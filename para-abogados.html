@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Abogados | Lago Azul Legal</title>
+    <link rel="stylesheet" href="./assets/css/global.css">
+    <link rel="stylesheet" href="./assets/css/marketplace.css">
+    <style>
+        .affiliation-shell {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .affiliation-steps-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+            flex-wrap: wrap;
+            padding-bottom: 1.1rem;
+            margin-bottom: 2.2rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .affiliation-step-btn {
+            background: transparent;
+            border: none;
+            padding: 0.35rem 0;
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: var(--ink-faint);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .affiliation-step-btn.is-active {
+            color: var(--terra-deep);
+        }
+
+        .affiliation-step-btn.is-active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1.15rem;
+            height: 2px;
+            background: var(--terra);
+        }
+
+        .affiliation-panel {
+            display: none;
+        }
+
+        .affiliation-panel.is-visible {
+            display: block;
+            animation: facetOpen 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .form-grid-two {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem 2rem;
+        }
+
+        .consent-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin: 1.5rem 0 2rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--hairline);
+        }
+
+        .consent-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            font-size: 0.92rem;
+            color: var(--ink-soft);
+            cursor: pointer;
+        }
+
+        .consent-check input {
+            margin-top: 0.25rem;
+            accent-color: var(--terra);
+        }
+
+        .existing-account-box {
+            margin-top: 1.25rem;
+            padding: 1rem 1.25rem;
+            border-left: 3px solid var(--terra);
+            background: rgba(181, 81, 25, 0.05);
+            display: none;
+        }
+
+        .existing-account-box.is-visible {
+            display: block;
+        }
+
+        .verify-actions-row {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .faq-stack {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--hairline);
+        }
+
+        @media (max-width: 860px) {
+            .form-grid-two,
+            .faq-stack {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar" id="topbar">
+        <div class="topbar-inner">
+            <a href="./index.html" class="brand">Lago Azul <span>Legal</span></a>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-inline">
+                <a href="./index.html" class="link-infinite">Inicio</a>
+                <a href="./clientes.html" class="link-infinite">Clientes</a>
+                <a href="./especialistas.html" class="link-infinite">Especialistas</a>
+                <a href="./divisiones.html" class="link-infinite">Divisiones</a>
+                <a href="./para-abogados.html" class="link-infinite btn-primary">Para abogados</a>
+            </nav>
+
+            <div class="topbar-actions">
+                <button type="button" id="topAffiliateBtn" class="btn btn-outline">Quiero afiliarme</button>
+                <a href="./login.html" class="btn btn-primary">Ya tengo cuenta</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="editorial-hero">
+            <span class="hero-eyebrow">Afiliación Profesional · Red Jurídica</span>
+            <h1>Ejerce y recibe casos con <em>respaldo claro</em></h1>
+            <p class="editorial-lead">Integra tu práctica a la red, gestiona consultas calificadas y mantén transparencia total en condiciones, verificación y comisiones.</p>
+            <div class="hero-links">
+                <button type="button" id="heroAffiliateBtn" class="link-infinite btn-primary">Quiero afiliarme</button>
+                <a href="./login.html" class="link-infinite">Ya tengo cuenta</a>
+                <a href="./index.html" class="link-infinite">Volver al inicio</a>
+            </div>
+        </section>
+
+        <section class="visual-strip strip-despacho-1">
+            <button type="button" id="stripAffiliateBtn" class="strip-label">Iniciar registro de abogado</button>
+        </section>
+
+        <div class="stage-deck">
+            <section class="editorial-section window-sheet is-open affiliation-shell">
+                <div class="facet-bar">
+                    <span class="facet-badge" id="currentStageBadge">Etapa 0 · Información para abogados</span>
+                    <a href="./login.html" class="link-infinite">Iniciar sesión</a>
+                </div>
+
+                <div class="affiliation-steps-nav" role="tablist" aria-label="Etapas iniciales de afiliación">
+                    <button type="button" class="affiliation-step-btn is-active" data-stage-target="overview">0. Para abogados</button>
+                    <button type="button" class="affiliation-step-btn" data-stage-target="account">1. Crear cuenta</button>
+                    <button type="button" class="affiliation-step-btn" data-stage-target="verify">2. Verificar correo</button>
+                </div>
+
+                <div id="stage-overview" class="affiliation-panel is-visible">
+                    <div class="section-heading">
+                        <h2>Cómo funciona la afiliación</h2>
+                        <span class="section-note">Verificación y transparencia</span>
+                    </div>
+
+                    <div class="editorial-columns">
+                        <article class="editorial-item">
+                            <div>
+                                <span class="item-index">01 · Cuenta y verificación</span>
+                                <h3>Credenciales y matrícula</h3>
+                                <p>Creas tu cuenta, confirmas tu correo y completas tus datos personales, profesionales, cobertura y documentos de respaldo.</p>
+                            </div>
+                            <div>
+                                <button type="button" class="link-infinite" data-stage-target="account">Crear cuenta</button>
+                            </div>
+                        </article>
+
+                        <article class="editorial-item">
+                            <div>
+                                <span class="item-index">02 · Revisión</span>
+                                <h3>Validación administrativa</h3>
+                                <p>Administración revisa identidad, matrícula vigente, coherencia de perfil y ausencia de promesas indebidas antes de habilitar el perfil.</p>
+                            </div>
+                            <div>
+                                <span class="section-note">Estado inicial: Pendiente</span>
+                            </div>
+                        </article>
+
+                        <article class="editorial-item">
+                            <div>
+                                <span class="item-index">03 · Activación</span>
+                                <h3>Publicación y casos</h3>
+                                <p>Una vez aprobada la solicitud y aceptadas las condiciones y comisión vigente, activas tu perfil y empiezas a recibir consultas.</p>
+                            </div>
+                            <div>
+                                <a href="./login.html" class="link-infinite">Ya tengo cuenta</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="faq-stack">
+                        <article class="editorial-item">
+                            <div>
+                                <span class="item-index">Requisitos y comisión</span>
+                                <h3>¿Qué necesitas para postular?</h3>
+                                <p>Documento de identidad, matrícula profesional vigente, respaldo de formación, fotografía profesional y aceptación de términos y comisión aplicable por caso o acuerdo vigente.</p>
+                            </div>
+                        </article>
+
+                        <article class="editorial-item">
+                            <div>
+                                <span class="item-index">Preguntas frecuentes</span>
+                                <h3>¿Puedo guardar mi avance antes de enviar?</h3>
+                                <p>Sí. En el asistente de afiliación podrás guardar borradores y retomar tu postulación, y el acceso como administrador solo se otorga internamente.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="verify-actions-row">
+                        <button type="button" class="btn btn-primary" data-stage-target="account">Quiero afiliarme</button>
+                        <a href="./login.html" class="link-infinite">Ya tengo cuenta</a>
+                    </div>
+                </div>
+
+                <div id="stage-account" class="affiliation-panel">
+                    <div class="section-heading">
+                        <h2>Crear cuenta de abogado</h2>
+                        <span class="section-note">Paso 1 · Registro inicial</span>
+                    </div>
+
+                    <div id="accountAlert" class="alert"></div>
+
+                    <form id="lawyerAccountForm" novalidate>
+                        <div class="form-grid-two">
+                            <div class="form-group">
+                                <label for="regFullName">Nombre completo</label>
+                                <input type="text" id="regFullName" class="form-control" placeholder="Ej. Carla Andrea Quispe Mamani" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="regEmail">Correo electrónico</label>
+                                <input type="email" id="regEmail" class="form-control" placeholder="nombre@estudio.bo" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="regPhone">Teléfono / WhatsApp (Bolivia)</label>
+                                <input type="tel" id="regPhone" class="form-control" placeholder="Ej. 71234567 o +59171234567" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="regPassword">Contraseña</label>
+                                <input type="password" id="regPassword" class="form-control" minlength="8" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="regPasswordConfirm">Confirmar contraseña</label>
+                                <input type="password" id="regPasswordConfirm" class="form-control" minlength="8" required>
+                            </div>
+                        </div>
+
+                        <div class="consent-list">
+                            <label class="consent-check">
+                                <input type="checkbox" id="acceptLawyerTerms" required>
+                                <span>Acepto los <strong>Términos para abogados</strong> y las normas de conducta y ética profesional de la plataforma.</span>
+                            </label>
+                            <label class="consent-check">
+                                <input type="checkbox" id="acceptPrivacy" required>
+                                <span>Acepto la <strong>Política de privacidad</strong> y el tratamiento confidencial de mis datos de registro.</span>
+                            </label>
+                        </div>
+
+                        <div id="existingAccountBox" class="existing-account-box">
+                            <p style="margin: 0 0 0.5rem; font-weight: 600;">Este correo ya figura registrado en la plataforma.</p>
+                            <div class="hero-links" style="justify-content: flex-start; gap: 1.5rem;">
+                                <a href="./login.html" class="link-infinite">Iniciar sesión</a>
+                                <a href="./login.html#recuperar" class="link-infinite">Recuperar contraseña</a>
+                            </div>
+                        </div>
+
+                        <div class="verify-actions-row">
+                            <button type="submit" id="createAccountBtn" class="btn btn-primary">Crear cuenta</button>
+                            <button type="button" class="link-infinite" data-stage-target="overview">Volver a información</button>
+                            <a href="./login.html" class="link-infinite">Ya tengo cuenta</a>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="stage-verify" class="affiliation-panel">
+                    <div class="section-heading">
+                        <h2>Revisa tu correo</h2>
+                        <span class="section-note">Paso 2 · Verificación de correo</span>
+                    </div>
+
+                    <div id="verifyAlert" class="alert alert-success" style="display: block;">
+                        Enviamos un enlace de verificación a <strong id="verifyEmailDisplay">tu correo electrónico</strong>. Al verificarlo, continuarás al formulario de afiliación.
+                    </div>
+
+                    <p style="color: var(--ink-soft); max-width: 60ch;">
+                        Revisa tu bandeja de entrada o la carpeta de correo no deseado. Si ingresaste otra dirección o necesitas un nuevo envío, utiliza las opciones de abajo.
+                    </p>
+
+                    <div id="changeEmailBox" style="display: none; max-width: 440px; margin-top: 1.25rem;">
+                        <div class="form-group">
+                            <label for="newVerifyEmail">Nuevo correo electrónico</label>
+                            <input type="email" id="newVerifyEmail" class="form-control" placeholder="nuevo@correo.bo">
+                        </div>
+                        <button type="button" id="saveChangedEmailBtn" class="btn btn-outline">Guardar y reenviar enlace</button>
+                    </div>
+
+                    <div class="verify-actions-row">
+                        <button type="button" id="resendVerifyBtn" class="btn btn-outline">Reenviar correo</button>
+                        <button type="button" id="toggleChangeEmailBtn" class="btn btn-outline">Cambiar correo</button>
+                        <button type="button" id="proceedToWizardBtn" class="btn btn-primary">Continuar al formulario de afiliación</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="editorial-footer">
+        <nav class="footer-links">
+            <a href="./index.html">Inicio</a>
+            <a href="./clientes.html">Clientes</a>
+            <a href="./especialistas.html">Especialistas</a>
+            <a href="./divisiones.html">Divisiones</a>
+            <a href="./para-abogados.html">Para abogados</a>
+            <a href="./login.html">Portal</a>
+        </nav>
+        <p class="footer-contact">Lago Azul Legal · Afiliación de Abogados</p>
+        <p class="footer-copy">La Paz · El Alto · Santa Cruz · Cochabamba</p>
+    </footer>
+
+    <script>
+        const topbar = document.getElementById('topbar');
+        const menuToggle = document.getElementById('menuToggle');
+        if (menuToggle && topbar) {
+            menuToggle.addEventListener('click', () => topbar.classList.toggle('menu-open'));
+        }
+
+        const stageBadges = {
+            overview: 'Etapa 0 · Información para abogados',
+            account: 'Paso 1 · Crear cuenta',
+            verify: 'Paso 2 · Verificar correo'
+        };
+
+        const DRAFT_KEY = 'lagoAzulLawyerAffiliationDraft';
+
+        function readDraft() {
+            try {
+                return JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+            } catch {
+                return {};
+            }
+        }
+
+        function saveDraft(partial) {
+            const current = readDraft();
+            const next = {
+                ...current,
+                role: 'lawyer',
+                accountStatus: 'pending_verification',
+                updatedAt: new Date().toISOString(),
+                ...partial
+            };
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(next));
+            return next;
+        }
+
+        function switchStage(stageKey) {
+            document.querySelectorAll('.affiliation-panel').forEach((panel) => {
+                panel.classList.toggle('is-visible', panel.id === `stage-${stageKey}`);
+            });
+            document.querySelectorAll('.affiliation-step-btn').forEach((btn) => {
+                btn.classList.toggle('is-active', btn.getAttribute('data-stage-target') === stageKey);
+            });
+            const badge = document.getElementById('currentStageBadge');
+            if (badge && stageBadges[stageKey]) {
+                badge.textContent = stageBadges[stageKey];
+            }
+            window.scrollTo({ top: document.querySelector('.affiliation-shell').offsetTop - 90, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('[data-stage-target]').forEach((el) => {
+            el.addEventListener('click', () => {
+                const target = el.getAttribute('data-stage-target');
+                if (target) switchStage(target);
+            });
+        });
+
+        ['topAffiliateBtn', 'heroAffiliateBtn', 'stripAffiliateBtn'].forEach((id) => {
+            document.getElementById(id)?.addEventListener('click', () => switchStage('account'));
+        });
+
+        const accountForm = document.getElementById('lawyerAccountForm');
+        const accountAlert = document.getElementById('accountAlert');
+        const existingAccountBox = document.getElementById('existingAccountBox');
+        const verifyEmailDisplay = document.getElementById('verifyEmailDisplay');
+
+        function showAccountError(message, showExistingOption = false) {
+            accountAlert.className = 'alert alert-error';
+            accountAlert.textContent = message;
+            existingAccountBox.classList.toggle('is-visible', showExistingOption);
+        }
+
+        function normalizeBoliviaPhone(rawPhone) {
+            const digits = rawPhone.replace(/\D/g, '');
+            if (digits.startsWith('591') && digits.length === 11) {
+                return `+${digits}`;
+            }
+            if ((digits.startsWith('6') || digits.startsWith('7')) && digits.length === 8) {
+                return `+591${digits}`;
+            }
+            return null;
+        }
+
+        accountForm?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            existingAccountBox.classList.remove('is-visible');
+
+            const fullName = document.getElementById('regFullName').value.trim();
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const rawPhone = document.getElementById('regPhone').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regPasswordConfirm').value;
+            const acceptedTerms = document.getElementById('acceptLawyerTerms').checked;
+            const acceptedPrivacy = document.getElementById('acceptPrivacy').checked;
+
+            if (fullName.length < 4) {
+                showAccountError('Ingresa tu nombre completo.');
+                return;
+            }
+            if (!email || !email.includes('@')) {
+                showAccountError('Ingresa un correo electrónico válido.');
+                return;
+            }
+
+            const existingDraft = readDraft();
+            if (existingDraft.email && existingDraft.email.toLowerCase() === email && existingDraft.accountCreated) {
+                showAccountError('Ya existe una cuenta registrada con este correo.', true);
+                return;
+            }
+
+            const normalizedPhone = normalizeBoliviaPhone(rawPhone);
+            if (!normalizedPhone) {
+                showAccountError('Ingresa un número de teléfono o WhatsApp válido de Bolivia (8 dígitos, ej. 71234567).');
+                return;
+            }
+
+            if (password.length < 8) {
+                showAccountError('La contraseña debe tener al menos 8 caracteres.');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showAccountError('La contraseña y su confirmación no coinciden.');
+                return;
+            }
+
+            if (!acceptedTerms || !acceptedPrivacy) {
+                showAccountError('Debes aceptar los Términos para abogados y la Política de privacidad para continuar.');
+                return;
+            }
+
+            saveDraft({
+                fullName,
+                email,
+                phone: normalizedPhone,
+                accountCreated: true,
+                emailVerified: false,
+                applicationState: 'pending_email_verification'
+            });
+
+            accountAlert.className = 'alert';
+            accountAlert.textContent = '';
+            verifyEmailDisplay.textContent = email;
+            switchStage('verify');
+        });
+
+        const verifyAlert = document.getElementById('verifyAlert');
+        const changeEmailBox = document.getElementById('changeEmailBox');
+
+        document.getElementById('resendVerifyBtn')?.addEventListener('click', () => {
+            const draft = readDraft();
+            const targetEmail = draft.email || verifyEmailDisplay.textContent || 'tu correo electrónico';
+            saveDraft({ lastVerificationSentAt: new Date().toISOString() });
+            verifyAlert.className = 'alert alert-success';
+            verifyAlert.style.display = 'block';
+            verifyAlert.textContent = `Se reenvió el enlace de verificación a ${targetEmail}.`;
+        });
+
+        document.getElementById('toggleChangeEmailBtn')?.addEventListener('click', () => {
+            const draft = readDraft();
+            document.getElementById('newVerifyEmail').value = draft.email || '';
+            changeEmailBox.style.display = changeEmailBox.style.display === 'none' ? 'block' : 'none';
+        });
+
+        document.getElementById('saveChangedEmailBtn')?.addEventListener('click', () => {
+            const updatedEmail = document.getElementById('newVerifyEmail').value.trim().toLowerCase();
+            if (!updatedEmail || !updatedEmail.includes('@')) {
+                verifyAlert.className = 'alert alert-error';
+                verifyAlert.style.display = 'block';
+                verifyAlert.textContent = 'Ingresa un correo electrónico válido para actualizarlo.';
+                return;
+            }
+            saveDraft({
+                email: updatedEmail,
+                emailVerified: false,
+                lastVerificationSentAt: new Date().toISOString()
+            });
+            verifyEmailDisplay.textContent = updatedEmail;
+            changeEmailBox.style.display = 'none';
+            verifyAlert.className = 'alert alert-success';
+            verifyAlert.style.display = 'block';
+            verifyAlert.textContent = `Correo actualizado a ${updatedEmail}. Enviamos un nuevo enlace de verificación.`;
+        });
+
+        document.getElementById('proceedToWizardBtn')?.addEventListener('click', () => {
+            const draft = readDraft();
+            saveDraft({
+                emailVerified: true,
+                applicationState: 'draft_wizard',
+                currentWizardStep: draft.currentWizardStep || 1
+            });
+            window.location.href = './afiliacion-abogado.html';
+        });
+
+        const initialDraft = readDraft();
+        if (initialDraft.email) {
+            document.getElementById('regFullName').value = initialDraft.fullName || '';
+            document.getElementById('regEmail').value = initialDraft.email || '';
+            document.getElementById('regPhone').value = initialDraft.phone || '';
+            verifyEmailDisplay.textContent = initialDraft.email;
+        }
+    </script>
+</body>
+</html>
