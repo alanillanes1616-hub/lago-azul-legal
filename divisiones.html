@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divisiones | Lago Azul Legal</title>
+    <link rel="stylesheet" href="./assets/css/global.css">
+    <link rel="stylesheet" href="./assets/css/marketplace.css">
+</head>
+<body>
+    <header class="topbar" id="topbar">
+        <div class="topbar-inner">
+            <a href="./index.html" class="brand">Lago Azul <span>Legal</span></a>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-inline">
+                <a href="./index.html" class="link-infinite">Inicio</a>
+                <a href="./clientes.html" class="link-infinite">Clientes</a>
+                <a href="./especialistas.html" class="link-infinite">Especialistas</a>
+                <a href="./divisiones.html" class="link-infinite btn-primary">Divisiones</a>
+            </nav>
+
+            <div class="topbar-actions">
+                <a href="./login.html" class="btn btn-primary">Acceso abogados</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="editorial-hero">
+            <span class="hero-eyebrow">Subpágina · Divisiones</span>
+            <h1>Divisiones y <em>accesos</em></h1>
+            <p class="editorial-lead">Explora las áreas de práctica jurídica y accede a los espacios correspondientes de la plataforma.</p>
+            <div class="hero-links">
+                <a href="./especialistas.html" class="link-infinite btn-primary">Ver especialistas</a>
+                <a href="./clientes.html" class="link-infinite">Atención clientes</a>
+                <a href="./login.html" class="link-infinite">Portal abogados</a>
+            </div>
+        </section>
+
+        <section class="visual-strip strip-despacho-2">
+            <a href="./especialistas.html" class="strip-label">Explorar directorio</a>
+        </section>
+
+        <div class="stage-deck">
+            <section class="editorial-section window-sheet is-open" data-window-sheet="divisiones">
+                <div class="facet-bar">
+                    <span class="facet-badge">Subpágina · Divisiones</span>
+                    <a href="./especialistas.html" class="link-infinite">Ir a especialistas</a>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Áreas y entornos</h2>
+                    <span class="section-note">Estructura de la red</span>
+                </div>
+
+                <div class="editorial-columns">
+                    <article class="editorial-item">
+                        <div>
+                            <span class="item-index">Clientes</span>
+                            <h3>Orientación y trámites</h3>
+                            <p>Derecho civil, familiar, laboral, penal, comercial y migratorio con atención directa.</p>
+                        </div>
+                        <div>
+                            <a href="./clientes.html" class="link-infinite">Ir a clientes</a>
+                        </div>
+                    </article>
+
+                    <article class="editorial-item">
+                        <div>
+                            <span class="item-index">Abogados</span>
+                            <h3>Gestión profesional</h3>
+                            <p>Acceso a consultas asignadas, seguimiento de casos y administración del perfil.</p>
+                        </div>
+                        <div>
+                            <a href="./login.html" class="link-infinite">Acceso abogados</a>
+                        </div>
+                    </article>
+
+                    <article class="editorial-item">
+                        <div>
+                            <span class="item-index">Administración</span>
+                            <h3>Control y supervisión</h3>
+                            <p>Revisión de especialistas, gestión de solicitudes y control operativo de la red.</p>
+                        </div>
+                        <div>
+                            <a href="./dashboard/admin.html" class="link-infinite">Panel administración</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="editorial-footer">
+        <nav class="footer-links">
+            <a href="./index.html">Inicio</a>
+            <a href="./clientes.html">Clientes</a>
+            <a href="./especialistas.html">Especialistas</a>
+            <a href="./divisiones.html">Divisiones</a>
+            <a href="./login.html">Portal</a>
+            <a href="./dashboard/admin.html">Administración</a>
+        </nav>
+        <p class="footer-contact">Lago Azul Legal · Subpágina de Divisiones</p>
+        <p class="footer-copy">La Paz · El Alto · Santa Cruz · Cochabamba</p>
+    </footer>
+
+    <script>
+        const topbar = document.getElementById('topbar');
+        const menuToggle = document.getElementById('menuToggle');
+        if (menuToggle && topbar) {
+            menuToggle.addEventListener('click', () => topbar.classList.toggle('menu-open'));
+        }
+    </script>
+</body>
+</html>

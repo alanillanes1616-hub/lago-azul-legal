@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especialistas | Lago Azul Legal</title>
+    <link rel="stylesheet" href="./assets/css/global.css">
+    <link rel="stylesheet" href="./assets/css/marketplace.css">
+</head>
+<body>
+    <header class="topbar" id="topbar">
+        <div class="topbar-inner">
+            <a href="./index.html" class="brand">Lago Azul <span>Legal</span></a>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-inline">
+                <a href="./index.html" class="link-infinite">Inicio</a>
+                <a href="./clientes.html" class="link-infinite">Clientes</a>
+                <a href="./especialistas.html" class="link-infinite btn-primary">Especialistas</a>
+                <a href="./divisiones.html" class="link-infinite">Divisiones</a>
+            </nav>
+
+            <div class="topbar-actions">
+                <button type="button" id="openGeneralCaseBtn" class="btn btn-outline">Enviar consulta</button>
+                <a href="./login.html" class="btn btn-primary">Acceso abogados</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="editorial-hero">
+            <span class="hero-eyebrow">Subpágina · Especialistas</span>
+            <h1>Directorio de <em>especialistas</em></h1>
+            <p class="editorial-lead">Filtra abogados aprobados por especialidad y ciudad, revisa su perfil o solicita consulta directa.</p>
+        </section>
+
+        <section class="visual-strip strip-despacho-1">
+            <a href="./clientes.html" class="strip-label">Atención a clientes</a>
+        </section>
+
+        <div class="stage-deck">
+            <section class="editorial-section window-sheet is-open" data-window-sheet="abogados">
+                <div class="facet-bar">
+                    <span class="facet-badge">Subpágina · Especialistas</span>
+                    <a href="./clientes.html" class="link-infinite">Ir a clientes</a>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Abogados disponibles</h2>
+                    <span id="resultsCount" class="section-note">Cargando...</span>
+                </div>
+
+                <form id="filterForm" class="minimal-filter">
+                    <div class="form-group">
+                        <label for="filterSpecialty">Especialidad</label>
+                        <select id="filterSpecialty" class="form-control">
+                            <option value="">Todas las especialidades</option>
+                            <option value="Civil">Derecho Civil</option>
+                            <option value="Penal">Derecho Penal</option>
+                            <option value="Familiar">Derecho Familiar</option>
+                            <option value="Laboral">Derecho Laboral</option>
+                            <option value="Migratorio">Derecho Migratorio</option>
+                            <option value="Comercial">Derecho Comercial</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filterCity">Ciudad</label>
+                        <select id="filterCity" class="form-control">
+                            <option value="">Todas las ciudades</option>
+                            <option value="La Paz">La Paz</option>
+                            <option value="El Alto">El Alto</option>
+                            <option value="Santa Cruz">Santa Cruz</option>
+                            <option value="Cochabamba">Cochabamba</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Filtrar</button>
+                </form>
+
+                <div id="lawyersGrid" class="lawyers-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="editorial-footer">
+        <nav class="footer-links">
+            <a href="./index.html">Inicio</a>
+            <a href="./clientes.html">Clientes</a>
+            <a href="./especialistas.html">Especialistas</a>
+            <a href="./divisiones.html">Divisiones</a>
+            <a href="./login.html">Portal</a>
+        </nav>
+        <p class="footer-contact">Lago Azul Legal · Subpágina de Especialistas</p>
+        <p class="footer-copy">La Paz · El Alto · Santa Cruz · Cochabamba</p>
+    </footer>
+
+    <div id="caseModal" class="modal-backdrop">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h3 id="modalTitle">Solicitar consulta</h3>
+                <button type="button" id="closeModalBtn" class="close-btn">&times;</button>
+            </div>
+            <div id="modalAlert" class="alert"></div>
+            <form id="caseForm">
+                <input type="hidden" id="selectedLawyerId">
+                <div class="form-group">
+                    <label for="clientName">Nombre completo</label>
+                    <input type="text" id="clientName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientCi">Carnet de Identidad (CI)</label>
+                    <input type="text" id="clientCi" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientWhatsapp">WhatsApp</label>
+                    <input type="tel" id="clientWhatsapp" class="form-control" placeholder="Ej. 71234567" required>
+                </div>
+                <div class="form-group">
+                    <label for="caseSpecialty">Especialidad requerida</label>
+                    <select id="caseSpecialty" class="form-control" required>
+                        <option value="Civil">Derecho Civil</option>
+                        <option value="Penal">Derecho Penal</option>
+                        <option value="Familiar">Derecho Familiar</option>
+                        <option value="Laboral">Derecho Laboral</option>
+                        <option value="Migratorio">Derecho Migratorio</option>
+                        <option value="Comercial">Derecho Comercial</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="caseCity">Ciudad del trámite</label>
+                    <select id="caseCity" class="form-control" required>
+                        <option value="La Paz">La Paz</option>
+                        <option value="El Alto">El Alto</option>
+                        <option value="Santa Cruz">Santa Cruz</option>
+                        <option value="Cochabamba">Cochabamba</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="caseDescription">Resumen breve del caso</label>
+                    <textarea id="caseDescription" rows="3" class="form-control" required></textarea>
+                </div>
+                <button type="submit" id="submitCaseBtn" class="btn btn-primary" style="width: 100%; justify-content: center;">Enviar solicitud</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const topbar = document.getElementById('topbar');
+        const menuToggle = document.getElementById('menuToggle');
+        if (menuToggle && topbar) {
+            menuToggle.addEventListener('click', () => topbar.classList.toggle('menu-open'));
+        }
+    </script>
+    <script type="module" src="./assets/js/controllers/marketplaceController.js"></script>
+</body>
+</html>
