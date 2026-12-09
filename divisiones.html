@@ -3,9 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Divisiones | Lago Azul Legal</title>
+    <title>Divisiones Jurídicas | Lago Azul Legal</title>
     <link rel="stylesheet" href="./assets/css/global.css">
     <link rel="stylesheet" href="./assets/css/marketplace.css">
+    <style>
+        .divisions-shell {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .divisions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 2rem;
+        }
+
+        .division-card {
+            padding-top: 1.25rem;
+            border-top: 2px solid var(--hairline-strong);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.15rem;
+        }
+
+        .division-title {
+            margin: 0.3rem 0 0.45rem;
+            font-family: var(--font-serif);
+            font-size: 1.38rem;
+            font-weight: 400;
+        }
+
+        .division-desc {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--ink-soft);
+        }
+
+        .division-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--hairline);
+        }
+
+        @media (max-width: 920px) {
+            .divisions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
     <header class="topbar" id="topbar">
@@ -23,76 +73,35 @@
                 <a href="./clientes.html" class="link-infinite">Clientes</a>
                 <a href="./especialistas.html" class="link-infinite">Especialistas</a>
                 <a href="./divisiones.html" class="link-infinite btn-primary">Divisiones</a>
+                <a href="./para-abogados.html" class="link-infinite">Para abogados</a>
             </nav>
 
             <div class="topbar-actions">
-                <a href="./login.html" class="btn btn-primary">Acceso abogados</a>
+                <a href="./clientes.html" class="btn btn-outline">Enviar caso general</a>
+                <a href="./login.html" class="btn btn-primary">Iniciar sesión</a>
             </div>
         </div>
     </header>
 
     <main>
-        <section class="editorial-hero">
-            <span class="hero-eyebrow">Subpágina · Divisiones</span>
-            <h1>Divisiones y <em>accesos</em></h1>
-            <p class="editorial-lead">Explora las áreas de práctica jurídica y accede a los espacios correspondientes de la plataforma.</p>
-            <div class="hero-links">
-                <a href="./especialistas.html" class="link-infinite btn-primary">Ver especialistas</a>
-                <a href="./clientes.html" class="link-infinite">Atención clientes</a>
-                <a href="./login.html" class="link-infinite">Portal abogados</a>
-            </div>
+        <section class="editorial-hero" style="padding-bottom: 2.25rem;">
+            <span class="hero-eyebrow">Áreas de Práctica · Red Jurídica</span>
+            <h1>Divisiones <em>jurídicas</em></h1>
+            <p class="editorial-lead">Explora cada materia legal, identifica qué tipo de trámites abarca y accede directamente a los especialistas correspondientes.</p>
         </section>
 
-        <section class="visual-strip strip-despacho-2">
-            <a href="./especialistas.html" class="strip-label">Explorar directorio</a>
+        <section class="visual-strip strip-despacho-1">
+            <a href="./especialistas.html" class="strip-label">Ver todos los especialistas</a>
         </section>
 
         <div class="stage-deck">
-            <section class="editorial-section window-sheet is-open" data-window-sheet="divisiones">
-                <div class="facet-bar">
-                    <span class="facet-badge">Subpágina · Divisiones</span>
-                    <a href="./especialistas.html" class="link-infinite">Ir a especialistas</a>
-                </div>
-
+            <section class="editorial-section window-sheet is-open divisions-shell">
                 <div class="section-heading">
-                    <h2>Áreas y entornos</h2>
-                    <span class="section-note">Estructura de la red</span>
+                    <h2>Especialidades disponibles</h2>
+                    <span class="section-note">Selección por materia</span>
                 </div>
 
-                <div class="editorial-columns">
-                    <article class="editorial-item">
-                        <div>
-                            <span class="item-index">Clientes</span>
-                            <h3>Orientación y trámites</h3>
-                            <p>Derecho civil, familiar, laboral, penal, comercial y migratorio con atención directa.</p>
-                        </div>
-                        <div>
-                            <a href="./clientes.html" class="link-infinite">Ir a clientes</a>
-                        </div>
-                    </article>
-
-                    <article class="editorial-item">
-                        <div>
-                            <span class="item-index">Abogados</span>
-                            <h3>Gestión profesional</h3>
-                            <p>Acceso a consultas asignadas, seguimiento de casos y administración del perfil.</p>
-                        </div>
-                        <div>
-                            <a href="./login.html" class="link-infinite">Acceso abogados</a>
-                        </div>
-                    </article>
-
-                    <article class="editorial-item">
-                        <div>
-                            <span class="item-index">Administración</span>
-                            <h3>Control y supervisión</h3>
-                            <p>Revisión de especialistas, gestión de solicitudes y control operativo de la red.</p>
-                        </div>
-                        <div>
-                            <a href="./dashboard/admin.html" class="link-infinite">Panel administración</a>
-                        </div>
-                    </article>
-                </div>
+                <div class="divisions-grid" id="divisionsGrid"></div>
             </section>
         </div>
     </main>
@@ -103,10 +112,10 @@
             <a href="./clientes.html">Clientes</a>
             <a href="./especialistas.html">Especialistas</a>
             <a href="./divisiones.html">Divisiones</a>
+            <a href="./para-abogados.html">Para abogados</a>
             <a href="./login.html">Portal</a>
-            <a href="./dashboard/admin.html">Administración</a>
         </nav>
-        <p class="footer-contact">Lago Azul Legal · Subpágina de Divisiones</p>
+        <p class="footer-contact">Lago Azul Legal · Divisiones y Especialidades</p>
         <p class="footer-copy">La Paz · El Alto · Santa Cruz · Cochabamba</p>
     </footer>
 
@@ -116,6 +125,66 @@
         if (menuToggle && topbar) {
             menuToggle.addEventListener('click', () => topbar.classList.toggle('menu-open'));
         }
+
+        const divisions = [
+            {
+                code: '01 · CIVIL',
+                name: 'Derecho Civil',
+                specialtyValue: 'Civil',
+                description: 'Contratos, obligaciones, propiedad, arrendamientos, cobros, responsabilidad civil y procesos ordinarios o ejecutivos.',
+                scope: 'Trámites y litigio civil'
+            },
+            {
+                code: '02 · PENAL',
+                name: 'Derecho Penal',
+                specialtyValue: 'Penal',
+                description: 'Denuncias, querellas, defensa en etapa preparatoria, medidas cautelares, audiencias y representación ante fiscalía y juzgados.',
+                scope: 'Defensa y patrocinio penal'
+            },
+            {
+                code: '03 · FAMILIAR',
+                name: 'Derecho Familiar',
+                specialtyValue: 'Familiar',
+                description: 'Asistencia familiar, guarda, régimen de visitas, divorcios, homologación de acuerdos y protección de derechos familiares.',
+                scope: 'Procesos y acuerdos familiares'
+            },
+            {
+                code: '04 · LABORAL',
+                name: 'Derecho Laboral',
+                specialtyValue: 'Laboral',
+                description: 'Beneficios sociales, finiquitos, despidos injustificados, contratos de trabajo, asesoría a trabajadores y empleadores.',
+                scope: 'Relaciones y reclamos laborales'
+            },
+            {
+                code: '05 · MIGRATORIO',
+                name: 'Derecho Migratorio',
+                specialtyValue: 'Migratorio',
+                description: 'Residencias temporales y definitivas, visas, trámites de extranjería, regularización documental y consultas migratorias.',
+                scope: 'Gestión migratoria y extranjería'
+            },
+            {
+                code: '06 · COMERCIAL',
+                name: 'Derecho Comercial',
+                specialtyValue: 'Comercial',
+                description: 'Constitución y modificación de sociedades, contratos mercantiles, títulos valores, asesoría societaria y recuperación comercial.',
+                scope: 'Empresa, contratos y comercio'
+            }
+        ];
+
+        const grid = document.getElementById('divisionsGrid');
+        grid.innerHTML = divisions.map((div) => `
+            <article class="division-card">
+                <div>
+                    <span class="item-index">${div.code}</span>
+                    <h3 class="division-title">${div.name}</h3>
+                    <p class="division-desc">${div.description}</p>
+                </div>
+                <div class="division-actions">
+                    <span class="section-note" style="font-size: 0.75rem;">${div.scope}</span>
+                    <a href="./especialistas.html?especialidad=${encodeURIComponent(div.specialtyValue)}" class="link-infinite">Ver abogados de esta área</a>
+                </div>
+            </article>
+        `).join('');
     </script>
 </body>
 </html>

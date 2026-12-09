@@ -373,8 +373,12 @@
                 e.target.reset();
             }, 900);
         });
-
+        const initialSpec = new URLSearchParams(window.location.search).get('especialidad');
+        if (initialSpec && document.getElementById('dirSpecialty')) {
+            document.getElementById('dirSpecialty').value = initialSpec;
+        }
         renderDirectory();
     </script>
 </body>
 </html>
+
