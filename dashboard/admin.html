@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración | Lago Azul Legal</title>
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="../index.html" class="brand">Lago Azul <span>Admin</span></a>
+            <nav class="nav-actions">
+                <span id="adminNameHeader" class="lawyer-meta"></span>
+                <button type="button" id="logoutBtn" class="btn btn-outline">Cerrar sesión</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#lawyersPanel" class="nav-item active">Abogados</a>
+                <a href="#casesPanel" class="nav-item">Monitoreo de casos</a>
+                <a href="#commissionsPanel" class="nav-item">Comisiones</a>
+            </nav>
+            <a href="../index.html" class="nav-item">Ver vitrina pública</a>
+        </aside>
+
+        <main class="dashboard-main">
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Abogados aprobados</div>
+                    <div id="approvedLawyersStat" class="stat-value">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Casos registrados</div>
+                    <div id="totalCasesStat" class="stat-value">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Comisión pendiente</div>
+                    <div id="pendingCommissionStat" class="stat-value">Bs. 0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Comisión cobrada</div>
+                    <div id="paidCommissionStat" class="stat-value">Bs. 0.00</div>
+                </div>
+            </section>
+
+            <section id="lawyersPanel" class="panel-card">
+                <h2 class="panel-title">Gestión de abogados</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Abogado / CI</th>
+                                <th>Ciudad / Matrícula</th>
+                                <th>Especialidades</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminLawyersBody">
+                            <tr><td colspan="5">Cargando abogados...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="casesPanel" class="panel-card">
+                <h2 class="panel-title">Monitoreo de casos</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cliente (CI)</th>
+                                <th>WhatsApp</th>
+                                <th>Especialidad / Ciudad</th>
+                                <th>Abogado asignado</th>
+                                <th>Estado</th>
+                                <th>Registrar comisión</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminCasesBody">
+                            <tr><td colspan="6">Cargando casos...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="commissionsPanel" class="panel-card">
+                <h2 class="panel-title">Control de comisiones</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Abogado</th>
+                                <th>Cliente</th>
+                                <th>Monto acordado</th>
+                                <th>Comisión</th>
+                                <th>Estado pago</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminCommissionsBody">
+                            <tr><td colspan="6">Cargando comisiones...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="../assets/js/controllers/adminDashboardController.js"></script>
+</body>
+</html>

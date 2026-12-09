@@ -2,18 +2,37 @@ import { db } from '../core/supabase.js';
 import { authService } from '../core/auth.js';
 import { escapeHtml, normalizeBoliviaPhone, formatCurrencyBOB } from '../core/formatters.js';
 
-const adminNameHeader = document.getElementById('adminNameHeader');
-const logoutBtn = document.getElementById('logoutBtn');
-const adminLawyersBody = document.getElementById('adminLawyersBody');
-const adminCasesBody = document.getElementById('adminCasesBody');
-const adminCommissionsBody = document.getElementById('adminCommissionsBody');
+let adminNameHeader = null;
+let logoutBtn = null;
+let adminLawyersBody = null;
+let adminCasesBody = null;
+let adminCommissionsBody = null;
 
-const approvedLawyersStat = document.getElementById('approvedLawyersStat');
-const totalCasesStat = document.getElementById('totalCasesStat');
-const pendingCommissionStat = document.getElementById('pendingCommissionStat');
-const paidCommissionStat = document.getElementById('paidCommissionStat');
+let approvedLawyersStat = null;
+let totalCasesStat = null;
+let pendingCommissionStat = null;
+let paidCommissionStat = null;
 
 let lawyersCache = [];
+
+function bindDomElements() {
+    adminNameHeader = document.getElementById('adminNameHeader');
+    logoutBtn = document.getElementById('logoutBtn');
+    adminLawyersBody = document.getElementById('adminLawyersBody');
+    adminCasesBody = document.getElementById('adminCasesBody');
+    adminCommissionsBody = document.getElementById('adminCommissionsBody');
+
+    approvedLawyersStat = document.getElementById('approvedLawyersStat');
+    totalCasesStat = document.getElementById('totalCasesStat');
+    pendingCommissionStat = document.getElementById('pendingCommissionStat');
+    paidCommissionStat = document.getElementById('paidCommissionStat');
+}
+
+function showPanelError(tbody, cols, err) {
+    if (!tbody) return;
+    const msg = err?.message || String(err);
+    tbody.innerHTML = `<tr><td colspan="${cols}">Error al cargar: ${escapeHtml(msg)}</td></tr>`;
+}
 
 async function fetchAllLawyers() {
     const { data, error } = await db
@@ -44,7 +63,11 @@ async function fetchAllCommissions() {
 }
 
 function renderLawyers(lawyers) {
-    approvedLawyersStat.textContent = lawyers.filter((l) => l.status === 'approved').length;
+    if (approvedLawyersStat) {
+        approvedLawyersStat.textContent = lawyers.filter((l) => l.status === 'approved').length;
+    }
+
+    if (!adminLawyersBody) return;
 
     if (!lawyers.length) {
         adminLawyersBody.innerHTML = '<tr><td colspan="5">No hay abogados registrados.</td></tr>';
@@ -52,13 +75,15 @@ function renderLawyers(lawyers) {
     }
 
     adminLawyersBody.innerHTML = lawyers.map((lawyer) => {
-        const specs = Array.isArray(lawyer.specialties) ? lawyer.specialties.map((s) => escapeHtml(s)).join(', ') : '';
+        const specs = Array.isArray(lawyer.specialties)
+            ? lawyer.specialties.map((s) => escapeHtml(s)).join(', ')
+            : escapeHtml(lawyer.specialties || '');
         return `
             <tr>
-                <td><strong>${escapeHtml(lawyer.full_name)}</strong><br><small>CI: ${escapeHtml(lawyer.ci)}</small></td>
-                <td>${escapeHtml(lawyer.city)}<br><small>Mat: ${escapeHtml(lawyer.bar_registration)}</small></td>
+                <td><strong>${escapeHtml(lawyer.full_name || '-')}</strong><br><small>CI: ${escapeHtml(lawyer.ci || '-')}</small></td>
+                <td>${escapeHtml(lawyer.city || '-')}<br><small>Mat: ${escapeHtml(lawyer.bar_registration || '-')}</small></td>
                 <td>${specs}</td>
-                <td><span class="badge badge-${escapeHtml(lawyer.status)}">${escapeHtml(lawyer.status)}</span></td>
+                <td><span class="badge badge-${escapeHtml(lawyer.status || '')}">${escapeHtml(lawyer.status || '')}</span></td>
                 <td>
                     <select class="form-control lawyer-status-select" data-lawyer-id="${escapeHtml(lawyer.id)}">
                         <option value="pending" ${lawyer.status === 'pending' ? 'selected' : ''}>Pendiente</option>
@@ -72,7 +97,11 @@ function renderLawyers(lawyers) {
 }
 
 function renderCases(cases) {
-    totalCasesStat.textContent = cases.length;
+    if (totalCasesStat) {
+        totalCasesStat.textContent = cases.length;
+    }
+
+    if (!adminCasesBody) return;
 
     if (!cases.length) {
         adminCasesBody.innerHTML = '<tr><td colspan="6">No hay casos registrados.</td></tr>';
@@ -92,13 +121,13 @@ function renderCases(cases) {
             <tr>
                 <td><strong>${escapeHtml(item.clients?.full_name || '-')}</strong><br><small>CI: ${escapeHtml(item.clients?.ci || '-')}</small></td>
                 <td>${phone ? `<a href="https://wa.me/${phone}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp</a>` : '-'}</td>
-                <td>${escapeHtml(item.specialty)} &middot; ${escapeHtml(item.city)}</td>
+                <td>${escapeHtml(item.specialty || '-')} &middot; ${escapeHtml(item.city || '-')}</td>
                 <td>
                     <select class="form-control assign-lawyer-select" data-case-id="${escapeHtml(item.id)}">
                         ${optionsHtml}
                     </select>
                 </td>
-                <td><span class="badge badge-${escapeHtml(item.status)}">${escapeHtml(item.status)}</span></td>
+                <td><span class="badge badge-${escapeHtml(item.status || '')}">${escapeHtml(item.status || '')}</span></td>
                 <td>
                     <button type="button" class="btn btn-primary add-commission-btn" data-case-id="${escapeHtml(item.id)}" data-lawyer-id="${escapeHtml(item.lawyer_id || '')}">+ Comisión</button>
                 </td>
@@ -116,8 +145,14 @@ function renderCommissions(commissions) {
         .filter((c) => c.status === 'paid')
         .reduce((acc, c) => acc + Number(c.commission_amount || 0), 0);
 
-    pendingCommissionStat.textContent = formatCurrencyBOB(pendingSum);
-    paidCommissionStat.textContent = formatCurrencyBOB(paidSum);
+    if (pendingCommissionStat) {
+        pendingCommissionStat.textContent = formatCurrencyBOB(pendingSum);
+    }
+    if (paidCommissionStat) {
+        paidCommissionStat.textContent = formatCurrencyBOB(paidSum);
+    }
+
+    if (!adminCommissionsBody) return;
 
     if (!commissions.length) {
         adminCommissionsBody.innerHTML = '<tr><td colspan="6">No hay comisiones registradas.</td></tr>';
@@ -128,9 +163,9 @@ function renderCommissions(commissions) {
         <tr>
             <td>${escapeHtml(row.lawyers?.full_name || '-')}</td>
             <td>${escapeHtml(row.cases?.clients?.full_name || '-')}</td>
-            <td>${formatCurrencyBOB(row.agreed_amount)} (${Number(row.commission_rate)}%)</td>
+            <td>${formatCurrencyBOB(row.agreed_amount)} (${Number(row.commission_rate || 0)}%)</td>
             <td><strong>${formatCurrencyBOB(row.commission_amount)}</strong></td>
-            <td><span class="badge badge-${escapeHtml(row.status)}">${row.status === 'paid' ? 'Pagada' : 'Pendiente'}</span></td>
+            <td><span class="badge badge-${escapeHtml(row.status || '')}">${row.status === 'paid' ? 'Pagada' : 'Pendiente'}</span></td>
             <td>
                 ${row.status === 'pending'
                     ? `<button type="button" class="btn btn-outline mark-paid-btn" data-commission-id="${escapeHtml(row.id)}">Marcar pagada</button>`
@@ -141,68 +176,115 @@ function renderCommissions(commissions) {
 }
 
 async function refreshAll() {
-    const [lawyers, cases, commissions] = await Promise.all([
-        fetchAllLawyers(),
-        fetchAllCases(),
-        fetchAllCommissions()
-    ]);
-    renderLawyers(lawyers);
-    renderCases(cases);
-    renderCommissions(commissions);
+    try {
+        const lawyers = await fetchAllLawyers();
+        renderLawyers(lawyers);
+    } catch (err) {
+        console.error('Error lawyers:', err);
+        showPanelError(adminLawyersBody, 5, err);
+    }
+
+    try {
+        const cases = await fetchAllCases();
+        renderCases(cases);
+    } catch (err) {
+        console.error('Error cases:', err);
+        showPanelError(adminCasesBody, 6, err);
+    }
+
+    try {
+        const commissions = await fetchAllCommissions();
+        renderCommissions(commissions);
+    } catch (err) {
+        console.error('Error commissions:', err);
+        showPanelError(adminCommissionsBody, 6, err);
+    }
+}
+
+function bindEvents() {
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => authService.signOut());
+    }
+
+    if (adminLawyersBody) {
+        adminLawyersBody.addEventListener('change', async (e) => {
+            const select = e.target.closest('.lawyer-status-select');
+            if (!select) return;
+            const { error } = await db.from('lawyers').update({ status: select.value }).eq('id', select.dataset.lawyerId);
+            if (error) alert('Error al actualizar estado: ' + error.message);
+            await refreshAll();
+        });
+    }
+
+    if (adminCasesBody) {
+        adminCasesBody.addEventListener('change', async (e) => {
+            const select = e.target.closest('.assign-lawyer-select');
+            if (!select) return;
+            const { error } = await db.from('cases').update({ lawyer_id: select.value || null }).eq('id', select.dataset.caseId);
+            if (error) alert('Error al asignar abogado: ' + error.message);
+            await refreshAll();
+        });
+
+        adminCasesBody.addEventListener('click', async (e) => {
+            const btn = e.target.closest('.add-commission-btn');
+            if (!btn) return;
+            const lawyerId = btn.dataset.lawyerId;
+            if (!lawyerId) {
+                alert('Asigna primero un abogado al caso.');
+                return;
+            }
+            const agreedInput = prompt('Monto acordado del servicio (Bs.):');
+            const rateInput = prompt('Porcentaje de comisión (%):', '15');
+            const agreedAmount = parseFloat(agreedInput);
+            const commissionRate = parseFloat(rateInput);
+            if (Number.isNaN(agreedAmount) || Number.isNaN(commissionRate)) return;
+
+            const { error } = await db.from('commissions').insert({
+                case_id: btn.dataset.caseId,
+                lawyer_id: lawyerId,
+                agreed_amount: agreedAmount,
+                commission_rate: commissionRate
+            });
+            if (error) {
+                alert('Error al crear comisión: ' + error.message);
+                return;
+            }
+            await db.from('cases').update({ status: 'closed' }).eq('id', btn.dataset.caseId);
+            await refreshAll();
+        });
+    }
+
+    if (adminCommissionsBody) {
+        adminCommissionsBody.addEventListener('click', async (e) => {
+            const btn = e.target.closest('.mark-paid-btn');
+            if (!btn) return;
+            const { error } = await db.from('commissions').update({ status: 'paid' }).eq('id', btn.dataset.commissionId);
+            if (error) alert('Error al marcar pagada: ' + error.message);
+            await refreshAll();
+        });
+    }
 }
 
 async function init() {
-    const profile = await authService.requireRole('admin');
-    if (!profile) return;
+    bindDomElements();
+    bindEvents();
 
-    adminNameHeader.textContent = profile.full_name;
-    await refreshAll();
+    try {
+        const profile = await authService.requireRole('admin');
+        if (!profile) return;
 
-    adminLawyersBody.addEventListener('change', async (e) => {
-        const select = e.target.closest('.lawyer-status-select');
-        if (!select) return;
-        await db.from('lawyers').update({ status: select.value }).eq('id', select.dataset.lawyerId);
-        await refreshAll();
-    });
-
-    adminCasesBody.addEventListener('change', async (e) => {
-        const select = e.target.closest('.assign-lawyer-select');
-        if (!select) return;
-        await db.from('cases').update({ lawyer_id: select.value || null }).eq('id', select.dataset.caseId);
-        await refreshAll();
-    });
-
-    adminCasesBody.addEventListener('click', async (e) => {
-        const btn = e.target.closest('.add-commission-btn');
-        if (!btn) return;
-        const lawyerId = btn.dataset.lawyerId;
-        if (!lawyerId) {
-            alert('Asigna primero un abogado al caso.');
-            return;
+        if (adminNameHeader) {
+            adminNameHeader.textContent = profile.full_name || 'Administrador';
         }
-        const agreedInput = prompt('Monto acordado del servicio (Bs.):');
-        const rateInput = prompt('Porcentaje de comisión (%):', '15');
-        const agreedAmount = parseFloat(agreedInput);
-        const commissionRate = parseFloat(rateInput);
-        if (Number.isNaN(agreedAmount) || Number.isNaN(commissionRate)) return;
-
-        await db.from('commissions').insert({
-            case_id: btn.dataset.caseId,
-            lawyer_id: lawyerId,
-            agreed_amount: agreedAmount,
-            commission_rate: commissionRate
-        });
-        await db.from('cases').update({ status: 'closed' }).eq('id', btn.dataset.caseId);
         await refreshAll();
-    });
-
-    adminCommissionsBody.addEventListener('click', async (e) => {
-        const btn = e.target.closest('.mark-paid-btn');
-        if (!btn) return;
-        await db.from('commissions').update({ status: 'paid' }).eq('id', btn.dataset.commissionId);
-        await refreshAll();
-    });
+    } catch (err) {
+        console.error('Error init admin:', err);
+        document.body.innerHTML = `<main style="padding:2rem;font-family:sans-serif;"><h2>Error de sesión o perfil</h2><p>${escapeHtml(err?.message || String(err))}</p><a href="../login.html">Volver al login</a></main>`;
+    }
 }
 
-logoutBtn.addEventListener('click', () => authService.signOut());
-init();
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}
