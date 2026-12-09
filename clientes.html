@@ -6,6 +6,59 @@
     <title>Clientes | Lago Azul Legal</title>
     <link rel="stylesheet" href="./assets/css/global.css">
     <link rel="stylesheet" href="./assets/css/marketplace.css">
+    <style>
+        .client-shell {
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .client-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 2.5rem;
+            align-items: start;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--hairline);
+        }
+
+        .client-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem 1.5rem;
+        }
+
+        .client-cases-list {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--hairline-strong);
+        }
+
+        .client-case-entry {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .client-case-title {
+            margin: 0.25rem 0;
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            font-weight: 400;
+        }
+
+        .client-case-meta {
+            margin: 0;
+            font-size: 0.86rem;
+            color: var(--ink-soft);
+        }
+
+        @media (max-width: 920px) {
+            .client-grid,
+            .client-form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
     <header class="topbar" id="topbar">
@@ -23,24 +76,24 @@
                 <a href="./clientes.html" class="link-infinite btn-primary">Clientes</a>
                 <a href="./especialistas.html" class="link-infinite">Especialistas</a>
                 <a href="./divisiones.html" class="link-infinite">Divisiones</a>
+                <a href="./para-abogados.html" class="link-infinite">Para abogados</a>
             </nav>
 
             <div class="topbar-actions">
-                <button type="button" id="openGeneralCaseBtn" class="btn btn-outline">Enviar consulta</button>
-                <a href="./login.html" class="btn btn-primary">Acceso abogados</a>
+                <a href="./especialistas.html" class="btn btn-outline">Elegir especialista</a>
+                <a href="./login.html" class="btn btn-primary">Iniciar sesión</a>
             </div>
         </div>
     </header>
 
     <main>
-        <section class="editorial-hero">
-            <span class="hero-eyebrow">Subpágina · Clientes</span>
-            <h1>Atención y orientación para <em>clientes</em></h1>
-            <p class="editorial-lead">Presenta tu consulta con claridad, revisa el paso a paso de atención o pasa directo al directorio de especialistas.</p>
+        <section class="editorial-hero" style="padding-bottom: 2.25rem;">
+            <span class="hero-eyebrow">Zona de Clientes · Orientación y Casos</span>
+            <h1>Atención legal <em>clara y directa</em></h1>
+            <p class="editorial-lead">Busca un abogado en el directorio o envía un caso general para que administración lo revise y asigne al especialista adecuado.</p>
             <div class="hero-links">
-                <button type="button" id="openClientCaseInline" class="link-infinite btn-primary">Registrar caso ahora</button>
-                <a href="./especialistas.html" class="link-infinite">Buscar especialista</a>
-                <a href="./index.html" class="link-infinite">Volver al inicio</a>
+                <a href="./especialistas.html" class="link-infinite btn-primary">Explorar especialistas</a>
+                <a href="#casoGeneralForm" class="link-infinite">Enviar caso general</a>
             </div>
         </section>
 
@@ -49,50 +102,110 @@
         </section>
 
         <div class="stage-deck">
-            <section class="editorial-section window-sheet is-open" data-window-sheet="clientes">
-                <div class="facet-bar">
-                    <span class="facet-badge">Subpágina · Clientes</span>
-                    <a href="./especialistas.html" class="link-infinite">Ir a especialistas</a>
-                </div>
-
+            <section class="editorial-section window-sheet is-open client-shell">
                 <div class="section-heading">
-                    <h2>Cómo atendemos tu consulta</h2>
-                    <span class="section-note">Ruta de cliente</span>
+                    <h2>Cómo funciona para clientes</h2>
+                    <span class="section-note">3 pasos simples</span>
                 </div>
 
                 <div class="editorial-columns">
                     <article class="editorial-item">
                         <div>
-                            <span class="item-index">01 · Registro</span>
-                            <h3>Envío de datos y resumen</h3>
-                            <p>Indica tu nombre, carnet de identidad, WhatsApp, ciudad del trámite y un resumen breve de lo ocurrido.</p>
+                            <span class="item-index">Paso 01 · Elección o caso general</span>
+                            <h3>Define tu necesidad</h3>
+                            <p>Elige un especialista verificado según materia y ciudad, o envía un caso general si aún no sabes qué abogado corresponde.</p>
                         </div>
                         <div>
-                            <button type="button" class="link-infinite" data-trigger-case>Abrir formulario de caso</button>
+                            <a href="./especialistas.html" class="link-infinite">Ir al directorio</a>
                         </div>
                     </article>
 
                     <article class="editorial-item">
                         <div>
-                            <span class="item-index">02 · Revisión</span>
-                            <h3>Clasificación jurídica</h3>
-                            <p>El caso se orienta según la especialidad requerida y la jurisdicción correspondiente.</p>
+                            <span class="item-index">Paso 02 · Asignación y seguimiento</span>
+                            <h3>Coordinación con respaldo</h3>
+                            <p>La solicitud queda registrada, se coordina la atención y se mantiene el seguimiento del estado de tu consulta.</p>
                         </div>
                         <div>
-                            <a href="./divisiones.html" class="link-infinite">Ver especialidades</a>
+                            <a href="./divisiones.html" class="link-infinite">Ver áreas jurídicas</a>
                         </div>
                     </article>
 
                     <article class="editorial-item">
                         <div>
-                            <span class="item-index">03 · Contacto</span>
-                            <h3>Coordinación directa</h3>
-                            <p>Un especialista de la red se comunica contigo para revisar alcances y pasos siguientes.</p>
+                            <span class="item-index">Paso 03 · Cierre y calificación</span>
+                            <h3>Resolución y reseña</h3>
+                            <p>Una vez concluido el servicio, puedes dejar tu calificación y comentario sobre la atención recibida.</p>
                         </div>
                         <div>
-                            <a href="./especialistas.html" class="link-infinite">Explorar especialistas</a>
+                            <a href="./login.html" class="link-infinite">Crear cuenta de cliente</a>
                         </div>
                     </article>
+                </div>
+
+                <div class="client-grid">
+                    <div>
+                        <div class="section-heading" style="margin-bottom: 1.25rem;">
+                            <h2>Enviar un caso general</h2>
+                            <span class="section-note">Asignación asistida</span>
+                        </div>
+
+                        <div id="clientCaseAlert" class="alert"></div>
+
+                        <form id="casoGeneralForm">
+                            <div class="client-form-grid">
+                                <div class="form-group">
+                                    <label for="genClientName">Nombre completo</label>
+                                    <input type="text" id="genClientName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="genClientCi">Carnet de Identidad (CI)</label>
+                                    <input type="text" id="genClientCi" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="genClientWhatsapp">Teléfono / WhatsApp</label>
+                                    <input type="tel" id="genClientWhatsapp" class="form-control" placeholder="Ej. 71234567" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="genCity">Ciudad del trámite</label>
+                                    <select id="genCity" class="form-control" required>
+                                        <option value="La Paz">La Paz</option>
+                                        <option value="El Alto">El Alto</option>
+                                        <option value="Santa Cruz">Santa Cruz</option>
+                                        <option value="Cochabamba">Cochabamba</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="genSpecialty">Especialidad estimada</label>
+                                <select id="genSpecialty" class="form-control" required>
+                                    <option value="Por determinar con administración">Aún no estoy seguro (que evalúe administración)</option>
+                                    <option value="Civil">Derecho Civil</option>
+                                    <option value="Penal">Derecho Penal</option>
+                                    <option value="Familiar">Derecho Familiar</option>
+                                    <option value="Laboral">Derecho Laboral</option>
+                                    <option value="Migratorio">Derecho Migratorio</option>
+                                    <option value="Comercial">Derecho Comercial</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="genSummary">Resumen de tu situación o consulta</label>
+                                <textarea id="genSummary" rows="4" class="form-control" placeholder="Describe brevemente qué ocurrió, en qué etapa se encuentra y qué orientación necesitas." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Registrar caso general</button>
+                        </form>
+                    </div>
+
+                    <div>
+                        <div class="section-heading" style="margin-bottom: 1.25rem;">
+                            <h2>Mis consultas recientes</h2>
+                            <span class="section-note">Seguimiento local</span>
+                        </div>
+                        <div class="client-cases-list" id="clientCasesList"></div>
+                    </div>
                 </div>
             </section>
         </div>
@@ -104,122 +217,94 @@
             <a href="./clientes.html">Clientes</a>
             <a href="./especialistas.html">Especialistas</a>
             <a href="./divisiones.html">Divisiones</a>
+            <a href="./para-abogados.html">Para abogados</a>
             <a href="./login.html">Portal</a>
         </nav>
-        <p class="footer-contact">Lago Azul Legal · Subpágina de Clientes</p>
+        <p class="footer-contact">Lago Azul Legal · Atención y Seguimiento a Clientes</p>
         <p class="footer-copy">La Paz · El Alto · Santa Cruz · Cochabamba</p>
     </footer>
 
-    <div id="caseModal" class="modal-backdrop">
-        <div class="modal-panel">
-            <div class="modal-header">
-                <h3 id="modalTitle">Solicitar consulta</h3>
-                <button type="button" id="closeModalBtn" class="close-btn">&times;</button>
-            </div>
-            <div id="modalAlert" class="alert"></div>
-            <form id="caseForm">
-                <input type="hidden" id="selectedLawyerId">
-                <div class="form-group">
-                    <label for="clientName">Nombre completo</label>
-                    <input type="text" id="clientName" class="form-control" required>
-                </div>
-                <div class="form-group">
-                    <label for="clientCi">Carnet de Identidad (CI)</label>
-                    <input type="text" id="clientCi" class="form-control" required>
-                </div>
-                <div class="form-group">
-                    <label for="clientWhatsapp">WhatsApp</label>
-                    <input type="tel" id="clientWhatsapp" class="form-control" placeholder="Ej. 71234567" required>
-                </div>
-                <div class="form-group">
-                    <label for="caseSpecialty">Especialidad requerida</label>
-                    <select id="caseSpecialty" class="form-control" required>
-                        <option value="Civil">Derecho Civil</option>
-                        <option value="Penal">Derecho Penal</option>
-                        <option value="Familiar">Derecho Familiar</option>
-                        <option value="Laboral">Derecho Laboral</option>
-                        <option value="Migratorio">Derecho Migratorio</option>
-                        <option value="Comercial">Derecho Comercial</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="caseCity">Ciudad del trámite</label>
-                    <select id="caseCity" class="form-control" required>
-                        <option value="La Paz">La Paz</option>
-                        <option value="El Alto">El Alto</option>
-                        <option value="Santa Cruz">Santa Cruz</option>
-                        <option value="Cochabamba">Cochabamba</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="caseDescription">Resumen breve del caso</label>
-                    <textarea id="caseDescription" rows="3" class="form-control" required></textarea>
-                </div>
-                <button type="submit" id="submitCaseBtn" class="btn btn-primary" style="width: 100%; justify-content: center;">Enviar solicitud</button>
-            </form>
-        </div>
-    </div>
-
-    <script type="module">
-        import { caseService } from './assets/js/services/caseService.js';
-
+    <script>
         const topbar = document.getElementById('topbar');
         const menuToggle = document.getElementById('menuToggle');
         if (menuToggle && topbar) {
             menuToggle.addEventListener('click', () => topbar.classList.toggle('menu-open'));
         }
 
-        const caseModal = document.getElementById('caseModal');
-        const modalAlert = document.getElementById('modalAlert');
-        const caseForm = document.getElementById('caseForm');
-        const submitCaseBtn = document.getElementById('submitCaseBtn');
+        const CLIENT_CASES_KEY = 'lagoAzulClientCasesStore';
 
-        function openCaseModal() {
-            modalAlert.className = 'alert';
-            modalAlert.textContent = '';
-            caseForm.reset();
-            caseModal.classList.add('active');
-        }
-
-        function closeCaseModal() {
-            caseModal.classList.remove('active');
-        }
-
-        document.getElementById('openGeneralCaseBtn')?.addEventListener('click', openCaseModal);
-        document.getElementById('openClientCaseInline')?.addEventListener('click', openCaseModal);
-        document.querySelectorAll('[data-trigger-case]').forEach((btn) => {
-            btn.addEventListener('click', openCaseModal);
-        });
-        document.getElementById('closeModalBtn')?.addEventListener('click', closeCaseModal);
-        caseModal?.addEventListener('click', (e) => {
-            if (e.target === caseModal) closeCaseModal();
-        });
-
-        caseForm?.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            submitCaseBtn.disabled = true;
-            submitCaseBtn.textContent = 'Enviando...';
+        function readCases() {
             try {
-                await caseService.submitCase({
-                    fullName: document.getElementById('clientName').value,
-                    ci: document.getElementById('clientCi').value,
-                    whatsapp: document.getElementById('clientWhatsapp').value,
-                    lawyerId: null,
-                    specialty: document.getElementById('caseSpecialty').value,
-                    city: document.getElementById('caseCity').value,
-                    description: document.getElementById('caseDescription').value
-                });
-                modalAlert.className = 'alert alert-success';
-                modalAlert.textContent = 'Solicitud registrada correctamente. Un especialista se contactará por WhatsApp.';
-                caseForm.reset();
-            } catch (error) {
-                modalAlert.className = 'alert alert-error';
-                modalAlert.textContent = 'No se pudo registrar la solicitud. Verifica tus datos e intenta nuevamente.';
-            } finally {
-                submitCaseBtn.disabled = false;
-                submitCaseBtn.textContent = 'Enviar solicitud';
+                const raw = localStorage.getItem(CLIENT_CASES_KEY);
+                return raw ? JSON.parse(raw) : [
+                    {
+                        code: 'CAS-1024',
+                        clientName: 'Ejemplo de seguimiento',
+                        specialty: 'Civil',
+                        city: 'La Paz',
+                        status: 'En revisión con administración',
+                        summary: 'Consulta sobre revisión de documento contractual y plazos.'
+                    }
+                ];
+            } catch {
+                return [];
             }
+        }
+
+        function writeCases(list) {
+            localStorage.setItem(CLIENT_CASES_KEY, JSON.stringify(list));
+        }
+
+        function renderClientCases() {
+            const list = readCases();
+            const container = document.getElementById('clientCasesList');
+            if (!list.length) {
+                container.innerHTML = `<p style="color: var(--ink-soft);">Aún no registraste consultas desde este navegador.</p>`;
+                return;
+            }
+
+            container.innerHTML = list.map((item) => `
+                <article class="client-case-entry">
+                    <span class="item-index">${item.code} · ${item.status}</span>
+                    <h3 class="client-case-title">${item.specialty} · ${item.city}</h3>
+                    <p class="client-case-meta">${item.summary}</p>
+                </article>
+            `).join('');
+        }
+
+        document.getElementById('casoGeneralForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const clientName = document.getElementById('genClientName').value.trim();
+            const ci = document.getElementById('genClientCi').value.trim();
+            const whatsapp = document.getElementById('genClientWhatsapp').value.trim();
+            const city = document.getElementById('genCity').value;
+            const specialty = document.getElementById('genSpecialty').value;
+            const summary = document.getElementById('genSummary').value.trim();
+
+            const list = readCases();
+            const code = `CAS-${Date.now().toString().slice(-4)}`;
+            list.unshift({
+                code,
+                clientName,
+                ci,
+                whatsapp,
+                city,
+                specialty,
+                summary,
+                status: 'Nuevo · En revisión por administración',
+                createdAt: new Date().toISOString()
+            });
+            writeCases(list);
+
+            const alertBox = document.getElementById('clientCaseAlert');
+            alertBox.className = 'alert alert-success';
+            alertBox.textContent = `Consulta ${code} registrada. Administración revisará tu caso para asignarlo.`;
+
+            e.target.reset();
+            renderClientCases();
         });
+
+        renderClientCases();
     </script>
 </body>
 </html>
