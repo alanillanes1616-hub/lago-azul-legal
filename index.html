@@ -37,144 +37,162 @@
             <h1>Respaldo legal claro para <em>cada caso</em></h1>
             <p class="editorial-lead">Conecta directamente con especialistas verificados por materia y ciudad, o presenta tu consulta para recibir orientación inmediata.</p>
             <div class="hero-links">
-                <a href="#abogados" class="link-infinite btn-primary" data-open-window="abogados">Explorar especialistas</a>
-                <a href="#clientes" class="link-infinite" data-open-window="clientes">Cómo funciona</a>
-                <a href="./login.html" class="link-infinite">Portal profesional</a>
+                <a href="#abogados" class="link-infinite btn-primary" data-open-window="abogados">Abrir especialistas</a>
+                <a href="#clientes" class="link-infinite" data-open-window="clientes">Abrir clientes</a>
+                <a href="#divisiones" class="link-infinite" data-open-window="divisiones">Abrir divisiones</a>
             </div>
+        </section>
+
+        <section class="visual-strip strip-despacho-1">
+            <a href="#abogados" class="strip-label" data-open-window="abogados">Entrar a especialistas</a>
         </section>
 
         <div class="view-switcher">
-            <div class="view-tabs" role="tablist" aria-label="Vistas de la página">
-                <button type="button" class="view-tab is-active" data-open-window="abogados">Ventana · Especialistas</button>
-                <button type="button" class="view-tab" data-open-window="clientes">Ventana · Clientes</button>
-                <button type="button" class="view-tab" data-open-window="divisiones">Ventana · Divisiones</button>
+            <div class="view-tabs" role="tablist" aria-label="Facetas de la página">
+                <button type="button" class="view-tab is-active" data-open-window="abogados">Especialistas</button>
+                <button type="button" class="view-tab" data-open-window="clientes">Clientes</button>
+                <button type="button" class="view-tab" data-open-window="divisiones">Divisiones</button>
+                <button type="button" class="view-tab" data-open-window="todas">Ver todo</button>
             </div>
-            <span class="section-note" id="activeWindowLabel">Vista activa · Especialistas</span>
+            <span class="section-note" id="activeWindowLabel">Faceta abierta · Especialistas</span>
         </div>
 
-        <section class="visual-strip strip-despacho-1">
-            <a href="#abogados" class="strip-label" data-open-window="abogados">Directorio de abogados</a>
-        </section>
-
-        <section id="abogados" class="editorial-section window-sheet is-focused" data-window-sheet="abogados">
-            <div class="section-heading">
-                <h2>Especialistas disponibles</h2>
-                <span id="resultsCount" class="section-note">Cargando...</span>
-            </div>
-
-            <form id="filterForm" class="minimal-filter">
-                <div class="form-group">
-                    <label for="filterSpecialty">Especialidad</label>
-                    <select id="filterSpecialty" class="form-control">
-                        <option value="">Todas las especialidades</option>
-                        <option value="Civil">Derecho Civil</option>
-                        <option value="Penal">Derecho Penal</option>
-                        <option value="Familiar">Derecho Familiar</option>
-                        <option value="Laboral">Derecho Laboral</option>
-                        <option value="Migratorio">Derecho Migratorio</option>
-                        <option value="Comercial">Derecho Comercial</option>
-                    </select>
+        <div class="stage-deck" id="facetStage">
+            <section id="abogados" class="editorial-section window-sheet is-open" data-window-sheet="abogados">
+                <div class="facet-bar">
+                    <span class="facet-badge">Faceta · Especialistas</span>
+                    <button type="button" class="link-infinite" data-open-window="clientes">Ir a clientes</button>
                 </div>
-                <div class="form-group">
-                    <label for="filterCity">Ciudad</label>
-                    <select id="filterCity" class="form-control">
-                        <option value="">Todas las ciudades</option>
-                        <option value="La Paz">La Paz</option>
-                        <option value="El Alto">El Alto</option>
-                        <option value="Santa Cruz">Santa Cruz</option>
-                        <option value="Cochabamba">Cochabamba</option>
-                    </select>
+
+                <div class="section-heading">
+                    <h2>Especialistas disponibles</h2>
+                    <span id="resultsCount" class="section-note">Cargando...</span>
                 </div>
-                <button type="submit" class="btn btn-primary">Filtrar</button>
-            </form>
 
-            <div id="lawyersGrid" class="lawyers-grid"></div>
-        </section>
+                <form id="filterForm" class="minimal-filter">
+                    <div class="form-group">
+                        <label for="filterSpecialty">Especialidad</label>
+                        <select id="filterSpecialty" class="form-control">
+                            <option value="">Todas las especialidades</option>
+                            <option value="Civil">Derecho Civil</option>
+                            <option value="Penal">Derecho Penal</option>
+                            <option value="Familiar">Derecho Familiar</option>
+                            <option value="Laboral">Derecho Laboral</option>
+                            <option value="Migratorio">Derecho Migratorio</option>
+                            <option value="Comercial">Derecho Comercial</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filterCity">Ciudad</label>
+                        <select id="filterCity" class="form-control">
+                            <option value="">Todas las ciudades</option>
+                            <option value="La Paz">La Paz</option>
+                            <option value="El Alto">El Alto</option>
+                            <option value="Santa Cruz">Santa Cruz</option>
+                            <option value="Cochabamba">Cochabamba</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Filtrar</button>
+                </form>
 
-        <section id="clientes" class="editorial-section window-sheet" data-window-sheet="clientes">
-            <div class="section-heading">
-                <h2>Atención al cliente</h2>
-                <span class="section-note">Proceso directo</span>
-            </div>
-            <div class="editorial-columns">
-                <article class="editorial-item">
-                    <div>
-                        <span class="item-index">01 · Consulta</span>
-                        <h3>Describe tu situación</h3>
-                        <p>Selecciona un especialista según tu ciudad y materia o envía un resumen breve de tu caso.</p>
-                    </div>
-                    <div>
-                        <a href="#abogados" class="link-infinite" data-open-window="abogados">Buscar especialista</a>
-                    </div>
-                </article>
+                <div id="lawyersGrid" class="lawyers-grid"></div>
+            </section>
 
-                <article class="editorial-item">
-                    <div>
-                        <span class="item-index">02 · Evaluación</span>
-                        <h3>Revisión jurídica</h3>
-                        <p>Un abogado habilitado analiza los antecedentes y define la ruta legal adecuada.</p>
-                    </div>
-                    <div>
-                        <a href="#divisiones" class="link-infinite" data-open-window="divisiones">Ver áreas</a>
-                    </div>
-                </article>
+            <section id="clientes" class="editorial-section window-sheet" data-window-sheet="clientes">
+                <div class="facet-bar">
+                    <span class="facet-badge">Faceta · Clientes</span>
+                    <button type="button" class="link-infinite" data-open-window="abogados">Ver especialistas</button>
+                </div>
 
-                <article class="editorial-item">
-                    <div>
-                        <span class="item-index">03 · Seguimiento</span>
-                        <h3>Contacto y respaldo</h3>
-                        <p>Coordina atención directa por WhatsApp con trazabilidad clara en cada etapa.</p>
-                    </div>
-                    <div>
-                        <a href="./login.html" class="link-infinite">Portal abogados</a>
-                    </div>
-                </article>
-            </div>
-        </section>
+                <div class="section-heading">
+                    <h2>Atención al cliente</h2>
+                    <span class="section-note">Proceso directo</span>
+                </div>
+                <div class="editorial-columns">
+                    <article class="editorial-item">
+                        <div>
+                            <span class="item-index">01 · Consulta</span>
+                            <h3>Describe tu situación</h3>
+                            <p>Selecciona un especialista según tu ciudad y materia o envía un resumen breve de tu caso.</p>
+                        </div>
+                        <div>
+                            <a href="#abogados" class="link-infinite" data-open-window="abogados">Buscar especialista</a>
+                        </div>
+                    </article>
+
+                    <article class="editorial-item">
+                        <div>
+                            <span class="item-index">02 · Evaluación</span>
+                            <h3>Revisión jurídica</h3>
+                            <p>Un abogado habilitado analiza los antecedentes y define la ruta legal adecuada.</p>
+                        </div>
+                        <div>
+                            <a href="#divisiones" class="link-infinite" data-open-window="divisiones">Ver divisiones</a>
+                        </div>
+                    </article>
+
+                    <article class="editorial-item">
+                        <div>
+                            <span class="item-index">03 · Seguimiento</span>
+                            <h3>Contacto y respaldo</h3>
+                            <p>Coordina atención directa por WhatsApp con trazabilidad clara en cada etapa.</p>
+                        </div>
+                        <div>
+                            <a href="./login.html" class="link-infinite">Portal abogados</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="divisiones" class="editorial-section window-sheet" data-window-sheet="divisiones">
+                <div class="facet-bar">
+                    <span class="facet-badge">Faceta · Divisiones</span>
+                    <button type="button" class="link-infinite" data-open-window="abogados">Volver a especialistas</button>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Divisiones y accesos</h2>
+                    <span class="section-note">Plataforma integral</span>
+                </div>
+                <div class="editorial-columns">
+                    <article class="editorial-item">
+                        <div>
+                            <span class="item-index">Clientes</span>
+                            <h3>Orientación y trámites</h3>
+                            <p>Derecho civil, familiar, laboral, penal, comercial y migratorio en un solo entorno.</p>
+                        </div>
+                        <div>
+                            <a href="#abogados" class="link-infinite" data-open-window="abogados">Consultar ahora</a>
+                        </div>
+                    </article>
+
+                    <article class="editorial-item">
+                        <div>
+                            <span class="item-index">Abogados</span>
+                            <h3>Gestión profesional</h3>
+                            <p>Ingresa con tu cuenta para revisar consultas asignadas y administrar tu perfil.</p>
+                        </div>
+                        <div>
+                            <a href="./login.html" class="link-infinite">Entrar al portal</a>
+                        </div>
+                    </article>
+
+                    <article class="editorial-item">
+                        <div>
+                            <span class="item-index">Administración</span>
+                            <h3>Control y supervisión</h3>
+                            <p>Aprobación de especialistas, seguimiento de casos y control operativo.</p>
+                        </div>
+                        <div>
+                            <a href="./dashboard/admin.html" class="link-infinite">Abrir panel</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
 
         <section class="visual-strip strip-despacho-2">
             <a href="./login.html" class="strip-label">Espacio de abogados</a>
-        </section>
-
-        <section id="divisiones" class="editorial-section window-sheet" data-window-sheet="divisiones">
-            <div class="section-heading">
-                <h2>Divisiones y accesos</h2>
-                <span class="section-note">Plataforma integral</span>
-            </div>
-            <div class="editorial-columns">
-                <article class="editorial-item">
-                    <div>
-                        <span class="item-index">Clientes</span>
-                        <h3>Orientación y trámites</h3>
-                        <p>Derecho civil, familiar, laboral, penal, comercial y migratorio en un solo entorno.</p>
-                    </div>
-                    <div>
-                        <a href="#abogados" class="link-infinite" data-open-window="abogados">Consultar ahora</a>
-                    </div>
-                </article>
-
-                <article class="editorial-item">
-                    <div>
-                        <span class="item-index">Abogados</span>
-                        <h3>Gestión profesional</h3>
-                        <p>Ingresa con tu cuenta para revisar consultas asignadas y administrar tu perfil.</p>
-                    </div>
-                    <div>
-                        <a href="./login.html" class="link-infinite">Entrar al portal</a>
-                    </div>
-                </article>
-
-                <article class="editorial-item">
-                    <div>
-                        <span class="item-index">Administración</span>
-                        <h3>Control y supervisión</h3>
-                        <p>Aprobación de especialistas, seguimiento de casos y control operativo.</p>
-                    </div>
-                    <div>
-                        <a href="./dashboard/admin.html" class="link-infinite">Abrir panel</a>
-                    </div>
-                </article>
-            </div>
         </section>
     </main>
 
@@ -182,7 +200,8 @@
         <nav class="footer-links">
             <a href="./index.html">Inicio</a>
             <a href="#clientes" data-open-window="clientes">Clientes</a>
-            <a href="#abogados" data-open-window="abogados">Abogados</a>
+            <a href="#abogados" data-open-window="abogados">Especialistas</a>
+            <a href="#divisiones" data-open-window="divisiones">Divisiones</a>
             <a href="./login.html">Portal</a>
             <a href="./dashboard/admin.html">Administración</a>
         </nav>
@@ -249,24 +268,29 @@
             });
         }
 
-        const windowLabels = {
-            abogados: 'Vista activa · Especialistas',
-            clientes: 'Vista activa · Clientes',
-            divisiones: 'Vista activa · Divisiones'
+        const facetLabels = {
+            abogados: 'Faceta abierta · Especialistas',
+            clientes: 'Faceta abierta · Clientes',
+            divisiones: 'Faceta abierta · Divisiones',
+            todas: 'Faceta abierta · Todas las vistas'
         };
 
-        function focusWindowSheet(key) {
+        function openFacetWindow(key, shouldScroll = true) {
             const sheets = document.querySelectorAll('[data-window-sheet]');
             const tabs = document.querySelectorAll('.view-tab[data-open-window]');
             const label = document.getElementById('activeWindowLabel');
-            let target = null;
+            const deck = document.getElementById('facetStage');
+            let firstMatch = null;
 
             sheets.forEach((sheet) => {
-                const match = sheet.getAttribute('data-window-sheet') === key;
-                sheet.classList.toggle('is-focused', match);
-                sheet.classList.remove('is-entering');
-                if (match) {
-                    target = sheet;
+                const sheetKey = sheet.getAttribute('data-window-sheet');
+                const show = key === 'todas' || sheetKey === key;
+                sheet.classList.remove('is-open');
+                if (show) {
+                    sheet.classList.add('is-open');
+                    if (!firstMatch) {
+                        firstMatch = sheet;
+                    }
                 }
             });
 
@@ -274,14 +298,13 @@
                 tab.classList.toggle('is-active', tab.getAttribute('data-open-window') === key);
             });
 
-            if (label && windowLabels[key]) {
-                label.textContent = windowLabels[key];
+            if (label && facetLabels[key]) {
+                label.textContent = facetLabels[key];
             }
 
-            if (target) {
-                void target.offsetWidth;
-                target.classList.add('is-entering');
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (shouldScroll && (firstMatch || deck)) {
+                const target = firstMatch || deck;
+                target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
 
             if (topbar) {
@@ -296,7 +319,7 @@
                 if (el.tagName === 'A') {
                     e.preventDefault();
                 }
-                focusWindowSheet(key);
+                openFacetWindow(key, true);
             });
         });
     </script>

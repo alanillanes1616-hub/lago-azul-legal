@@ -51,7 +51,7 @@
 .view-switcher {
     max-width: 1380px;
     margin: 0 auto;
-    padding: 0 2.25rem 2.5rem;
+    padding: 0 2.25rem 2.2rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -109,26 +109,26 @@
 .visual-strip {
     position: relative;
     width: 100%;
-    min-height: 290px;
+    min-height: 310px;
     display: flex;
     align-items: flex-end;
     justify-content: flex-end;
     padding: 2.25rem 3rem;
     background-size: cover;
-    background-position: center;
+    background-position: center 55%;
     overflow: hidden;
 }
 
 .strip-despacho-1 {
     background-image:
         linear-gradient(180deg, rgba(24, 22, 20, 0.08), rgba(24, 22, 20, 0.42)),
-        url("../img/despacho.jpg");
+        url("../img/despacho%202.png");
 }
 
 .strip-despacho-2 {
     background-image:
         linear-gradient(180deg, rgba(31, 45, 22, 0.12), rgba(31, 45, 22, 0.48)),
-        url("../img/despacho-2.png");
+        url("../img/despacho%202.png");
 }
 
 .strip-label {
@@ -150,35 +150,64 @@
     transform: translateY(-3px);
 }
 
-.editorial-section {
+.stage-deck {
     max-width: 1380px;
     margin: 0 auto;
-    padding: 4.2rem 2.25rem;
-    border-bottom: 1px solid var(--hairline);
+    padding: 3rem 2.25rem 4.5rem;
 }
 
-.window-sheet {
-    position: relative;
-    transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+.editorial-section {
+    display: none;
+    padding: 3rem 2.5rem;
+    background: var(--canvas-warm);
+    border: 1px solid var(--hairline-strong);
+    border-top: 3px solid var(--terra);
+    box-shadow: 0 24px 60px rgba(24, 22, 20, 0.09);
 }
 
-.window-sheet.is-focused {
-    background: linear-gradient(180deg, rgba(181, 81, 25, 0.045), transparent 65%);
+.window-sheet.is-open {
+    display: block;
+    animation: facetOpen 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes sheetReveal {
+.window-sheet[data-window-sheet="clientes"].is-open {
+    border-top-color: var(--olive);
+    background: linear-gradient(180deg, rgba(84, 94, 69, 0.06), var(--canvas-warm) 35%);
+}
+
+.window-sheet[data-window-sheet="divisiones"].is-open {
+    border-top-color: var(--forest);
+    background: linear-gradient(180deg, rgba(31, 45, 22, 0.06), var(--canvas-warm) 35%);
+}
+
+@keyframes facetOpen {
     from {
-        opacity: 0.35;
-        transform: translateY(14px);
+        opacity: 0;
+        transform: translateY(18px) scale(0.992);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
     }
 }
 
-.window-sheet.is-entering {
-    animation: sheetReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+.facet-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.1rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.facet-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terra-deep);
 }
 
 .section-heading {
@@ -187,7 +216,7 @@
     justify-content: space-between;
     gap: 1.5rem;
     flex-wrap: wrap;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2.25rem;
 }
 
 .section-heading h2 {
@@ -403,18 +432,20 @@
         padding: 3.5rem 1.25rem 3rem;
     }
 
-    .view-switcher {
-        padding: 0 1.25rem 1.8rem;
+    .view-switcher,
+    .stage-deck {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .editorial-section {
+        padding: 2rem 1.25rem;
     }
 
     .visual-strip {
         min-height: 220px;
         padding: 1.25rem;
         justify-content: center;
-    }
-
-    .editorial-section {
-        padding: 3rem 1.25rem;
     }
 
     .minimal-filter,
