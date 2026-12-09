@@ -1,5 +1,6 @@
 import { lawyerService } from '../services/lawyerService.js';
 import { caseService } from '../services/caseService.js';
+import { escapeHtml } from '../core/formatters.js';
 
 const lawyersGrid = document.getElementById('lawyersGrid');
 const resultsCount = document.getElementById('resultsCount');
@@ -24,27 +25,37 @@ function renderLawyers(lawyers) {
         return;
     }
 
-    lawyersGrid.innerHTML = lawyers.map((lawyer) => `
-        <article class="lawyer-card">
-            <div>
-                <div class="lawyer-card-header">
-                    <div>
-                        <h3 class="lawyer-name">${lawyer.full_name}</h3>
-                        <p class="lawyer-meta">${lawyer.city} &middot; ${lawyer.years_experience} años exp.</p>
+    lawyersGrid.innerHTML = lawyers.map((lawyer) => {
+        const safeId = escapeHtml(lawyer.id);
+        const safeName = escapeHtml(lawyer.full_name);
+        const safeCity = escapeHtml(lawyer.city);
+        const safeYears = Number(lawyer.years_experience) || 0;
+        const safeRating = Number(lawyer.rating || 5).toFixed(1);
+        const safeBio = escapeHtml(lawyer.bio || 'Especialista disponible para asesoría y patrocinio legal.');
+        const specialties = Array.isArray(lawyer.specialties) ? lawyer.specialties : [];
+
+        return `
+            <article class="lawyer-card">
+                <div>
+                    <div class="lawyer-card-header">
+                        <div>
+                            <h3 class="lawyer-name">${safeName}</h3>
+                            <p class="lawyer-meta">${safeCity} &middot; ${safeYears} años exp.</p>
+                        </div>
+                        <span class="rating-badge">${safeRating}</span>
                     </div>
-                    <span class="rating-badge">${Number(lawyer.rating).toFixed(1)}</span>
+                    <div class="tags-list">
+                        ${specialties.map((spec) => `<span class="tag">${escapeHtml(spec)}</span>`).join('')}
+                    </div>
+                    <p class="lawyer-bio">${safeBio}</p>
                 </div>
-                <div class="tags-list">
-                    ${lawyer.specialties.map((spec) => `<span class="tag">${spec}</span>`).join('')}
+                <div class="card-actions">
+                    <a href="./lawyer.html?id=${encodeURIComponent(lawyer.id)}" class="btn btn-outline">Ver perfil</a>
+                    <button type="button" class="btn btn-primary" data-consult-id="${safeId}" data-consult-name="${safeName}">Consultar</button>
                 </div>
-                <p class="lawyer-bio">${lawyer.bio || 'Especialista disponible para asesoría y patrocinio legal.'}</p>
-            </div>
-            <div class="card-actions">
-                <a href="./lawyer.html?id=${lawyer.id}" class="btn btn-outline">Ver perfil</a>
-                <button type="button" class="btn btn-primary" data-consult-id="${lawyer.id}" data-consult-name="${lawyer.full_name}">Consultar</button>
-            </div>
-        </article>
-    `).join('');
+            </article>
+        `;
+    }).join('');
 }
 
 async function loadLawyers() {
@@ -120,3 +131,4 @@ caseForm.addEventListener('submit', async (e) => {
 });
 
 loadLawyers();
+

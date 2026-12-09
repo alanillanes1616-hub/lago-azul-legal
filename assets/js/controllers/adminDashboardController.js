@@ -1,5 +1,6 @@
 import { db } from '../core/supabase.js';
 import { authService } from '../core/auth.js';
+import { escapeHtml, normalizeBoliviaPhone, formatCurrencyBOB } from '../core/formatters.js';
 
 const adminNameHeader = document.getElementById('adminNameHeader');
 const logoutBtn = document.getElementById('logoutBtn');
@@ -50,21 +51,24 @@ function renderLawyers(lawyers) {
         return;
     }
 
-    adminLawyersBody.innerHTML = lawyers.map((lawyer) => `
-        <tr>
-            <td><strong>${lawyer.full_name}</strong><br><small>CI: ${lawyer.ci}</small></td>
-            <td>${lawyer.city}<br><small>Mat: ${lawyer.bar_registration}</small></td>
-            <td>${(lawyer.specialties || []).join(', ')}</td>
-            <td><span class="badge badge-${lawyer.status}">${lawyer.status}</span></td>
-            <td>
-                <select class="form-control lawyer-status-select" data-lawyer-id="${lawyer.id}">
-                    <option value="pending" ${lawyer.status === 'pending' ? 'selected' : ''}>Pendiente</option>
-                    <option value="approved" ${lawyer.status === 'approved' ? 'selected' : ''}>Aprobado</option>
-                    <option value="suspended" ${lawyer.status === 'suspended' ? 'selected' : ''}>Suspendido</option>
-                </select>
-            </td>
-        </tr>
-    `).join('');
+    adminLawyersBody.innerHTML = lawyers.map((lawyer) => {
+        const specs = Array.isArray(lawyer.specialties) ? lawyer.specialties.map((s) => escapeHtml(s)).join(', ') : '';
+        return `
+            <tr>
+                <td><strong>${escapeHtml(lawyer.full_name)}</strong><br><small>CI: ${escapeHtml(lawyer.ci)}</small></td>
+                <td>${escapeHtml(lawyer.city)}<br><small>Mat: ${escapeHtml(lawyer.bar_registration)}</small></td>
+                <td>${specs}</td>
+                <td><span class="badge badge-${escapeHtml(lawyer.status)}">${escapeHtml(lawyer.status)}</span></td>
+                <td>
+                    <select class="form-control lawyer-status-select" data-lawyer-id="${escapeHtml(lawyer.id)}">
+                        <option value="pending" ${lawyer.status === 'pending' ? 'selected' : ''}>Pendiente</option>
+                        <option value="approved" ${lawyer.status === 'approved' ? 'selected' : ''}>Aprobado</option>
+                        <option value="suspended" ${lawyer.status === 'suspended' ? 'selected' : ''}>Suspendido</option>
+                    </select>
+                </td>
+            </tr>
+        `;
+    }).join('');
 }
 
 function renderCases(cases) {
@@ -78,25 +82,25 @@ function renderCases(cases) {
     const approvedLawyers = lawyersCache.filter((l) => l.status === 'approved');
 
     adminCasesBody.innerHTML = cases.map((item) => {
-        const phone = item.clients?.whatsapp || '';
+        const phone = normalizeBoliviaPhone(item.clients?.whatsapp || '');
         const optionsHtml = [
             '<option value="">Sin asignar</option>',
-            ...approvedLawyers.map((l) => `<option value="${l.id}" ${item.lawyer_id === l.id ? 'selected' : ''}>${l.full_name}</option>`)
+            ...approvedLawyers.map((l) => `<option value="${escapeHtml(l.id)}" ${item.lawyer_id === l.id ? 'selected' : ''}>${escapeHtml(l.full_name)}</option>`)
         ].join('');
 
         return `
             <tr>
-                <td><strong>${item.clients?.full_name || '-'}</strong><br><small>CI: ${item.clients?.ci || '-'}</small></td>
+                <td><strong>${escapeHtml(item.clients?.full_name || '-')}</strong><br><small>CI: ${escapeHtml(item.clients?.ci || '-')}</small></td>
                 <td>${phone ? `<a href="https://wa.me/${phone}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp</a>` : '-'}</td>
-                <td>${item.specialty} &middot; ${item.city}</td>
+                <td>${escapeHtml(item.specialty)} &middot; ${escapeHtml(item.city)}</td>
                 <td>
-                    <select class="form-control assign-lawyer-select" data-case-id="${item.id}">
+                    <select class="form-control assign-lawyer-select" data-case-id="${escapeHtml(item.id)}">
                         ${optionsHtml}
                     </select>
                 </td>
-                <td><span class="badge badge-${item.status}">${item.status}</span></td>
+                <td><span class="badge badge-${escapeHtml(item.status)}">${escapeHtml(item.status)}</span></td>
                 <td>
-                    <button type="button" class="btn btn-primary add-commission-btn" data-case-id="${item.id}" data-lawyer-id="${item.lawyer_id || ''}">+ Comisión</button>
+                    <button type="button" class="btn btn-primary add-commission-btn" data-case-id="${escapeHtml(item.id)}" data-lawyer-id="${escapeHtml(item.lawyer_id || '')}">+ Comisión</button>
                 </td>
             </tr>
         `;
@@ -112,8 +116,8 @@ function renderCommissions(commissions) {
         .filter((c) => c.status === 'paid')
         .reduce((acc, c) => acc + Number(c.commission_amount || 0), 0);
 
-    pendingCommissionStat.textContent = `Bs. ${pendingSum.toFixed(2)}`;
-    paidCommissionStat.textContent = `Bs. ${paidSum.toFixed(2)}`;
+    pendingCommissionStat.textContent = formatCurrencyBOB(pendingSum);
+    paidCommissionStat.textContent = formatCurrencyBOB(paidSum);
 
     if (!commissions.length) {
         adminCommissionsBody.innerHTML = '<tr><td colspan="6">No hay comisiones registradas.</td></tr>';
@@ -122,14 +126,14 @@ function renderCommissions(commissions) {
 
     adminCommissionsBody.innerHTML = commissions.map((row) => `
         <tr>
-            <td>${row.lawyers?.full_name || '-'}</td>
-            <td>${row.cases?.clients?.full_name || '-'}</td>
-            <td>Bs. ${Number(row.agreed_amount).toFixed(2)} (${row.commission_rate}%)</td>
-            <td><strong>Bs. ${Number(row.commission_amount).toFixed(2)}</strong></td>
-            <td><span class="badge badge-${row.status}">${row.status === 'paid' ? 'Pagada' : 'Pendiente'}</span></td>
+            <td>${escapeHtml(row.lawyers?.full_name || '-')}</td>
+            <td>${escapeHtml(row.cases?.clients?.full_name || '-')}</td>
+            <td>${formatCurrencyBOB(row.agreed_amount)} (${Number(row.commission_rate)}%)</td>
+            <td><strong>${formatCurrencyBOB(row.commission_amount)}</strong></td>
+            <td><span class="badge badge-${escapeHtml(row.status)}">${row.status === 'paid' ? 'Pagada' : 'Pendiente'}</span></td>
             <td>
                 ${row.status === 'pending'
-                    ? `<button type="button" class="btn btn-outline mark-paid-btn" data-commission-id="${row.id}">Marcar pagada</button>`
+                    ? `<button type="button" class="btn btn-outline mark-paid-btn" data-commission-id="${escapeHtml(row.id)}">Marcar pagada</button>`
                     : '-'}
             </td>
         </tr>
