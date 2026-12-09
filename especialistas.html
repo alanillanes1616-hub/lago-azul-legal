@@ -6,6 +6,98 @@
     <title>Especialistas | Lago Azul Legal</title>
     <link rel="stylesheet" href="./assets/css/global.css">
     <link rel="stylesheet" href="./assets/css/marketplace.css">
+    <style>
+        .directory-shell {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .directory-filters {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.25rem;
+            align-items: end;
+            padding-bottom: 1.75rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .directory-filters .form-group {
+            margin-bottom: 0;
+        }
+
+        .lawyer-directory-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 2rem;
+        }
+
+        .lawyer-card-item {
+            padding-top: 1.25rem;
+            border-top: 2px solid var(--hairline-strong);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.15rem;
+        }
+
+        .lawyer-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .verified-pill {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--forest);
+        }
+
+        .lawyer-card-name {
+            margin: 0.35rem 0 0.25rem;
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 400;
+        }
+
+        .lawyer-card-sub {
+            margin: 0 0 0.75rem;
+            font-size: 0.86rem;
+            color: var(--ink-faint);
+        }
+
+        .lawyer-card-bio {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--ink-soft);
+        }
+
+        .lawyer-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            padding-top: 0.9rem;
+            border-top: 1px solid var(--hairline);
+        }
+
+        .lawyer-fee-tag {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--terra-deep);
+        }
+
+        @media (max-width: 960px) {
+            .directory-filters,
+            .lawyer-directory-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
     <header class="topbar" id="topbar">
@@ -23,42 +115,33 @@
                 <a href="./clientes.html" class="link-infinite">Clientes</a>
                 <a href="./especialistas.html" class="link-infinite btn-primary">Especialistas</a>
                 <a href="./divisiones.html" class="link-infinite">Divisiones</a>
+                <a href="./para-abogados.html" class="link-infinite">Para abogados</a>
             </nav>
 
             <div class="topbar-actions">
-                <button type="button" id="openGeneralCaseBtn" class="btn btn-outline">Enviar consulta</button>
-                <a href="./login.html" class="btn btn-primary">Acceso abogados</a>
+                <a href="./login.html" class="btn btn-outline">Iniciar sesión</a>
+                <a href="./clientes.html" class="btn btn-primary">Caso general</a>
             </div>
         </div>
     </header>
 
     <main>
-        <section class="editorial-hero">
-            <span class="hero-eyebrow">Subpágina · Especialistas</span>
-            <h1>Directorio de <em>especialistas</em></h1>
-            <p class="editorial-lead">Filtra abogados aprobados por especialidad y ciudad, revisa su perfil o solicita consulta directa.</p>
+        <section class="editorial-hero" style="padding-bottom: 2.25rem;">
+            <span class="hero-eyebrow">Directorio · Abogados Verificados</span>
+            <h1>Especialistas por <em>materia y ciudad</em></h1>
+            <p class="editorial-lead">Filtra por especialidad, ciudad o calificación mínima, revisa la ficha completa de cada abogado o solicita atención directa.</p>
         </section>
 
         <section class="visual-strip strip-despacho-1">
-            <a href="./clientes.html" class="strip-label">Atención a clientes</a>
+            <a href="./clientes.html" class="strip-label">¿No sabes a quién elegir? Enviar caso general</a>
         </section>
 
         <div class="stage-deck">
-            <section class="editorial-section window-sheet is-open" data-window-sheet="abogados">
-                <div class="facet-bar">
-                    <span class="facet-badge">Subpágina · Especialistas</span>
-                    <a href="./clientes.html" class="link-infinite">Ir a clientes</a>
-                </div>
-
-                <div class="section-heading">
-                    <h2>Abogados disponibles</h2>
-                    <span id="resultsCount" class="section-note">Cargando...</span>
-                </div>
-
-                <form id="filterForm" class="minimal-filter">
+            <section class="editorial-section window-sheet is-open directory-shell">
+                <div class="directory-filters">
                     <div class="form-group">
-                        <label for="filterSpecialty">Especialidad</label>
-                        <select id="filterSpecialty" class="form-control">
+                        <label for="dirSpecialty">Especialidad</label>
+                        <select id="dirSpecialty" class="form-control">
                             <option value="">Todas las especialidades</option>
                             <option value="Civil">Derecho Civil</option>
                             <option value="Penal">Derecho Penal</option>
@@ -68,9 +151,10 @@
                             <option value="Comercial">Derecho Comercial</option>
                         </select>
                     </div>
+
                     <div class="form-group">
-                        <label for="filterCity">Ciudad</label>
-                        <select id="filterCity" class="form-control">
+                        <label for="dirCity">Ciudad</label>
+                        <select id="dirCity" class="form-control">
                             <option value="">Todas las ciudades</option>
                             <option value="La Paz">La Paz</option>
                             <option value="El Alto">El Alto</option>
@@ -78,10 +162,27 @@
                             <option value="Cochabamba">Cochabamba</option>
                         </select>
                     </div>
-                    <button type="submit" class="btn btn-primary">Filtrar</button>
-                </form>
 
-                <div id="lawyersGrid" class="lawyers-grid"></div>
+                    <div class="form-group">
+                        <label for="dirMinRating">Calificación mínima</label>
+                        <select id="dirMinRating" class="form-control">
+                            <option value="0">Cualquiera</option>
+                            <option value="4.5">4.5 ★ o más</option>
+                            <option value="4.8">4.8 ★ o más</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dirSort">Ordenar por</label>
+                        <select id="dirSort" class="form-control">
+                            <option value="rating">Mejor calificados</option>
+                            <option value="experience">Mayor experiencia</option>
+                            <option value="reviews">Más reseñas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="lawyer-directory-grid" id="directoryGrid"></div>
             </section>
         </div>
     </main>
@@ -92,58 +193,38 @@
             <a href="./clientes.html">Clientes</a>
             <a href="./especialistas.html">Especialistas</a>
             <a href="./divisiones.html">Divisiones</a>
+            <a href="./para-abogados.html">Para abogados</a>
             <a href="./login.html">Portal</a>
         </nav>
-        <p class="footer-contact">Lago Azul Legal · Subpágina de Especialistas</p>
+        <p class="footer-contact">Lago Azul Legal · Directorio de Especialistas</p>
         <p class="footer-copy">La Paz · El Alto · Santa Cruz · Cochabamba</p>
     </footer>
 
-    <div id="caseModal" class="modal-backdrop">
+    <div id="quickCaseModal" class="modal-backdrop">
         <div class="modal-panel">
             <div class="modal-header">
-                <h3 id="modalTitle">Solicitar consulta</h3>
-                <button type="button" id="closeModalBtn" class="close-btn">&times;</button>
+                <h3 id="quickModalTitle">Solicitar consulta</h3>
+                <button type="button" id="closeQuickModalBtn" class="close-btn">&times;</button>
             </div>
-            <div id="modalAlert" class="alert"></div>
-            <form id="caseForm">
-                <input type="hidden" id="selectedLawyerId">
+            <div id="quickModalAlert" class="alert"></div>
+            <form id="quickCaseForm">
                 <div class="form-group">
-                    <label for="clientName">Nombre completo</label>
-                    <input type="text" id="clientName" class="form-control" required>
+                    <label for="qClientName">Nombre completo</label>
+                    <input type="text" id="qClientName" class="form-control" required>
                 </div>
                 <div class="form-group">
-                    <label for="clientCi">Carnet de Identidad (CI)</label>
-                    <input type="text" id="clientCi" class="form-control" required>
+                    <label for="qClientCi">Carnet de Identidad (CI)</label>
+                    <input type="text" id="qClientCi" class="form-control" required>
                 </div>
                 <div class="form-group">
-                    <label for="clientWhatsapp">WhatsApp</label>
-                    <input type="tel" id="clientWhatsapp" class="form-control" placeholder="Ej. 71234567" required>
+                    <label for="qClientWhatsapp">WhatsApp</label>
+                    <input type="tel" id="qClientWhatsapp" class="form-control" placeholder="Ej. 71234567" required>
                 </div>
                 <div class="form-group">
-                    <label for="caseSpecialty">Especialidad requerida</label>
-                    <select id="caseSpecialty" class="form-control" required>
-                        <option value="Civil">Derecho Civil</option>
-                        <option value="Penal">Derecho Penal</option>
-                        <option value="Familiar">Derecho Familiar</option>
-                        <option value="Laboral">Derecho Laboral</option>
-                        <option value="Migratorio">Derecho Migratorio</option>
-                        <option value="Comercial">Derecho Comercial</option>
-                    </select>
+                    <label for="qSummary">Resumen breve del caso</label>
+                    <textarea id="qSummary" rows="3" class="form-control" required></textarea>
                 </div>
-                <div class="form-group">
-                    <label for="caseCity">Ciudad del trámite</label>
-                    <select id="caseCity" class="form-control" required>
-                        <option value="La Paz">La Paz</option>
-                        <option value="El Alto">El Alto</option>
-                        <option value="Santa Cruz">Santa Cruz</option>
-                        <option value="Cochabamba">Cochabamba</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="caseDescription">Resumen breve del caso</label>
-                    <textarea id="caseDescription" rows="3" class="form-control" required></textarea>
-                </div>
-                <button type="submit" id="submitCaseBtn" class="btn btn-primary" style="width: 100%; justify-content: center;">Enviar solicitud</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Enviar solicitud</button>
             </form>
         </div>
     </div>
@@ -154,7 +235,146 @@
         if (menuToggle && topbar) {
             menuToggle.addEventListener('click', () => topbar.classList.toggle('menu-open'));
         }
+
+        const DRAFT_KEY = 'lagoAzulLawyerAffiliationDraft';
+
+        const baseLawyers = [
+            {
+                id: 'abg-101',
+                name: 'Dr. Carlos Alberto Mendoza Rojas',
+                specialties: ['Civil', 'Comercial'],
+                cities: ['La Paz', 'El Alto'],
+                rating: 4.9,
+                reviews: 28,
+                experience: 11,
+                fee: 'Desde Bs. 150',
+                bio: 'Litigio civil patrimonial, contratos, obligaciones y saneamiento de propiedad inmueble.'
+            },
+            {
+                id: 'abg-102',
+                name: 'Dra. Patricia Elena Torrez Callisaya',
+                specialties: ['Familiar', 'Laboral'],
+                cities: ['La Paz', 'Cochabamba'],
+                rating: 4.8,
+                reviews: 19,
+                experience: 8,
+                fee: 'Desde Bs. 120',
+                bio: 'Procesos familiares, asistencia familiar, guarda y defensa laboral preventiva.'
+            },
+            {
+                id: 'abg-103',
+                name: 'Dr. Luis Fernando Aramayo Paz',
+                specialties: ['Penal', 'Migratorio'],
+                cities: ['Santa Cruz', 'La Paz'],
+                rating: 4.7,
+                reviews: 15,
+                experience: 7,
+                fee: 'Desde Bs. 180',
+                bio: 'Defensa penal estratégica, medidas cautelares y trámites migratorios y de residencia.'
+            }
+        ];
+
+        function getAllLawyers() {
+            const list = [...baseLawyers];
+            try {
+                const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+                if (draft.applicationState === 'published' && (draft.fullName || draft.personal?.firstNames)) {
+                    const fullName = draft.fullName || `${draft.personal?.firstNames || ''} ${draft.personal?.lastNames || ''}`.trim();
+                    list.unshift({
+                        id: draft.solicitudNumber || 'abg-perfil',
+                        name: fullName,
+                        specialties: draft.coverage?.specialties || ['Civil'],
+                        cities: draft.coverage?.cities || ['La Paz'],
+                        rating: 5.0,
+                        reviews: 1,
+                        experience: Number(draft.professional?.experienceYears || 5),
+                        fee: draft.publicProfile?.referenceFee || 'Tarifa a consultar',
+                        bio: draft.publicProfile?.bio || 'Especialista habilitado en la red jurídica.'
+                    });
+                }
+            } catch {}
+            return list;
+        }
+
+        function renderDirectory() {
+            const spec = document.getElementById('dirSpecialty').value;
+            const city = document.getElementById('dirCity').value;
+            const minRating = Number(document.getElementById('dirMinRating').value || 0);
+            const sortBy = document.getElementById('dirSort').value;
+
+            const filtered = getAllLawyers()
+                .filter((l) => (!spec || l.specialties.includes(spec)))
+                .filter((l) => (!city || l.cities.includes(city)))
+                .filter((l) => l.rating >= minRating)
+                .sort((a, b) => {
+                    if (sortBy === 'experience') return b.experience - a.experience;
+                    if (sortBy === 'reviews') return b.reviews - a.reviews;
+                    return b.rating - a.rating;
+                });
+
+            const grid = document.getElementById('directoryGrid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p style="color: var(--ink-soft); grid-column: 1 / -1;">No se encontraron especialistas con esos filtros.</p>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((l) => `
+                <article class="lawyer-card-item">
+                    <div>
+                        <div class="lawyer-card-top">
+                            <span class="item-index">${l.specialties.join(' · ')}</span>
+                            <span class="verified-pill">Verificado · ★ ${l.rating.toFixed(1)} (${l.reviews})</span>
+                        </div>
+                        <h3 class="lawyer-card-name">${l.name}</h3>
+                        <p class="lawyer-card-sub">${l.cities.join(', ')} · ${l.experience} años exp.</p>
+                        <p class="lawyer-card-bio">${l.bio}</p>
+                    </div>
+
+                    <div class="lawyer-card-footer">
+                        <span class="lawyer-fee-tag">${l.fee}</span>
+                        <div style="display: flex; align-items: center; gap: 0.85rem;">
+                            <a href="./lawyer.html?id=${encodeURIComponent(l.id)}" class="link-infinite">Ver perfil</a>
+                            <button type="button" class="btn btn-outline" data-consult-lawyer="${l.name}">Consultar</button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            grid.querySelectorAll('[data-consult-lawyer]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const targetName = btn.getAttribute('data-consult-lawyer');
+                    document.getElementById('quickModalTitle').textContent = `Consultar con ${targetName}`;
+                    document.getElementById('quickCaseModal').classList.add('active');
+                });
+            });
+        }
+
+        ['dirSpecialty', 'dirCity', 'dirMinRating', 'dirSort'].forEach((id) => {
+            document.getElementById(id)?.addEventListener('change', renderDirectory);
+        });
+
+        const quickModal = document.getElementById('quickCaseModal');
+        document.getElementById('closeQuickModalBtn')?.addEventListener('click', () => {
+            quickModal.classList.remove('active');
+        });
+        quickModal?.addEventListener('click', (e) => {
+            if (e.target.id === 'quickCaseModal') quickModal.classList.remove('active');
+        });
+
+        document.getElementById('quickCaseForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const alertBox = document.getElementById('quickModalAlert');
+            alertBox.className = 'alert alert-success';
+            alertBox.textContent = 'Solicitud enviada. Quedará registrada para atención y seguimiento.';
+            setTimeout(() => {
+                quickModal.classList.remove('active');
+                alertBox.className = 'alert';
+                alertBox.textContent = '';
+                e.target.reset();
+            }, 900);
+        });
+
+        renderDirectory();
     </script>
-    <script type="module" src="./assets/js/controllers/marketplaceController.js"></script>
 </body>
 </html>
