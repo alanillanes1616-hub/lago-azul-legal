@@ -652,7 +652,7 @@
         <p class="footer-copy">La Paz · El Alto · Santa Cruz · Cochabamba</p>
     </footer>
 
-    <script>
+    <script type="module">
         const topbar = document.getElementById('topbar');
         const menuToggle = document.getElementById('menuToggle');
         if (menuToggle && topbar) {
@@ -1056,43 +1056,7 @@
             bioCounter.textContent = `${bioInput.value.length} / 700 caracteres · Evita afirmaciones de resultado garantizado conforme a ética profesional.`;
         });
 
-        document.getElementById('submitApplicationBtn')?.addEventListener('click', () => {
-            for (let s = 1; s <= 5; s++) {
-                if (!validateStep(s)) {
-                    goToStep(s);
-                    return;
-                }
-            }
-            if (!document.getElementById('swornStatementCheck').checked) {
-                showAlert('Debes aceptar la declaración jurada de veracidad antes de enviar tu solicitud.');
-                return;
-            }
-
-            const solicitudNumber = `SOL-${Date.now().toString().slice(-6)}`;
-            const currentData = collectFormValues();
-            saveDraft({
-                ...currentData,
-                solicitudNumber,
-                applicationState: 'pending_review',
-                submittedAt: new Date().toISOString(),
-                timeline: [
-                    { label: 'Cuenta creada y correo verificado', date: new Date().toLocaleDateString('es-BO'), done: true },
-                    { label: 'Solicitud enviada (Pendiente de revisión)', date: new Date().toLocaleDateString('es-BO'), done: true },
-                    { label: 'Revisión de documentos y matrícula por Administración', date: 'En curso (48 a 72 h hábiles)', done: false },
-                    { label: 'Resolución y activación de perfil público', date: 'Pendiente', done: false }
-                ]
-            });
-
-            clearAlert();
-            document.getElementById('submittedCodeDisplay').textContent = solicitudNumber;
-            document.getElementById('progressTrack').style.display = 'none';
-            document.getElementById('wizardStepBadge').textContent = 'Solicitud enviada · Pendiente de revisión';
-
-            document.querySelectorAll('.wizard-pane').forEach((pane) => pane.classList.remove('is-visible'));
-            document.getElementById('pane-submitted').classList.add('is-visible');
-        });
-
-        (function hydrateFromDraft() {
+        function hydrateFromDraft() {
             const draft = readDraft();
             if (draft.fullName && !draft.personal?.firstNames) {
                 const parts = draft.fullName.split(' ');
@@ -1141,13 +1105,104 @@
                     }
                 });
             }
-        })();
+        }
+
+        hydrateFromDraft();
 
         document.querySelectorAll('#pane-1 input, #pane-1 select, #pane-2 input, #pane-3 input, #pane-3 select, #pane-4 input, #pane-4 textarea').forEach((field) => {
             field.addEventListener('change', () => {
                 saveDraft(collectFormValues());
             });
         });
+
+        import('./assets/js/core/supabase.js')
+            .then(async ({ db }) => {
+                const { lawyerService } = await import('./assets/js/services/lawyerService.js');
+                const { data: { session } } = await db.auth.getSession();
+
+                if (session?.user) {
+                    try {
+                        const existing = await lawyerService.getMyApplication(session.user.id);
+                        if (existing) {
+                            const nameParts = (existing.full_name || '').trim().split(/\s+/);
+                            const currentDraft = readDraft();
+                            saveDraft({
+                                ...currentDraft,
+                                personal: {
+                                    ...(currentDraft.personal || {}),
+                                    firstNames: currentDraft.personal?.firstNames || nameParts[0] || '',
+                                    lastNames: currentDraft.personal?.lastNames || nameParts.slice(1).join(' ') || '',
+                                    ciNumber: currentDraft.personal?.ciNumber || existing.ci || '',
+                                    residenceCity: currentDraft.personal?.residenceCity || existing.city || ''
+                                },
+                                professional: {
+                                    ...(currentDraft.professional || {}),
+                                    licenseNumber: currentDraft.professional?.licenseNumber || existing.bar_registration || '',
+                                    experienceYears: currentDraft.professional?.experienceYears || String(existing.years_experience ?? '')
+                                },
+                                coverage: {
+                                    ...(currentDraft.coverage || {}),
+                                    specialties: currentDraft.coverage?.specialties?.length ? currentDraft.coverage.specialties : (existing.specialties || [])
+                                },
+                                publicProfile: {
+                                    ...(currentDraft.publicProfile || {}),
+                                    bio: currentDraft.publicProfile?.bio || existing.bio || ''
+                                }
+                            });
+                            hydrateFromDraft();
+                        }
+                    } catch {
+                        // Si aún no tiene registro en lawyers, continúa con el borrador local
+                    }
+                }
+
+                const submitBtn = document.getElementById('submitApplicationBtn');
+                if (submitBtn && session?.user) {
+                    submitBtn.addEventListener('click', async () => {
+                        const swornChecked = document.getElementById('swornStatementCheck')?.checked;
+                        if (!swornChecked) return;
+
+                        const formData = collectFormValues();
+                        const fullName = `${formData.personal.firstNames} ${formData.personal.lastNames}`.trim();
+                        const whatsappFromDraft = readDraft().whatsapp || session.user.phone || '59100000000';
+
+                        try {
+                            await lawyerService.submitApplication(session.user.id, {
+                                fullName,
+                                ci: formData.personal.ciNumber,
+                                whatsapp: whatsappFromDraft,
+                                email: session.user.email || '',
+                                specialties: formData.coverage.specialties,
+                                city: formData.personal.residenceCity,
+                                yearsExperience: Number(formData.professional.experienceYears || 0),
+                                barRegistration: formData.professional.licenseNumber,
+                                bio: formData.publicProfile.bio,
+                                consultationMode: formData.coverage.modality || 'Ambas',
+                                status: 'pending',
+                                applicationData: {
+                                    personal: {
+                                        birthDate: formData.personal.birthDate,
+                                        profilePhotoName: formData.personal.profilePhotoName
+                                    },
+                                    professional: formData.professional,
+                                    coverage: formData.coverage,
+                                    publicProfile: {
+                                        referenceFee: formData.publicProfile.referenceFee,
+                                        attentionHours: formData.publicProfile.attentionHours,
+                                        externalLink: formData.publicProfile.externalLink
+                                    },
+                                    documents: formData.documents
+                                }
+                            });
+                        } catch (err) {
+                            console.error('Error al sincronizar postulación con Supabase:', err);
+                        }
+                    });
+                }
+            })
+            .catch(() => {
+                // Mantiene funcionamiento offline/local si el módulo no se carga
+            });
     </script>
 </body>
 </html>

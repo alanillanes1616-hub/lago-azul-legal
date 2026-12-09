@@ -255,7 +255,7 @@
         <p class="footer-copy">La Paz · El Alto · Santa Cruz · Cochabamba</p>
     </footer>
 
-    <script>
+    <script type="module">
         const topbar = document.getElementById('topbar');
         const menuToggle = document.getElementById('menuToggle');
         if (menuToggle && topbar) {
@@ -283,6 +283,17 @@
             const box = document.getElementById('statusAlert');
             box.className = `alert alert-${type}`;
             box.textContent = msg;
+        }
+
+        function mapDbStatusToViewState(dbStatus) {
+            const map = {
+                pending: 'pending_review',
+                observed: 'observed',
+                rejected: 'rejected',
+                approved: 'approved',
+                published: 'published'
+            };
+            return map[dbStatus] || 'pending_review';
         }
 
         function renderView() {
@@ -419,8 +430,13 @@
             document.getElementById('readonlySummaryBox').classList.toggle('is-open');
         });
 
-        document.getElementById('logoutSessionBtn')?.addEventListener('click', () => {
-            window.location.href = './login.html';
+        document.getElementById('logoutSessionBtn')?.addEventListener('click', async () => {
+            try {
+                const { authService } = await import('./assets/js/core/auth.js');
+                await authService.signOut();
+            } catch {
+                window.location.href = './login.html';
+            }
         });
 
         document.querySelectorAll('[data-sim-state]').forEach((btn) => {
@@ -433,6 +449,45 @@
         });
 
         renderView();
+
+        import('./assets/js/core/supabase.js')
+            .then(async ({ db }) => {
+                const { lawyerService } = await import('./assets/js/services/lawyerService.js');
+                const { data: { session } } = await db.auth.getSession();
+                if (!session?.user) return;
+
+                const record = await lawyerService.getMyApplication(session.user.id);
+                if (!record) return;
+
+                const mappedState = mapDbStatusToViewState(record.status);
+                const currentDraft = readDraft();
+                saveDraft({
+                    ...currentDraft,
+                    fullName: record.full_name || currentDraft.fullName,
+                    email: record.email || session.user.email || currentDraft.email,
+                    applicationState: mappedState,
+                    observationNote: record.status === 'observed' ? (record.review_notes || currentDraft.observationNote) : currentDraft.observationNote,
+                    rejectionReason: record.status === 'rejected' ? (record.review_notes || currentDraft.rejectionReason) : currentDraft.rejectionReason,
+                    personal: {
+                        ...(currentDraft.personal || {}),
+                        ciNumber: record.ci || currentDraft.personal?.ciNumber || '',
+                        residenceCity: record.city || currentDraft.personal?.residenceCity || ''
+                    },
+                    professional: {
+                        ...(currentDraft.professional || {}),
+                        licenseNumber: record.bar_registration || currentDraft.professional?.licenseNumber || ''
+                    },
+                    coverage: {
+                        ...(currentDraft.coverage || {}),
+                        specialties: Array.isArray(record.specialties) && record.specialties.length ? record.specialties : (currentDraft.coverage?.specialties || []),
+                        cities: currentDraft.coverage?.cities?.length ? currentDraft.coverage.cities : (record.city ? [record.city] : [])
+                    }
+                });
+                renderView();
+            })
+            .catch(() => {
+                // Mantiene el render local si no hay sesión o no se puede consultar Supabase
+            });
     </script>
 </body>
 </html>

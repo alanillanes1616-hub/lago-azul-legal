@@ -1,5 +1,7 @@
 import { db } from '../core/supabase.js';
 import { authService } from '../core/auth.js';
+import { lawyerService } from '../services/lawyerService.js';
+import { commissionService } from '../services/commissionService.js';
 import { escapeHtml, normalizeBoliviaPhone, formatCurrencyBOB } from '../core/formatters.js';
 
 let adminNameHeader = null;
@@ -14,6 +16,7 @@ let pendingCommissionStat = null;
 let paidCommissionStat = null;
 
 let lawyersCache = [];
+let currentAdminProfile = null;
 
 function bindDomElements() {
     adminNameHeader = document.getElementById('adminNameHeader');
@@ -35,11 +38,7 @@ function showPanelError(tbody, cols, err) {
 }
 
 async function fetchAllLawyers() {
-    const { data, error } = await db
-        .from('lawyers')
-        .select('id, full_name, ci, city, bar_registration, specialties, status')
-        .order('created_at', { ascending: false });
-    if (error) throw error;
+    const data = await lawyerService.getApplicationsForAdmin();
     lawyersCache = data || [];
     return lawyersCache;
 }
@@ -64,7 +63,7 @@ async function fetchAllCommissions() {
 
 function renderLawyers(lawyers) {
     if (approvedLawyersStat) {
-        approvedLawyersStat.textContent = lawyers.filter((l) => l.status === 'approved').length;
+        approvedLawyersStat.textContent = lawyers.filter((l) => l.status === 'approved' || l.status === 'published').length;
     }
 
     if (!adminLawyersBody) return;
@@ -87,7 +86,10 @@ function renderLawyers(lawyers) {
                 <td>
                     <select class="form-control lawyer-status-select" data-lawyer-id="${escapeHtml(lawyer.id)}">
                         <option value="pending" ${lawyer.status === 'pending' ? 'selected' : ''}>Pendiente</option>
+                        <option value="observed" ${lawyer.status === 'observed' ? 'selected' : ''}>Observado</option>
                         <option value="approved" ${lawyer.status === 'approved' ? 'selected' : ''}>Aprobado</option>
+                        <option value="published" ${lawyer.status === 'published' ? 'selected' : ''}>Publicado</option>
+                        <option value="rejected" ${lawyer.status === 'rejected' ? 'selected' : ''}>Rechazado</option>
                         <option value="suspended" ${lawyer.status === 'suspended' ? 'selected' : ''}>Suspendido</option>
                     </select>
                 </td>
@@ -108,7 +110,7 @@ function renderCases(cases) {
         return;
     }
 
-    const approvedLawyers = lawyersCache.filter((l) => l.status === 'approved');
+    const approvedLawyers = lawyersCache.filter((l) => l.status === 'approved' || l.status === 'published');
 
     adminCasesBody.innerHTML = cases.map((item) => {
         const phone = normalizeBoliviaPhone(item.clients?.whatsapp || '');
@@ -210,8 +212,15 @@ function bindEvents() {
         adminLawyersBody.addEventListener('change', async (e) => {
             const select = e.target.closest('.lawyer-status-select');
             if (!select) return;
-            const { error } = await db.from('lawyers').update({ status: select.value }).eq('id', select.dataset.lawyerId);
-            if (error) alert('Error al actualizar estado: ' + error.message);
+            try {
+                await lawyerService.reviewApplication({
+                    targetLawyerId: select.dataset.lawyerId,
+                    nextStatus: select.value,
+                    adminId: currentAdminProfile?.id || null
+                });
+            } catch (err) {
+                alert('Error al actualizar estado: ' + (err?.message || err));
+            }
             await refreshAll();
         });
     }
@@ -239,14 +248,15 @@ function bindEvents() {
             const commissionRate = parseFloat(rateInput);
             if (Number.isNaN(agreedAmount) || Number.isNaN(commissionRate)) return;
 
-            const { error } = await db.from('commissions').insert({
-                case_id: btn.dataset.caseId,
-                lawyer_id: lawyerId,
-                agreed_amount: agreedAmount,
-                commission_rate: commissionRate
-            });
-            if (error) {
-                alert('Error al crear comisión: ' + error.message);
+            try {
+                await commissionService.createCommission({
+                    caseId: btn.dataset.caseId,
+                    lawyerId,
+                    agreedAmount,
+                    commissionRate
+                });
+            } catch (err) {
+                alert('Error al crear comisión: ' + (err?.message || err));
                 return;
             }
             await db.from('cases').update({ status: 'closed' }).eq('id', btn.dataset.caseId);
@@ -272,6 +282,7 @@ async function init() {
     try {
         const profile = await authService.requireRole('admin');
         if (!profile) return;
+        currentAdminProfile = profile;
 
         if (adminNameHeader) {
             adminNameHeader.textContent = profile.full_name || 'Administrador';
