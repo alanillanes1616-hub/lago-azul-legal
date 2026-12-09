@@ -7,82 +7,544 @@
     <link rel="stylesheet" href="./assets/css/global.css">
     <link rel="stylesheet" href="./assets/css/marketplace.css">
     <style>
-        .profile-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-light);
-            border-radius: var(--radius-md);
-            padding: 2rem;
-            margin: 2.5rem 0;
-            box-shadow: var(--shadow-sm);
+        .profile-shell {
+            max-width: 1160px;
+            margin: 0 auto;
         }
-        .profile-top {
+
+        .profile-top-grid {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 2.25rem;
+            align-items: start;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .portrait-frame {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            border: 1px solid var(--hairline-strong);
+            background: var(--canvas-warm);
+            overflow: hidden;
             display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .profile-badges {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+
+        .verified-tag {
+            display: inline-block;
+            padding: 0.25rem 0.65rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--forest);
+            background: rgba(84, 94, 69, 0.12);
+            border: 1px solid rgba(84, 94, 69, 0.35);
+        }
+
+        .rating-line {
+            font-size: 0.92rem;
+            color: var(--ink-soft);
+            margin: 0.35rem 0 0.85rem;
+        }
+
+        .profile-cta-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1.25rem;
+        }
+
+        .meta-columns {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.75rem;
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .meta-block h3 {
+            margin: 0.25rem 0 0.45rem;
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            font-weight: 400;
+        }
+
+        .meta-block p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--ink-soft);
+        }
+
+        .reviews-section {
+            padding-top: 2rem;
+        }
+
+        .reviews-toolbar {
+            display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: flex-start;
             gap: 1rem;
+            flex-wrap: wrap;
             margin-bottom: 1.25rem;
         }
-        .profile-details {
-            margin: 1.5rem 0;
-            font-size: 0.9375rem;
-            color: var(--text-secondary);
-            white-space: pre-line;
+
+        .review-card {
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .review-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .lawyer-reply {
+            margin-top: 0.75rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--olive);
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+        }
+
+        @media (max-width: 860px) {
+            .profile-top-grid,
+            .meta-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .portrait-frame {
+                max-width: 240px;
+            }
         }
     </style>
 </head>
 <body>
-    <header class="navbar">
-        <div class="container navbar-inner">
+    <header class="topbar" id="topbar">
+        <div class="topbar-inner">
             <a href="./index.html" class="brand">Lago Azul <span>Legal</span></a>
-            <nav class="nav-actions">
-                <a href="./index.html" class="btn btn-outline">Volver a la vitrina</a>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-inline">
+                <a href="./index.html" class="link-infinite">Inicio</a>
+                <a href="./clientes.html" class="link-infinite">Clientes</a>
+                <a href="./especialistas.html" class="link-infinite">Especialistas</a>
+                <a href="./divisiones.html" class="link-infinite">Divisiones</a>
+                <a href="./para-abogados.html" class="link-infinite">Para abogados</a>
             </nav>
+
+            <div class="topbar-actions">
+                <a href="./login.html" class="btn btn-outline">Iniciar sesión</a>
+                <a href="./especialistas.html" class="btn btn-primary">Volver al directorio</a>
+            </div>
         </div>
     </header>
 
-    <main class="container">
-        <div id="profileContainer" class="profile-card">
-            <p class="lawyer-meta">Cargando perfil...</p>
+    <main>
+        <section class="editorial-hero" style="padding-bottom: 2rem;">
+            <span class="hero-eyebrow">Directorio · Ficha Profesional</span>
+            <h1 id="lawyerHeroName">Perfil de <em>especialista</em></h1>
+            <p class="editorial-lead" id="lawyerHeroSubtitle">Revisa trayectoria, áreas de práctica, tarifas referenciales y reseñas verificadas.</p>
+        </section>
+
+        <section class="visual-strip strip-despacho-1">
+            <a href="./especialistas.html" class="strip-label">Explorar más especialistas</a>
+        </section>
+
+        <div class="stage-deck">
+            <section class="editorial-section window-sheet is-open profile-shell">
+                <div id="profileAlert" class="alert"></div>
+
+                <div class="profile-top-grid">
+                    <div class="portrait-frame" id="lawyerPortraitBox">
+                        <img src="./assets/img/despacho.jpg" alt="Retrato del especialista">
+                    </div>
+
+                    <div>
+                        <div class="profile-badges">
+                            <span class="facet-badge" id="lawyerLicenseBadge">Matrícula verificada</span>
+                            <span class="verified-tag" id="lawyerVerifiedBadge">Verificado</span>
+                        </div>
+
+                        <h2 id="lawyerFullName" style="font-family: var(--font-serif); font-size: 2rem; font-weight: 400; margin: 0.25rem 0;"></h2>
+                        <p class="rating-line" id="lawyerRatingSummary"></p>
+                        <p id="lawyerBioText" style="margin: 0; color: var(--ink-soft); max-width: 68ch;"></p>
+
+                        <div class="profile-cta-bar">
+                            <button type="button" id="openConsultModalBtn" class="btn btn-primary">Consultar ahora</button>
+                            <button type="button" id="scheduleCallBtn" class="btn btn-outline">Agendar cita</button>
+                            <button type="button" id="saveFavoriteBtn" class="btn btn-outline">Guardar</button>
+                            <button type="button" id="shareProfileBtn" class="link-infinite">Compartir</button>
+                            <button type="button" id="reportProfileBtn" class="link-infinite">Reportar perfil</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="meta-columns">
+                    <div class="meta-block">
+                        <span class="item-index">Especialidades y cobertura</span>
+                        <h3>Áreas de práctica</h3>
+                        <p id="lawyerSpecialtiesText"></p>
+                        <p id="lawyerCitiesText" style="margin-top: 0.35rem;"></p>
+                    </div>
+
+                    <div class="meta-block">
+                        <span class="item-index">Trayectoria y formación</span>
+                        <h3>Respaldo académico</h3>
+                        <p id="lawyerEducationText"></p>
+                        <p id="lawyerLanguagesText" style="margin-top: 0.35rem;"></p>
+                    </div>
+
+                    <div class="meta-block">
+                        <span class="item-index">Honorarios y atención</span>
+                        <h3>Tarifa y disponibilidad</h3>
+                        <p id="lawyerFeeText"></p>
+                        <p id="lawyerScheduleText" style="margin-top: 0.35rem;"></p>
+                    </div>
+                </div>
+
+                <div class="reviews-section">
+                    <div class="reviews-toolbar">
+                        <div>
+                            <span class="item-index">Reseñas de clientes verificados</span>
+                            <h2 style="font-family: var(--font-serif); font-weight: 400; margin: 0.2rem 0 0;">Opiniones y experiencia</h2>
+                        </div>
+                        <div style="min-width: 200px;">
+                            <label for="reviewStarFilter" class="detail-label">Filtrar por calificación</label>
+                            <select id="reviewStarFilter" class="form-control">
+                                <option value="all">Todas las reseñas</option>
+                                <option value="5">5 estrellas</option>
+                                <option value="4">4 estrellas</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="reviewsListContainer"></div>
+                </div>
+            </section>
         </div>
     </main>
 
-    <script type="module">
-        import { lawyerService } from './assets/js/services/lawyerService.js';
+    <footer class="editorial-footer">
+        <nav class="footer-links">
+            <a href="./index.html">Inicio</a>
+            <a href="./clientes.html">Clientes</a>
+            <a href="./especialistas.html">Especialistas</a>
+            <a href="./divisiones.html">Divisiones</a>
+            <a href="./para-abogados.html">Para abogados</a>
+            <a href="./login.html">Portal</a>
+        </nav>
+        <p class="footer-contact">Lago Azul Legal · Perfil Público de Especialista</p>
+        <p class="footer-copy">La Paz · El Alto · Santa Cruz · Cochabamba</p>
+    </footer>
 
-        const params = new URLSearchParams(window.location.search);
-        const lawyerId = params.get('id');
-        const container = document.getElementById('profileContainer');
+    <div id="consultModal" class="modal-backdrop">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h3 id="consultModalTitle">Solicitar consulta</h3>
+                <button type="button" id="closeConsultModalBtn" class="close-btn">&times;</button>
+            </div>
+            <div id="consultModalAlert" class="alert"></div>
+            <form id="consultForm">
+                <div class="form-group">
+                    <label for="consultClientName">Nombre completo</label>
+                    <input type="text" id="consultClientName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="consultClientCi">Carnet de Identidad (CI)</label>
+                    <input type="text" id="consultClientCi" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="consultClientWhatsapp">WhatsApp</label>
+                    <input type="tel" id="consultClientWhatsapp" class="form-control" placeholder="Ej. 71234567" required>
+                </div>
+                <div class="form-group">
+                    <label for="consultCity">Ciudad del caso</label>
+                    <select id="consultCity" class="form-control">
+                        <option value="La Paz">La Paz</option>
+                        <option value="El Alto">El Alto</option>
+                        <option value="Santa Cruz">Santa Cruz</option>
+                        <option value="Cochabamba">Cochabamba</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="consultSummary">Resumen del caso</label>
+                    <textarea id="consultSummary" rows="3" class="form-control" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Enviar consulta</button>
+            </form>
+        </div>
+    </div>
 
-        async function init() {
-            if (!lawyerId) {
-                container.innerHTML = '<p class="lawyer-meta">Especialista no especificado.</p>';
+    <script>
+        const topbar = document.getElementById('topbar');
+        const menuToggle = document.getElementById('menuToggle');
+        if (menuToggle && topbar) {
+            menuToggle.addEventListener('click', () => topbar.classList.toggle('menu-open'));
+        }
+
+        const FAVORITES_KEY = 'lagoAzulFavoriteLawyers';
+        const DRAFT_KEY = 'lagoAzulLawyerAffiliationDraft';
+
+        const lawyersCatalog = [
+            {
+                id: 'abg-101',
+                name: 'Dr. Carlos Alberto Mendoza Rojas',
+                license: 'RPA-2015-04120',
+                verified: true,
+                rating: 4.9,
+                reviewCount: 28,
+                bio: 'Abogado litigante con amplia experiencia en procesos civiles, contratos, obligaciones y saneamiento de propiedad inmueble.',
+                specialties: ['Civil', 'Comercial'],
+                cities: ['La Paz', 'El Alto'],
+                modality: 'Presencial y virtual',
+                education: 'UMSA · 11 años de experiencia',
+                languages: ['Español', 'Aymara'],
+                fee: 'Bs. 150 consulta inicial · Desde Bs. 900 patrocinio',
+                schedule: 'Lunes a viernes de 09:00 a 18:30',
+                photo: './assets/img/despacho.jpg',
+                reviews: [
+                    {
+                        author: 'Valeria Quispe',
+                        stars: 5,
+                        date: 'Noviembre 2026',
+                        comment: 'Explicación clara de los pasos del trámite y seguimiento constante en cada audiencia.',
+                        reply: 'Gracias por su confianza; seguimos a disposición para el cierre del expediente.'
+                    },
+                    {
+                        author: 'Jorge Luis Mamani',
+                        stars: 5,
+                        date: 'Octubre 2026',
+                        comment: 'Puntualidad en las reuniones y transparencia en los honorarios acordados desde el inicio.',
+                        reply: ''
+                    },
+                    {
+                        author: 'Paola Andrea Siles',
+                        stars: 4,
+                        date: 'Septiembre 2026',
+                        comment: 'Buena orientación contractual y revisión detallada de documentos.',
+                        reply: ''
+                    }
+                ]
+            },
+            {
+                id: 'abg-102',
+                name: 'Dra. Patricia Elena Torrez Callisaya',
+                license: 'RPA-2018-09311',
+                verified: true,
+                rating: 4.8,
+                reviewCount: 19,
+                bio: 'Especialista en derecho familiar, asistencia familiar, guarda y procesos laborales con enfoque preventivo y conciliatorio.',
+                specialties: ['Familiar', 'Laboral'],
+                cities: ['La Paz', 'Cochabamba'],
+                modality: 'Presencial y virtual',
+                education: 'UMSS · 8 años de experiencia',
+                languages: ['Español', 'Quechua'],
+                fee: 'Bs. 120 consulta inicial · Planes por etapa procesal',
+                schedule: 'Lunes a sábado de 08:30 a 17:00',
+                photo: './assets/img/despacho.jpg',
+                reviews: [
+                    {
+                        author: 'Claudia Beatriz Apaza',
+                        stars: 5,
+                        date: 'Noviembre 2026',
+                        comment: 'Trato humano, claridad en los plazos y acompañamiento ordenado en todo el proceso.',
+                        reply: 'Agradecemos su comentario y la confianza depositada en el estudio.'
+                    }
+                ]
+            }
+        ];
+
+        function getActiveLawyer() {
+            const params = new URLSearchParams(window.location.search);
+            const idParam = params.get('id');
+            const found = lawyersCatalog.find((item) => item.id === idParam);
+            if (found) return found;
+
+            try {
+                const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+                if (draft.applicationState === 'published' && (draft.fullName || draft.personal?.firstNames)) {
+                    const name = draft.fullName || `${draft.personal?.firstNames || ''} ${draft.personal?.lastNames || ''}`.trim();
+                    return {
+                        id: draft.solicitudNumber || 'abg-perfil',
+                        name,
+                        license: draft.professional?.licenseNumber || 'RPA-VERIFICADO',
+                        verified: true,
+                        rating: 5.0,
+                        reviewCount: 1,
+                        bio: draft.publicProfile?.bio || 'Especialista habilitado en la red jurídica.',
+                        specialties: draft.coverage?.specialties || ['Civil'],
+                        cities: draft.coverage?.cities || ['La Paz'],
+                        modality: draft.coverage?.modality || 'Presencial y virtual',
+                        education: `${draft.professional?.universityName || 'Universidad'} · ${draft.professional?.experienceYears || '5'} años de experiencia`,
+                        languages: draft.coverage?.languages || ['Español'],
+                        fee: draft.publicProfile?.referenceFee || 'Consultar tarifa',
+                        schedule: draft.publicProfile?.attentionHours || 'Horario a coordinar',
+                        photo: draft.personal?.profilePhotoPreview || './assets/img/despacho.jpg',
+                        reviews: [
+                            {
+                                author: 'Cliente verificado',
+                                stars: 5,
+                                date: 'Diciembre 2026',
+                                comment: 'Atención clara, puntual y con seguimiento documentado.',
+                                reply: ''
+                            }
+                        ]
+                    };
+                }
+            } catch {}
+
+            return lawyersCatalog[0];
+        }
+
+        const currentLawyer = getActiveLawyer();
+
+        function showProfileAlert(msg, type = 'success') {
+            const box = document.getElementById('profileAlert');
+            box.className = `alert alert-${type}`;
+            box.textContent = msg;
+        }
+
+        function renderReviews() {
+            const filterVal = document.getElementById('reviewStarFilter').value;
+            const list = filterVal === 'all'
+                ? currentLawyer.reviews
+                : currentLawyer.reviews.filter((r) => Number(r.stars) === Number(filterVal));
+
+            const container = document.getElementById('reviewsListContainer');
+            if (!list || list.length === 0) {
+                container.innerHTML = `<p style="color: var(--ink-soft);">No hay reseñas que coincidan con este filtro.</p>`;
                 return;
             }
 
-            try {
-                const lawyer = await lawyerService.getLawyerById(lawyerId);
-                document.title = `${lawyer.full_name} | Lago Azul Legal`;
-                container.innerHTML = `
-                    <div class="profile-top">
+            container.innerHTML = list.map((rev) => `
+                <article class="review-card">
+                    <div class="review-head">
                         <div>
-                            <h1>${lawyer.full_name}</h1>
-                            <p class="lawyer-meta">${lawyer.city} &middot; ${lawyer.years_experience} años de experiencia &middot; Matrícula: ${lawyer.bar_registration}</p>
+                            <strong>${rev.author}</strong>
+                            <span class="verified-tag" style="margin-left: 0.5rem;">Cliente verificado</span>
                         </div>
-                        <span class="rating-badge">${Number(lawyer.rating).toFixed(1)}</span>
+                        <span class="section-note">${'★'.repeat(rev.stars)} · ${rev.date}</span>
                     </div>
-                    <div class="tags-list">
-                        ${lawyer.specialties.map((s) => `<span class="tag">${s}</span>`).join('')}
-                        <span class="tag">Modalidad: ${lawyer.consultation_mode}</span>
-                    </div>
-                    <div class="profile-details">${lawyer.bio || 'Especialista jurídico disponible para asesoría y representación.'}</div>
-                    <a href="./index.html" class="btn btn-primary">Solicitar consulta en la vitrina</a>
-                `;
-            } catch (error) {
-                container.innerHTML = '<p class="lawyer-meta">No se pudo cargar el perfil solicitado.</p>';
-            }
+                    <p style="margin: 0.6rem 0 0; color: var(--ink-soft); font-size: 0.92rem;">${rev.comment}</p>
+                    ${rev.reply ? `<div class="lawyer-reply"><strong>Respuesta del especialista:</strong> ${rev.reply}</div>` : ''}
+                </article>
+            `).join('');
         }
 
-        init();
+        function hydrateProfile() {
+            document.title = `${currentLawyer.name} | Lago Azul Legal`;
+            document.getElementById('lawyerHeroName').innerHTML = `${currentLawyer.name.split(' ').slice(0, 2).join(' ')} <em>${currentLawyer.name.split(' ').slice(2).join(' ')}</em>`;
+            document.getElementById('lawyerHeroSubtitle').textContent = `${currentLawyer.specialties.join(' · ')} · ${currentLawyer.cities.join(', ')}`;
+            document.getElementById('lawyerFullName').textContent = currentLawyer.name;
+            document.getElementById('lawyerLicenseBadge').textContent = `Matrícula ${currentLawyer.license}`;
+            document.getElementById('lawyerVerifiedBadge').style.display = currentLawyer.verified ? 'inline-block' : 'none';
+            document.getElementById('lawyerRatingSummary').textContent = `★ ${currentLawyer.rating.toFixed(1)} (${currentLawyer.reviewCount} reseñas) · Modalidad: ${currentLawyer.modality}`;
+            document.getElementById('lawyerBioText').textContent = currentLawyer.bio;
+
+            document.getElementById('lawyerSpecialtiesText').textContent = `Especialidades: ${currentLawyer.specialties.join(', ')}`;
+            document.getElementById('lawyerCitiesText').textContent = `Cobertura: ${currentLawyer.cities.join(', ')}`;
+            document.getElementById('lawyerEducationText').textContent = currentLawyer.education;
+            document.getElementById('lawyerLanguagesText').textContent = `Idiomas: ${currentLawyer.languages.join(', ')}`;
+            document.getElementById('lawyerFeeText').textContent = currentLawyer.fee;
+            document.getElementById('lawyerScheduleText').textContent = currentLawyer.schedule;
+
+            if (currentLawyer.photo) {
+                document.getElementById('lawyerPortraitBox').innerHTML = `<img src="${currentLawyer.photo}" alt="${currentLawyer.name}">`;
+            }
+
+            const favs = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]');
+            const favBtn = document.getElementById('saveFavoriteBtn');
+            if (favs.includes(currentLawyer.id)) {
+                favBtn.textContent = 'Guardado en favoritos';
+            }
+
+            renderReviews();
+        }
+
+        const consultModal = document.getElementById('consultModal');
+        document.getElementById('openConsultModalBtn')?.addEventListener('click', () => {
+            document.getElementById('consultModalTitle').textContent = `Consultar con ${currentLawyer.name}`;
+            consultModal.classList.add('active');
+        });
+
+        document.getElementById('scheduleCallBtn')?.addEventListener('click', () => {
+            document.getElementById('consultModalTitle').textContent = `Agendar cita con ${currentLawyer.name}`;
+            consultModal.classList.add('active');
+        });
+
+        document.getElementById('closeConsultModalBtn')?.addEventListener('click', () => {
+            consultModal.classList.remove('active');
+        });
+
+        consultModal?.addEventListener('click', (e) => {
+            if (e.target.id === 'consultModal') consultModal.classList.remove('active');
+        });
+
+        document.getElementById('consultForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const alertBox = document.getElementById('consultModalAlert');
+            alertBox.className = 'alert alert-success';
+            alertBox.textContent = `Solicitud enviada a ${currentLawyer.name}. Quedará registrada para seguimiento y asignación.`;
+            setTimeout(() => {
+                consultModal.classList.remove('active');
+                alertBox.className = 'alert';
+                alertBox.textContent = '';
+                e.target.reset();
+            }, 900);
+        });
+
+        document.getElementById('saveFavoriteBtn')?.addEventListener('click', (e) => {
+            const favs = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]');
+            const exists = favs.includes(currentLawyer.id);
+            const next = exists ? favs.filter((x) => x !== currentLawyer.id) : [...favs, currentLawyer.id];
+            localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
+            e.target.textContent = exists ? 'Guardar' : 'Guardado en favoritos';
+            showProfileAlert(exists ? 'Especialista retirado de favoritos.' : 'Especialista guardado en tus favoritos.', 'success');
+        });
+
+        document.getElementById('shareProfileBtn')?.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                showProfileAlert('Enlace del perfil copiado al portapapeles.', 'success');
+            } catch {
+                showProfileAlert('Puedes copiar la dirección desde la barra superior del navegador.', 'success');
+            }
+        });
+
+        document.getElementById('reportProfileBtn')?.addEventListener('click', () => {
+            showProfileAlert('Reporte registrado para revisión de moderación y cumplimiento de ética profesional.', 'success');
+        });
+
+        document.getElementById('reviewStarFilter')?.addEventListener('change', renderReviews);
+
+        hydrateProfile();
     </script>
 </body>
 </html>
